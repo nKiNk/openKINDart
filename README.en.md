@@ -17,6 +17,8 @@ Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange 
 3. For filing searches, register your own [OpenDART key](https://opendart.fss.or.kr/). For AI tasks, connect a supported CLI subscription, an LLM provider’s API or local Ollama model.
 4. Review source documents, units, dates and missing values. Check final documents in the relevant official filing system before submission.
 
+For macOS, check the [release notes for your version](https://github.com/nKiNk/openKINDart/releases) for Developer ID signing and Apple notarization status.
+
 ## Example research request
 
 > For the selected listing period, match new KOSDAQ listings to the corresponding preliminary review applications. Report the number of observations, mean and median calendar days from application to listing for each listing track. Cite each track classification and list unmatched cases separately.

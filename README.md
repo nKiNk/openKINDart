@@ -187,6 +187,8 @@ Node.js, npm, Webpack 등 프론트엔드 빌드 도구가 **필요 없습니다
 | macOS Apple Silicon | `KINDart-mac.zip` (앱) 또는 `kindart` (받은 뒤 `chmod +x kindart`) |
 | Linux x64 | `kindart-linux` (받은 뒤 `chmod +x kindart-linux`) |
 
+macOS 앱의 Developer ID 서명과 Apple 공증 여부는 [버전별 릴리스 안내](https://github.com/nKiNk/openKINDart/releases)에서 확인하세요.
+
 Windows와 macOS는 KINDart 창이 열리고, Linux는 브라우저가 열립니다. 열리지 않으면
 실행 창에 표시된 주소(기본 `http://127.0.0.1:8899`)로 접속하세요. 처음 켜면 설치 폴더를
 고르고(기본 위치는 Windows `C:\KINDart`, macOS·Linux는 홈 폴더의 `KINDart`), **시작 준비**에서

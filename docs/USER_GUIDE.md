@@ -32,6 +32,8 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 | macOS Apple Silicon | `KINDart-mac.zip`을 받아 압축을 풀고 KINDart 앱을 실행합니다. |
 | Linux x64 | `kindart-linux`를 받아 터미널에서 실행 권한을 부여한 뒤 실행합니다. 예: `chmod +x kindart-linux` 다음 `./kindart-linux` |
 
+macOS 앱의 Developer ID 서명과 Apple 공증 여부는 [버전별 릴리스 안내](https://github.com/nKiNk/openKINDart/releases)에서 확인하세요.
+
 브라우저가 열리지 않으면 실행 창에 표시된 주소로 접속하세요. 기본 주소는 `http://127.0.0.1:8899`이며, 해당 포트를 사용 중이면 다른 포트로 실행합니다.
 
 ### 회사 정보와 DART 연동
