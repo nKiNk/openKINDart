@@ -1,23 +1,26 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>재무제표와 주석 간 불일치 원인 추적하기 | KINDart</title><meta name="description" content="재무상태표 잔액과 여러 주석에 흩어진 구성 항목을 연결해 차이를 설명합니다.">
+<title>재무제표 주석 대사 — 본문과 주석의 금액이 다를 때 | KINDart</title><meta name="description" content="재무상태표 잔액과 여러 주석에 흩어진 구성 항목을 연결해 차이를 설명합니다.">
 <link rel="canonical" href="https://nkink.github.io/openKINDart/notes-crosscheck.html">
-<meta property="og:title" content="재무제표와 주석 간 불일치 원인 추적하기 | KINDart"><meta property="og:type" content="website">
+<meta property="og:title" content="재무제표 주석 대사 — 본문과 주석의 금액이 다를 때 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
 <meta property="og:description" content="재무상태표 잔액과 여러 주석에 흩어진 구성 항목을 연결해 차이를 설명합니다.">
 <meta property="og:url" content="https://nkink.github.io/openKINDart/notes-crosscheck.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "재무제표와 주석 간 불일치 원인 추적하기 | KINDart", "item": "https://nkink.github.io/openKINDart/notes-crosscheck.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/notes-crosscheck.html#content", "name": "재무제표 주석 대사 — 본문과 주석의 금액이 다를 때 | KINDart", "url": "https://nkink.github.io/openKINDart/notes-crosscheck.html", "description": "재무상태표 잔액과 여러 주석에 흩어진 구성 항목을 연결해 차이를 설명합니다.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "재무제표 주석 대사 — 본문과 주석의 금액이 다를 때", "articleSection": "재무제표와 주석 검증"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "업무별 사례", "item": "https://nkink.github.io/openKINDart/examples.html"}, {"@type": "ListItem", "position": 3, "name": "재무제표 주석 대사 — 본문과 주석의 금액이 다를 때", "item": "https://nkink.github.io/openKINDart/notes-crosscheck.html"}]}]}</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="재무제표와-주석-간-불일치-원인-추적하기">재무제표와 주석 간 불일치 원인 추적하기</h1>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><div class="path"><a href="./">KINDart</a> / <a href="examples.html">업무별 사례</a> / 재무제표와 주석 검증</div><h1 id="재무제표-주석-대사--본문과-주석의-금액이-다를-때">재무제표 주석 대사 — 본문과 주석의 금액이 다를 때</h1>
 <p>재무상태표 잔액과 여러 주석에 흩어진 구성 항목을 연결해 차이를 설명합니다.</p>
 <p><strong>준비</strong> — 검증 역할에서 연결 또는 별도를 한 가지로 고르고 같은 기준일의 본문과 주석을 준비합니다.</p>
 <blockquote>
 <p>[계정명]의 기말 잔액과 관련 주석을 찾아 유동·비유동, 총액·차감계정, 상계 여부를 대응표로 만들어 줘. 차이는 단위, 범위, 부호, 원인 미확인으로 분류해 줘.</p>
 </blockquote>
 <p><strong>확인할 결과</strong> — 총액 100과 차감계정 8이 순액 92로 표시된 경우 총액과 순액의 차이를 오류로 기록하지 않습니다. 분류 근거를 주석 번호와 함께 남깁니다.</p>
-<h2 id="함께-볼-사례--재무제표와-주석-검증">함께 볼 사례 · 재무제표와 주석 검증</h2>
+<div class="actions"><a href="https://github.com/nKiNk/openKINDart/releases/latest">KINDart 무료 다운로드</a><a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div><h2 id="함께-볼-사례--재무제표와-주석-검증">함께 볼 사례 · 재무제표와 주석 검증</h2>
 <ul>
-<li><a href="footing.html">감사보고서 Footing으로 재무제표 합계 오류 찾기</a></li>
+<li><a href="footing.html">감사보고서 푸팅(Footing)으로 재무제표 합계 오류 찾기</a></li>
 <li><a href="quarterly.html">분기보고서 본문과 재무제표 주석 대조</a></li>
 <li><a href="kifrs-checklist.html">K-IFRS 공시사항 체크리스트로 주석 점검하기</a></li>
 <li><a href="cash-flow.html">현금흐름표 기말 현금과 재무상태표 대사하기</a></li>

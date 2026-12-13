@@ -3,19 +3,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>정정공시에서 실제 변경된 계약 조건 찾기 | KINDart</title><meta name="description" content="정정표에 나온 설명과 본문에서 달라진 계약 기간·금액을 나란히 비교합니다.">
 <link rel="canonical" href="https://nkink.github.io/openKINDart/amendment-diff.html">
-<meta property="og:title" content="정정공시에서 실제 변경된 계약 조건 찾기 | KINDart"><meta property="og:type" content="website">
+<meta property="og:title" content="정정공시에서 실제 변경된 계약 조건 찾기 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
 <meta property="og:description" content="정정표에 나온 설명과 본문에서 달라진 계약 기간·금액을 나란히 비교합니다.">
-<meta property="og:url" content="https://nkink.github.io/openKINDart/amendment-diff.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "정정공시에서 실제 변경된 계약 조건 찾기 | KINDart", "item": "https://nkink.github.io/openKINDart/amendment-diff.html"}]}</script>
+<meta property="og:url" content="https://nkink.github.io/openKINDart/amendment-diff.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/02-search.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/amendment-diff.html#content", "name": "정정공시에서 실제 변경된 계약 조건 찾기 | KINDart", "url": "https://nkink.github.io/openKINDart/amendment-diff.html", "description": "정정표에 나온 설명과 본문에서 달라진 계약 기간·금액을 나란히 비교합니다.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/02-search.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "정정공시에서 실제 변경된 계약 조건 찾기", "articleSection": "공시 사례 조사와 자동화"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "업무별 사례", "item": "https://nkink.github.io/openKINDart/examples.html"}, {"@type": "ListItem", "position": 3, "name": "정정공시에서 실제 변경된 계약 조건 찾기", "item": "https://nkink.github.io/openKINDart/amendment-diff.html"}]}]}</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="정정공시에서-실제-변경된-계약-조건-찾기">정정공시에서 실제 변경된 계약 조건 찾기</h1>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><div class="path"><a href="./">KINDart</a> / <a href="examples.html">업무별 사례</a> / 공시 사례 조사와 자동화</div><h1 id="정정공시에서-실제-변경된-계약-조건-찾기">정정공시에서 실제 변경된 계약 조건 찾기</h1>
 <p>정정표에 나온 설명과 본문에서 달라진 계약 기간·금액을 나란히 비교합니다.</p>
 <p><strong>준비</strong> — 새 리서치에서 최초 공시 접수번호와 비교 종료일을 입력합니다. 동일 회사의 별도 계약이 섞이지 않도록 계약명과 상대방 표기를 확인합니다.</p>
 <blockquote>
 <p>[원공시]와 이어지는 정정본을 시간순으로 연결해 줘. 직전 제출본 대비 계약금액, 종료일, 해지 조건의 변경 전후 문구를 뽑고 정정 사유를 그대로 인용해 줘.</p>
 </blockquote>
 <p><strong>확인할 결과</strong> — 직전 제출본과의 차이와 최초 공시 이후 누적 변화를 구분합니다. 환율만 바뀐 경우 외화 금액과 원화 환산액을 함께 확인합니다.</p>
-<h2 id="함께-볼-사례--공시-사례-조사와-자동화">함께 볼 사례 · 공시 사례 조사와 자동화</h2>
+<div class="actions"><a href="https://github.com/nKiNk/openKINDart/releases/latest">KINDart 무료 다운로드</a><a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div><h2 id="함께-볼-사례--공시-사례-조사와-자동화">함께 볼 사례 · 공시 사례 조사와 자동화</h2>
 <ul>
 <li><a href="treasury.html">자기주식 취득 결정 공시의 취득 예정금액 비교</a></li>
 <li><a href="attachments.html">공시 서식별 외부평가의견서 첨부 현황 정리</a></li>

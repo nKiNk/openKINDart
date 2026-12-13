@@ -3,19 +3,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DART 공시로 경쟁사 매출과 영업이익률 비교하기 | KINDart</title><meta name="description" content="동종 기업의 실적을 같은 기간과 회계 범위로 맞춘 비교표를 만듭니다.">
 <link rel="canonical" href="https://nkink.github.io/openKINDart/peer-analysis.html">
-<meta property="og:title" content="DART 공시로 경쟁사 매출과 영업이익률 비교하기 | KINDart"><meta property="og:type" content="website">
+<meta property="og:title" content="DART 공시로 경쟁사 매출과 영업이익률 비교하기 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
 <meta property="og:description" content="동종 기업의 실적을 같은 기간과 회계 범위로 맞춘 비교표를 만듭니다.">
-<meta property="og:url" content="https://nkink.github.io/openKINDart/peer-analysis.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "DART 공시로 경쟁사 매출과 영업이익률 비교하기 | KINDart", "item": "https://nkink.github.io/openKINDart/peer-analysis.html"}]}</script>
+<meta property="og:url" content="https://nkink.github.io/openKINDart/peer-analysis.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/02-search.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/peer-analysis.html#content", "name": "DART 공시로 경쟁사 매출과 영업이익률 비교하기 | KINDart", "url": "https://nkink.github.io/openKINDart/peer-analysis.html", "description": "동종 기업의 실적을 같은 기간과 회계 범위로 맞춘 비교표를 만듭니다.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/02-search.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "DART 공시로 경쟁사 매출과 영업이익률 비교하기", "articleSection": "공시 기반 기업분석"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "업무별 사례", "item": "https://nkink.github.io/openKINDart/examples.html"}, {"@type": "ListItem", "position": 3, "name": "DART 공시로 경쟁사 매출과 영업이익률 비교하기", "item": "https://nkink.github.io/openKINDart/peer-analysis.html"}]}]}</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="dart-공시로-경쟁사-매출과-영업이익률-비교하기">DART 공시로 경쟁사 매출과 영업이익률 비교하기</h1>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><div class="path"><a href="./">KINDart</a> / <a href="examples.html">업무별 사례</a> / 공시 기반 기업분석</div><h1 id="dart-공시로-경쟁사-매출과-영업이익률-비교하기">DART 공시로 경쟁사 매출과 영업이익률 비교하기</h1>
 <p>동종 기업의 실적을 같은 기간과 회계 범위로 맞춘 비교표를 만듭니다.</p>
 <p><strong>준비</strong> — 새 리서치에 기업별 종목코드와 비교 연도, 연결 기준을 입력합니다. 사업 구성이 다른 기업은 별도로 표시합니다.</p>
 <blockquote>
 <p>[기업 목록]의 [기간] 매출액과 영업이익을 OpenDART에서 찾아 영업이익률 순으로 정리해 줘. 원래 계정명과 접수번호, 결산월을 남기고 연결 자료가 없는 회사는 제외 사유를 적어 줘.</p>
 </blockquote>
 <p><strong>확인할 결과</strong> — 영업이익률 = 영업이익 ÷ 매출액 × 100입니다. 매출액이 0이거나 정의가 다른 기업은 순위에서 분리하고, 기간 길이가 다른 보고서를 확인합니다.</p>
-<h2 id="함께-볼-사례--공시-기반-기업분석">함께 볼 사례 · 공시 기반 기업분석</h2>
+<div class="actions"><a href="https://github.com/nKiNk/openKINDart/releases/latest">KINDart 무료 다운로드</a><a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div><h2 id="함께-볼-사례--공시-기반-기업분석">함께 볼 사례 · 공시 기반 기업분석</h2>
 <ul>
 <li><a href="financials.html">여러 기업의 별도재무제표 비교표 만들기</a></li>
 <li><a href="segments.html">사업보고서에서 사업부문별 매출 추출하기</a></li>

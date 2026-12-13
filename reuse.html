@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사 | KINDart</title><meta name="description" content="KINDart는 새 리서치를 시작할 때 로컬에 저장한 조사 자료와 과거 조회 이력을 자동으로 확인합니다. 2025년 3월 신규 상장 11건을 같은 조건으로 다시 조사한 시험에서 이전 파일을 첨부하지 않고 동일한 근거 표를 만들었습니다.">
+<link rel="canonical" href="https://nkink.github.io/openKINDart/reuse.html">
+<meta property="og:title" content="공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
+<meta property="og:description" content="KINDart는 새 리서치를 시작할 때 로컬에 저장한 조사 자료와 과거 조회 이력을 자동으로 확인합니다. 2025년 3월 신규 상장 11건을 같은 조건으로 다시 조사한 시험에서 이전 파일을 첨부하지 않고 동일한 근거 표를 만들었습니다.">
+<meta property="og:url" content="https://nkink.github.io/openKINDart/reuse.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/02-search.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/reuse.html#content", "name": "공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사 | KINDart", "url": "https://nkink.github.io/openKINDart/reuse.html", "description": "KINDart는 새 리서치를 시작할 때 로컬에 저장한 조사 자료와 과거 조회 이력을 자동으로 확인합니다. 2025년 3월 신규 상장 11건을 같은 조건으로 다시 조사한 시험에서 이전 파일을 첨부하지 않고 동일한 근거 표를 만들었습니다.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/02-search.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사", "articleSection": "반복 조사 실험"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사", "item": "https://nkink.github.io/openKINDart/reuse.html"}]}]}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="공시-조사-자동화-사례--이전-작업을-활용한-ipo-재조사">공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사</h1>
+<p>KINDart는 새 리서치를 시작할 때 로컬에 저장한 조사 자료와 과거 조회 이력을 자동으로 확인합니다. 2025년 3월 신규 상장 11건을 같은 조건으로 다시 조사한 시험에서 이전 파일을 첨부하지 않고 동일한 근거 표를 만들었습니다.</p>
+<h2 id="첫-조사와-반복-조사에서-무엇이-달라졌나요">첫 조사와 반복 조사에서 무엇이 달라졌나요?</h2>
+<p>2026년 12월 13일 <a href="https://github.com/nKiNk/openKINDart/releases/tag/v1.1.0">KINDart 1.1.0</a>과 Claude Code의 Opus를 사용했습니다. 비어 있는 작업 공간에서 첫 조사를 마친 뒤, 같은 PC에서 별도 리서치를 열고 같은 질문을 입력했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>상장일과 심사청구일, 접수번호를 모으는 단계</th>
+<th style="text-align:right">첫 조사</th>
+<th style="text-align:right">반복 조사</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenDART 전송</td>
+<td style="text-align:right">22건</td>
+<td style="text-align:right">0건</td>
+</tr>
+<tr>
+<td>KIND 목록 도구 호출</td>
+<td style="text-align:right">2회</td>
+<td style="text-align:right">0회</td>
+</tr>
+<tr>
+<td>앱에서 완료되기까지</td>
+<td style="text-align:right">97초</td>
+<td style="text-align:right">69초</td>
+</tr>
+<tr>
+<td>근거 표</td>
+<td style="text-align:right">11행</td>
+<td style="text-align:right">11행</td>
+</tr>
+</tbody>
+</table>
+<p>반복 조사 계획에는 기존 표가 포함됐고, 실행 기록에서 이전 CSV를 읽은 것을 확인했습니다. 두 결과의 모든 행과 열이 일치했습니다. 별도로 사업보고서와 신고서 원문 16건을 다시 확인하는 단계에서는 처음 받은 원문 16건을 모두 재사용했습니다.</p>
+<p>위 시간은 근거 표를 만드는 단계에서 한 번씩 측정한 값입니다. 원문 추출과 최종 계산은 별도 요청으로 진행했고, 각 단계에 앞서 만든 표와 원문 발췌를 전달했습니다. 다른 기간이나 모델에서 같은 시간과 조회량을 보장하지 않습니다.</p>
+<h2 id="어떻게-직접-확인할-수-있나요">어떻게 직접 확인할 수 있나요?</h2>
+<p><a href="guide.html#ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%97%B0%EA%B2%B0">AI 연결</a>과 <a href="guide.html#%ED%9A%8C%EC%82%AC-%EC%A0%95%EB%B3%B4%EC%99%80-dart-%EC%97%B0%EB%8F%99">OpenDART 인증키 등록</a>을 마친 뒤 <strong>리서치 → 새 리서치</strong>에서 아래 예시를 사용하세요.</p>
+<blockquote>
+<p>2025년 3월 유가증권시장과 코스닥 신규 상장사를 KIND에서 찾고, 승인된 예비심사 청구일과 상장일을 연결해 줘. OpenDART에서 발행조건확정 증권신고서와 증권발행실적보고서의 접수번호를 찾아 CSV로 저장해 줘. 스팩과 스팩 합병은 제외 사유를 표시해 줘.</p>
+</blockquote>
+<ol>
+<li>첫 조사에서 기업별 접수번호와 제외 사유를 확인합니다.</li>
+<li>별도 리서치에 같은 질문만 입력합니다. 이전 보고서나 파일 경로를 알려 줄 필요가 없습니다.</li>
+<li>계획에 어떤 자료가 포함됐는지 확인합니다. 관련 표 후보 수는 실제 사용 건수와 다릅니다. 실행 기록의 조회 수와 결과 파일의 행, 접수번호, 기준일을 함께 비교하세요.</li>
+</ol>
+<p>조사 기간을 늘리면 추가 기간과 빠진 항목을 조사해야 합니다. 최신 자료나 정정공시 확인을 요청하면 다시 조회할 수 있습니다. 한 번의 도구 호출이 여러 서버 요청으로 이어질 수 있습니다.</p>
+<h2 id="상장-트랙별-소요기간과-주관사-수수료는-어떻게-검산했나요">상장 트랙별 소요기간과 주관사 수수료는 어떻게 검산했나요?</h2>
+<p><a href="https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain">KIND 신규상장기업현황</a> 11건을 <a href="https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain">상장예비심사</a> 210건과 대조했습니다. 스팩 1건과 스팩 소멸합병 2건을 제외한 일반 공모 IPO 8건을 대상으로 <a href="https://dart.fss.or.kr/">금융감독원 DART</a>에서 기업별 공시 3종을 확인했습니다.</p>
+<ul>
+<li><strong>기간</strong>은 승인된 예비심사 청구일부터 상장일까지의 달력일 차이입니다. 사업보고서의 특례상장 유형으로 구분했습니다.</li>
+<li><strong>인수대가</strong>는 발행조건확정 신고서에서 대표·공동주관사 몫만 더했습니다. 단순 인수회사와 표 밖의 별도 성과보수는 제외했습니다. 발행실적보고서와 거래소의 공모액도 원 단위로 맞춰 대조했습니다.</li>
+<li><strong>수수료율</strong>은 회사별 인수대가를 최종 공모금액으로 나눈 비율의 단순평균입니다. 계약상 최종 지급액은 다를 수 있습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>상장 트랙</th>
+<th style="text-align:right">기업 수</th>
+<th style="text-align:right">평균 소요기간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">198.67일</td>
+</tr>
+<tr>
+<td>이익미실현</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">189일</td>
+</tr>
+<tr>
+<td>기술성장</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">276일</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>공모금액</th>
+<th style="text-align:right">기업 수</th>
+<th style="text-align:right">평균 주관사 인수대가</th>
+<th style="text-align:right">평균 수수료율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300억 원 미만</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">860,888,000원</td>
+<td style="text-align:right">5.16%</td>
+</tr>
+<tr>
+<td>300억 원 이상</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,061,312,008원</td>
+<td style="text-align:right">2.19%</td>
+</tr>
+</tbody>
+</table>
+<p>공시 원문 24건을 별도로 읽어 계산한 값과 일곱 개의 평균이 일치했습니다. 한 달의 소표본이며 두 트랙은 각각 한 건뿐입니다. 시장 전체의 평균이나 수수료 협상 기준으로 일반화할 수 없습니다.</p>
+<p><a href="listing-duration.html">상장 소요기간 조사 방법</a> · <a href="ipo-fees.html">공모 규모별 수수료 조사 방법</a> · <a href="evidence-review.html">접수번호와 엑셀로 검산하기</a></p>
+</main>
+<footer><a href="https://github.com/nKiNk/openKINDart">GitHub</a> · <a href="https://github.com/nKiNk/openKINDart/releases">Releases</a></footer></body></html>

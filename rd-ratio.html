@@ -3,19 +3,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>상장사 연구개발비 비율 비교하기 | KINDart</title><meta name="description" content="사업보고서에 표시된 연구개발비 비율과 동일 기준으로 다시 계산한 비율을 구분합니다.">
 <link rel="canonical" href="https://nkink.github.io/openKINDart/rd-ratio.html">
-<meta property="og:title" content="상장사 연구개발비 비율 비교하기 | KINDart"><meta property="og:type" content="website">
+<meta property="og:title" content="상장사 연구개발비 비율 비교하기 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
 <meta property="og:description" content="사업보고서에 표시된 연구개발비 비율과 동일 기준으로 다시 계산한 비율을 구분합니다.">
-<meta property="og:url" content="https://nkink.github.io/openKINDart/rd-ratio.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "상장사 연구개발비 비율 비교하기 | KINDart", "item": "https://nkink.github.io/openKINDart/rd-ratio.html"}]}</script>
+<meta property="og:url" content="https://nkink.github.io/openKINDart/rd-ratio.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/02-search.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/rd-ratio.html#content", "name": "상장사 연구개발비 비율 비교하기 | KINDart", "url": "https://nkink.github.io/openKINDart/rd-ratio.html", "description": "사업보고서에 표시된 연구개발비 비율과 동일 기준으로 다시 계산한 비율을 구분합니다.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/02-search.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "상장사 연구개발비 비율 비교하기", "articleSection": "공시 기반 기업분석"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "업무별 사례", "item": "https://nkink.github.io/openKINDart/examples.html"}, {"@type": "ListItem", "position": 3, "name": "상장사 연구개발비 비율 비교하기", "item": "https://nkink.github.io/openKINDart/rd-ratio.html"}]}]}</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="상장사-연구개발비-비율-비교하기">상장사 연구개발비 비율 비교하기</h1>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><div class="path"><a href="./">KINDart</a> / <a href="examples.html">업무별 사례</a> / 공시 기반 기업분석</div><h1 id="상장사-연구개발비-비율-비교하기">상장사 연구개발비 비율 비교하기</h1>
 <p>사업보고서에 표시된 연구개발비 비율과 동일 기준으로 다시 계산한 비율을 구분합니다.</p>
 <p><strong>준비</strong> — 새 리서치에서 산업과 대상 기업, 사업연도를 지정합니다. 비용 처리액과 자산화 금액 중 어떤 금액을 포함할지 먼저 정합니다.</p>
 <blockquote>
 <p>[회사 목록]의 연구개발활동 표에서 비용, 자산화, 정부보조금, 기준 매출액과 기재 비율을 추출해 줘. 주석에서 분자와 분모의 범위를 확인하고 같은 기준끼리만 비교해 줘.</p>
 </blockquote>
 <p><strong>확인할 결과</strong> — 분자에 포함된 정부보조금을 이중 차감하지 않습니다. 회사 기재 비율과 재계산 결과의 차이는 퍼센트포인트로 표시하고 기준을 모르는 항목은 공란으로 둡니다.</p>
-<h2 id="함께-볼-사례--공시-기반-기업분석">함께 볼 사례 · 공시 기반 기업분석</h2>
+<div class="actions"><a href="https://github.com/nKiNk/openKINDart/releases/latest">KINDart 무료 다운로드</a><a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div><h2 id="함께-볼-사례--공시-기반-기업분석">함께 볼 사례 · 공시 기반 기업분석</h2>
 <ul>
 <li><a href="peer-analysis.html">DART 공시로 경쟁사 매출과 영업이익률 비교하기</a></li>
 <li><a href="financials.html">여러 기업의 별도재무제표 비교표 만들기</a></li>
