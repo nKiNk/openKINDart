@@ -1,4 +1,4 @@
-# KINDart — Korean corporate disclosure and OpenDART research
+# KINDart — Open-source DART and KIND filing editor for Korean listed companies
 
 KINDart is an open-source AI tool for DART and KIND filings, Excel integration, financial statement checks, filing research and company analysis on your PC.
 
@@ -7,6 +7,8 @@ KINDart is an open-source AI tool for DART and KIND filings, Excel integration, 
 Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange KIND (.ksd) documents and research companies through OpenDART.
 
 [한국어](README.md) · [Download a release](https://github.com/nKiNk/openKINDart/releases/latest) · [Korean user guide](docs/USER_GUIDE.md)
+
+[Compare Korean disclosure tools](docs/DART_OPEN_SOURCE.md) · [How KINDart reused filing data in a repeat IPO study](docs/REUSE.md) (in Korean)
 
 ## Get started
 

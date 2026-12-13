@@ -1,8 +1,12 @@
-# KINDart — DART·KIND 공시 작성, 재무제표 검증 및 기업분석 AI
+# KINDart — DART·KIND 공시 작성과 재무제표 검증을 위한 오픈소스 AI
 
 KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.
 
-**KINDart는 쓸수록 업무 경험이 쌓이고, 반복 작업이 줄어듭니다.** 조사한 공시 자료와 근거는 내 컴퓨터에 쌓입니다. 새 리서치를 시작하면 KINDart가 보유 자료 목록을 AI에 자동으로 전달합니다. 이전 작업을 찾아 첨부할 필요 없이, AI는 기존 자료와 작업 지침을 참고해 추가로 조사할 범위를 정합니다.
+**상장회사 공시 담당자와 회계·재무 실무자를 위한 PC용 프로그램입니다.** 금융감독원 전자공시시스템 DART의 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 직접 편집합니다. 전기 보고서와 당기 엑셀 정산표로 초안을 만들고 재무제표 본문과 주석을 대조할 수 있습니다.
+
+**쓸수록 업무 경험이 자산으로 쌓입니다.** 새 리서치를 시작하면 AI가 이전 조사 자료와 점검 사항을 먼저 확인합니다. 전에 만든 파일을 직접 찾아줄 필요가 없습니다. [IPO 11건을 조사한 시험](docs/REUSE.md)에서 첫 조사 때 22건이었던 OpenDART 전송은 같은 근거 표를 다시 만들 때 0건이었습니다.
+
+[DSD를 엑셀로 변환하기](docs/EXAMPLES.md#dsd-excel) · [전기 보고서 이월하기](docs/EXAMPLES.md#rollover) · [DART 공시 작성 도구와 OpenDART MCP 비교](docs/DART_OPEN_SOURCE.md)
 
 [![최신 버전](https://img.shields.io/github/v/release/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/releases/latest)
 [![전체 다운로드](https://img.shields.io/github/downloads/nKiNk/openKINDart/total)](https://github.com/nKiNk/openKINDart/releases)
@@ -11,8 +15,6 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-167568)](https://github.com/nKiNk/openKINDart/releases/latest)
 
 [무료 다운로드](https://github.com/nKiNk/openKINDart/releases/latest) · [공식 홈페이지](https://nkink.github.io/openKINDart/) · [43가지 업무 사례](docs/EXAMPLES.md)
-
-상장회사 공시 담당자와 회계·재무 실무자는 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서(.ksd)를 편집하고, OpenDART로 기업 재무정보를 조사할 수 있습니다. 정기보고서 이월, 재무제표 주석 점검, 공시 자동화도 지원합니다.
 
 [English](README.en.md) · [사용 가이드](docs/USER_GUIDE.md) · [업무별 예시 요청](docs/EXAMPLES.md) · [FAQ](docs/FAQ.md)
 
@@ -148,7 +150,7 @@ KINDart가 업무에 도움이 되셨다면 [GitHub에서 ⭐ Star로 응원해 
 - **업데이트**: 새 버전이 나오면 화면에 업데이트 사항과 내역을 보여 줍니다.
 
 
-## 현재 상태 (2026-12-12)
+## 기능별 지원 범위
 
 | 영역 | 상태 |
 |---|---|

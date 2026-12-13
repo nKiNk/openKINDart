@@ -23,10 +23,13 @@ PAGES = {
     "docs/USER_GUIDE.md": "guide",
     "docs/EXAMPLES.md": "examples",
     "docs/FAQ.md": "faq",
+    "docs/DART_OPEN_SOURCE.md": "dart-open-source",
+    "docs/REUSE.md": "reuse",
     "THIRD_PARTY_NOTICES.md": "sources",
     "docs/SUPPORT.md": "support",
 }
 NAV = {"index": "KINDart", "guide": "사용 가이드", "examples": "업무별 사례",
+       "dart-open-source": "도구 비교", "reuse": "반복 조사 실험",
        "faq": "FAQ", "support": "지원 범위", "sources": "출처", "en": "English"}
 
 
@@ -38,7 +41,7 @@ def target(source, href):
     if path == "docs/EXAMPLES.md" and anchor:
         return anchor + ".html"
     if path in PAGES:
-        return PAGES[path] + ".html" + ("#" + anchor if anchor else "")
+        return html_path(PAGES[path]) + ("#" + anchor if anchor else "")
     if path.startswith("docs/images/"):
         return path.removeprefix("docs/")
     kind = "tree" if (ROOT / path).is_dir() else "blob"
@@ -65,7 +68,11 @@ def render(source, text):
     return md.renderer.render(tokens, md.options, {})
 
 
-def page(slug, source, text):
+def html_path(slug):
+    return "./" if slug == "index" else slug + ".html"
+
+
+def page(slug, source, text, *, section=""):
     actions = ""
     if slug == "index":
         # Keep live GitHub badges on the README only. The site loads local assets.
@@ -76,30 +83,60 @@ def page(slug, source, text):
     title = text.splitlines()[0].lstrip("# ")
     if "KINDart" not in title:
         title += " | KINDart"
-    intro = text.split("\n\n")[1].replace("**", "")
+    if slug == "index":
+        title = "DART·KIND 공시 작성 오픈소스 AI | KINDart DSD·KSD 편집과 재무제표 검증"
+    intro = text.split("\n\n")[1].replace("**", "").replace("\n", " ")
     description = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", intro)[:155]
     description = {
+        "index": "상장회사 공시·회계 담당자를 위한 오픈소스 AI 프로그램입니다. DART DSD와 KIND KSD 편집, 엑셀 연동, 주석 대사, 전기 보고서 이월과 OpenDART 조사 이력 재사용을 지원합니다.",
         "guide": "KINDart 설치부터 OpenDART 인증키와 LLM공급자 연결, DSD·KSD 편집, 엑셀 반영, 공시 검증과 리서치까지 단계별로 안내합니다.",
         "faq": "KINDart가 이전 조사 자료를 활용하는 방식과 지원 파일, 운영체제, AI 이용 비용, 미공개 자료의 전송 범위, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
         "examples": "공시 작성과 엑셀 연동, 재무제표 검증, 기업분석, IPO 조사와 자동화를 위한 예시 요청문과 결과 확인 방법을 업무별로 찾으세요.",
     }.get(slug, description)
     lang = "en" if slug == "en" else "ko"
     url = urljoin(BASE, "" if slug == "index" else slug + ".html")
-    image = urljoin(BASE, "images/05-viewer.png")
-    nav = " ".join(f'<a href="{k}.html">{v}</a>' for k, v in NAV.items())
+    screenshot = "02-search.png" if section or slug == "reuse" else "05-viewer.png"
+    if section in ("공시 문서 작성과 엑셀 연동", "재무제표와 주석 검증"):
+        screenshot = "05-viewer.png"
+    if section == "AI 모델과 도구 연결":
+        screenshot = "04-settings.png"
+    image = urljoin(BASE, "images/" + screenshot)
+    nav = " ".join(f'<a href="{html_path(k)}">{v}</a>' for k, v in NAV.items())
     alternate = ""
     if slug in ("index", "en"):
         alternate = (f'<link rel="alternate" hreflang="ko" href="{BASE}">'
                      f'<link rel="alternate" hreflang="en" href="{BASE}en.html">')
-    schema = {"@context": "https://schema.org", "@type": "BreadcrumbList",
-              "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": BASE},
-                                  {"@type": "ListItem", "position": 2, "name": title, "item": url}]}
-    if slug == "index":
-        schema = {"@context": "https://schema.org", "@type": "SoftwareApplication",
-                  "name": "KINDart", "operatingSystem": "Windows, macOS, Linux",
-                  "applicationCategory": "BusinessApplication", "url": BASE,
-                  "downloadUrl": REPO + "/releases/latest", "description": description}
+    app = {"@type": "SoftwareApplication", "@id": BASE + "#app", "name": "KINDart",
+           "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication",
+           "url": BASE, "downloadUrl": REPO + "/releases/latest", "sameAs": REPO,
+           "license": REPO + "/blob/main/LICENSE", "isAccessibleForFree": True,
+           "inLanguage": "ko", "image": urljoin(BASE, "images/05-viewer.png")}
+    article = bool(section) or slug in ("dart-open-source", "guide", "reuse")
+    main = {"@type": "TechArticle" if article else "WebPage", "@id": url + "#content",
+            "name": title, "url": url, "description": description, "inLanguage": lang,
+            "image": image, "about": {"@id": app["@id"]}}
+    if article:
+        main.update(headline=text.splitlines()[0].lstrip("# "), articleSection=section or NAV[slug])
+    if slug in ("index", "en"):
+        main["mainEntity"] = {"@id": app["@id"]}
+        app["description"] = description
+    graph = [main, app]
     body = render(source, text)
+    if slug != "index":
+        trail = [("KINDart", BASE)]
+        if section:
+            trail.append(("업무별 사례", urljoin(BASE, "examples.html")))
+        trail.append((text.splitlines()[0].lstrip("# "), url))
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": pos, "name": label, "item": dest}
+            for pos, (label, dest) in enumerate(trail, 1)]})
+    if section:
+        header = (f'<div class="path"><a href="./">KINDart</a> / '
+                  f'<a href="examples.html">업무별 사례</a> / {escape(section)}</div>')
+        cta = (f'<div class="actions"><a href="{REPO}/releases/latest">KINDart 무료 다운로드</a>'
+               '<a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div>')
+        body = header + body.replace("<h2 ", cta + "<h2 ", 1)
+    schema = {"@context": "https://schema.org", "@graph": graph}
     if actions:
         body = body.replace("</p>", "</p>" + actions, 1)
     html = f"""<!doctype html>
@@ -107,7 +144,10 @@ def page(slug, source, text):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{url}">{alternate}
-<meta property="og:title" content="{escape(title)}"><meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title)}"><meta property="og:type" content="{'article' if article else 'website'}">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="{'en_US' if lang == 'en' else 'ko_KR'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
@@ -151,7 +191,7 @@ def build():
                     related = "".join(f"- {link}\n" for key, link in links.items() if key != anchor)
                     detail = ("# " + body + f"\n\n## 함께 볼 사례 · {section}\n\n" + related
                               + "\n[전체 사례](EXAMPLES.md) · [사용 가이드](USER_GUIDE.md) · [FAQ](FAQ.md)")
-                    urls.append(page(anchor, source, detail))
+                    urls.append(page(anchor, source, detail, section=section))
         urls.append(page(slug, source, text))
     for name in old_pages - {url.removeprefix(BASE) for url in urls}:
         (OUT / name).unlink(missing_ok=True)
@@ -161,6 +201,7 @@ def build():
         shutil.copyfile(ROOT / "docs/images" / image, images / image)
     (OUT / "style.css").write_text("""
 body{max-width:65rem;margin:auto;padding:0 5%;font:17px/1.8 system-ui,sans-serif;color:#18334a;overflow-wrap:anywhere}
+.path{font-size:.9rem;color:#47677a;margin-top:1.6rem}.path+h1{margin-top:.6rem}
 nav,footer{display:flex;gap:1.3rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid #dae2eb}
 nav a:first-child{font-weight:800;margin-right:auto}a{color:#075ca3;text-underline-offset:4px}
 h1,h2,h3{line-height:1.4;margin:2rem 0 1rem;word-break:keep-all}h1{font-size:clamp(1.7rem,4vw,2.5rem)}
@@ -176,6 +217,7 @@ img{max-width:100%;height:auto}footer{margin-top:3rem;border-top:1px solid #dae2
     sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     (OUT / "sitemap.xml").write_text(sitemap + "".join(
         f"<url><loc>{url}</loc></url>" for url in urls) + "</urlset>", encoding="utf-8")
+    # GitHub project sites cannot set the host-wide robots.txt.
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 
 
