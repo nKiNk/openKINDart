@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>자주 묻는 질문 | KINDart</title><meta name="description" content="KINDart(openKINDart)는 DART 편집기 문서(.dsd)와 거래소 공시 문서를 변환·편집·검증하고, AI 에이전트로 공시 작성과 리서치를 돕는 오픈소스 도구입니다.">
+<title>자주 묻는 질문 | KINDart</title><meta name="description" content="KINDart의 지원 파일과 운영체제, AI 이용 비용, 미공개 자료의 전송 범위, 로그 가림 설정과 오류 해결 방법을 확인하세요.">
 <link rel="canonical" href="https://nkink.github.io/openKINDart/faq.html">
 <meta property="og:title" content="자주 묻는 질문 | KINDart"><meta property="og:type" content="website">
-<meta property="og:description" content="KINDart(openKINDart)는 DART 편집기 문서(.dsd)와 거래소 공시 문서를 변환·편집·검증하고, AI 에이전트로 공시 작성과 리서치를 돕는 오픈소스 도구입니다.">
+<meta property="og:description" content="KINDart의 지원 파일과 운영체제, AI 이용 비용, 미공개 자료의 전송 범위, 로그 가림 설정과 오류 해결 방법을 확인하세요.">
 <meta property="og:url" content="https://nkink.github.io/openKINDart/faq.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "자주 묻는 질문 | KINDart", "item": "https://nkink.github.io/openKINDart/faq.html"}]}</script>
 <link rel="stylesheet" href="style.css"></head>
 <body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="자주-묻는-질문">자주 묻는 질문</h1>
-<p>KINDart(openKINDart)는 DART 편집기 문서(.dsd)와 거래소 공시 문서를 변환·편집·검증하고, AI 에이전트로 공시 작성과 리서치를 돕는 오픈소스 도구입니다.</p>
+<p>KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.</p>
 <h2 id="시작하기">시작하기</h2>
 <h3 id="설치가-필요한가요">설치가 필요한가요?</h3>
 <p>아닙니다. 실행파일 하나를 받아 실행합니다. <a href="https://github.com/nKiNk/openKINDart/releases/latest">최신 릴리스</a>에서 운영체제에 맞는 파일을 받으세요.</p>
@@ -22,7 +22,7 @@
 <h3 id="법령-조회에도-키가-필요한가요">법령 조회에도 키가 필요한가요?</h3>
 <p>네. 국가법령정보센터(open.law.go.kr)의 법령 정보 API 키가 필요하고, 무료로 받을 수 있습니다. 상법·자본시장법과 각 시행령은 기본으로 들어 있어 키 없이도 조회합니다.</p>
 <h3 id="어떤-ai를-쓰나요">어떤 AI를 쓰나요?</h3>
-<p>구독형 CLI, 제공자 API, 로컬 Ollama 중 선택합니다. <a href="guide.html#ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%97%B0%EA%B2%B0">연결 방식별 준비 사항</a>을 확인하세요.</p>
+<p>구독형 CLI, LLM공급자 API, 로컬 Ollama 중 선택합니다. <a href="guide.html#ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%97%B0%EA%B2%B0">연결 방식별 준비 사항</a>을 확인하세요.</p>
 <h3 id="ai-없이도-쓸-수-있나요">AI 없이도 쓸 수 있나요?</h3>
 <p>네. 변환·편집·엑셀 연동·점검은 AI 없이 동작합니다. AI 에이전트는 문서 작성과 리서치를 빠르게 하는 선택 기능입니다.</p>
 <h2 id="문서-작업">문서 작업</h2>
@@ -33,7 +33,7 @@
 <h3 id="지난-주주총회-소집공고에서-날짜와-안건이-그대로-따라오지-않게-하려면요">지난 주주총회 소집공고에서 날짜와 안건이 그대로 따라오지 않게 하려면요?</h3>
 <p>이번 회차의 표준 서식에서 시작하고 이전 공고는 표현 참고용으로 첨부하세요. 이번 일정과 확정 안건을 별도로 제공하고, 출처가 충돌하는 항목은 먼저 보고하도록 요청하세요. <a href="meeting.html">소집공고 작성 예시</a></p>
 <h3 id="이전-사업보고서에-있던-항목이-분기보고서에-없으면-누락인가요">이전 사업보고서에 있던 항목이 분기보고서에 없으면 누락인가요?</h3>
-<p>보고서 종류와 적용 시점에 따라 기재 조건이 달라질 수 있습니다. <strong>조사</strong> 역할로 해당 기준일의 작성기준과 초안을 대조하고 적용 조건과 근거 위치를 확인하세요. <a href="pay.html">임원 보수 검토 예시</a></p>
+<p>보고서 종류와 적용 시점에 따라 기재 조건이 달라질 수 있습니다. <strong>조사</strong> 역할로 해당 기준일의 작성기준과 초안을 대조하고 적용 조건과 근거 위치를 확인하세요. <a href="report-scope.html">보고서별 기재 항목 비교</a></p>
 <h3 id="dart-편집기-없이-dsd-파일을-열-수-있나요">DART 편집기 없이 dsd 파일을 열 수 있나요?</h3>
 <p>네. 브라우저에서 열어 보고 편집합니다. 제출은 DART 편집기로 합니다.</p>
 <h3 id="dsd-파일을-엑셀로-바꿀-수-있나요">dsd 파일을 엑셀로 바꿀 수 있나요?</h3>
@@ -81,7 +81,9 @@
 <p>네. 공시 유형별로 공시 전후의 주가 반응을 비교합니다.</p>
 <h2 id="자료와-보안">자료와 보안</h2>
 <h3 id="문서가-외부로-나가나요">문서가 외부로 나가나요?</h3>
-<p>KINDart는 기본적으로 로컬에서 실행하며 문서와 자료를 PC에 저장합니다. 업데이트 확인, 기준 자료 갱신, 공시 조회 등에 외부 연결을 사용합니다. 외부 AI나 도구를 선택하면 요청과 작업에 필요한 자료가 해당 서비스로 전달될 수 있습니다. <a href="guide.html#%EC%9E%91%EC%97%85-%EC%9E%90%EB%A3%8C%EA%B0%80-%EC%99%B8%EB%B6%80%EB%A1%9C-%EC%A0%84%EC%86%A1%EB%90%98%EB%82%98%EC%9A%94">작업 자료와 로그 전송 안내</a></p>
+<p>KINDart는 기본적으로 로컬에서 실행하며 문서와 자료를 PC에 저장합니다. 업데이트 확인, 기준 자료 갱신, 공시 조회 등에 외부 연결을 사용합니다. 작성 중인 공시파일은 개발자에게 자동으로 전송되지 않습니다.</p>
+<p>외부 AI 모델이나 도구를 사용하면 질문과 작업에 필요한 문서 내용이 해당 LLM공급자 또는 외부 도구로 전송될 수 있습니다. 미공개 자료를 입력하기 전에 LLM공급자 계정에서 대화와 파일의 공개·공유 범위를 확인하세요. 데이터 사용 설정과 이용 정책에서 보관 기간과 모델 학습에 사용되는지도 확인하세요.</p>
+<p>실행 로그는 사용자가 로그를 선택하고 <strong>보내기</strong>를 눌러야 개발자에게 전송됩니다. 이때 작성 중인 공시 원본 파일은 첨부되지 않습니다. 로그에는 질문이나 공시 문구, 재무 수치가 남을 수 있으므로 <strong>가린 내용 보기</strong>에서 확인하세요. 미공개 정보가 남아 있다면 보내지 마세요. <a href="guide.html#%EC%9E%91%EC%97%85-%EC%9E%90%EB%A3%8C%EA%B0%80-%EC%99%B8%EB%B6%80%EB%A1%9C-%EC%A0%84%EC%86%A1%EB%90%98%EB%82%98%EC%9A%94">작업 자료와 로그 전송 안내</a></p>
 <h3 id="작업-자료는-어디에-저장되나요">작업 자료는 어디에 저장되나요?</h3>
 <p>처음 실행할 때 고른 폴더 안의 <code>KINDart</code> 폴더에 저장됩니다. 문서 작업은 <code>workspace</code>, 리서치 결과물은 <code>research</code>에 있습니다. 문서 작업 위치는 환경설정의 <strong>워크스페이스</strong>에서 바꿀 수 있습니다.</p>
 <h3 id="api-키는-어디에-보관되나요">API 키는 어디에 보관되나요?</h3>
@@ -98,6 +100,6 @@
 <h3 id="xbrl도-다루나요">XBRL도 다루나요?</h3>
 <p>실험 기능으로 계정 매핑과 재무제표 금액, 주석 자료를 가져옵니다.</p>
 <h3 id="문제가-생기면-어떻게-알리나요">문제가 생기면 어떻게 알리나요?</h3>
-<p><strong>실행 로그 보내기</strong>로 문제가 생긴 실행의 로그를 보냅니다.</p>
+<p><strong>실행 로그 보내기</strong>에서 문제가 생긴 로그를 선택하세요. <strong>가린 내용 보기</strong>에서 미공개 정보가 없는지 확인한 다음 <strong>보내기</strong>를 누르세요.</p>
 </main>
 <footer><a href="https://github.com/nKiNk/openKINDart">GitHub</a> · <a href="https://github.com/nKiNk/openKINDart/releases">Releases</a></footer></body></html>
