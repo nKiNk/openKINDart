@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINDart 사용 가이드</title><meta name="description" content="KINDart는 재무·공시팀을 위한 공시 문서 작업 도구입니다. DSD·KSD 문서를 편집하고 엑셀 서식으로 변환하며, AI 에이전트로 공시 자료를 조사하고 검토할 수 있습니다.">
+<link rel="canonical" href="https://nkink.github.io/openKINDart/guide.html">
+<meta property="og:title" content="KINDart 사용 가이드"><meta property="og:type" content="website">
+<meta property="og:description" content="KINDart는 재무·공시팀을 위한 공시 문서 작업 도구입니다. DSD·KSD 문서를 편집하고 엑셀 서식으로 변환하며, AI 에이전트로 공시 자료를 조사하고 검토할 수 있습니다.">
+<meta property="og:url" content="https://nkink.github.io/openKINDart/guide.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "KINDart 사용 가이드", "item": "https://nkink.github.io/openKINDart/guide.html"}]}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="kindart-사용-가이드">KINDart 사용 가이드</h1>
+<p>KINDart는 재무·공시팀을 위한 공시 문서 작업 도구입니다. DSD·KSD 문서를 편집하고 엑셀 서식으로 변환하며, AI 에이전트로 공시 자료를 조사하고 검토할 수 있습니다.</p>
+<p>전체 기능의 관계는 <a href="https://github.com/nKiNk/openKINDart/blob/main/docs/FUNCTION_MAP.md">구조와 기능 다이어그램</a>을 먼저 확인하세요. 앱의 <strong>사용 가이드</strong>에서도 도구·에이전트·작업의 관계도와 작업별 시작 메뉴를 볼 수 있습니다.</p>
+<p>분기보고서 검토, 주주총회 소집공고 작성, 공시 사례 비교를 시작하려면 <a href="examples.html">업무별 사용 사례</a>에서 준비 자료와 예시 요청을 확인하세요.</p>
+<h2 id="1-처음-사용하기">1. 처음 사용하기</h2>
+<h3 id="프로그램-실행">프로그램 실행</h3>
+<p><a href="https://github.com/nKiNk/openKINDart/releases/latest">최신 릴리스</a>에서 운영체제에 맞는 실행파일을 받아 실행하세요. KINDart 실행에는 별도의 파이썬 설치가 필요하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>운영체제</th>
+<th>실행 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td><code>kindart.exe</code>를 받아 두 번 클릭합니다.</td>
+</tr>
+<tr>
+<td>macOS Apple Silicon</td>
+<td><code>KINDart-mac.zip</code>을 받아 압축을 풀고 KINDart 앱을 실행합니다.</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td><code>kindart-linux</code>를 받아 터미널에서 실행 권한을 부여한 뒤 실행합니다. 예: <code>chmod +x kindart-linux</code> 다음 <code>./kindart-linux</code></td>
+</tr>
+</tbody>
+</table>
+<p>브라우저가 열리지 않으면 실행 창에 표시된 주소로 접속하세요. 기본 주소는 <code>http://127.0.0.1:8899</code>이며, 해당 포트를 사용 중이면 다른 포트로 실행합니다.</p>
+<h3 id="회사-정보와-dart-연동">회사 정보와 DART 연동</h3>
+<ol>
+<li><strong>환경설정 → 기본 정보 → 회사</strong>에서 회사명을 입력하고 검색 버튼을 누릅니다.</li>
+<li>검색 결과에서 회사를 선택합니다. 회사명과 DART 고유번호가 입력됩니다.</li>
+<li>당기 코드·상장 시장·상장일을 확인하고 <strong>설정 저장</strong>을 누릅니다.</li>
+<li>DART 자료를 조회하려면 DART 키가 있어야 합니다.</li>
+<li><strong>환경설정 → 연결 → DART 연동</strong>의 입력칸에 발급받은 키를 붙여넣고 <strong>추가</strong>를 누릅니다. 발급처는 화면의 <strong>키 발급</strong> 링크로 열 수 있습니다.</li>
+</ol>
+<p>키는 여러 개 추가할 수 있습니다(여러 개를 한 번에 붙여넣을 때는 줄바꿈이나 쉼표로 구분). 등록된 키는 일부만 가려 보여 주고, <strong>삭제</strong>로 하나씩 지웁니다. 추가·삭제는 바로 반영되며 설정 저장이 필요하지 않습니다. 한도를 초과하면 다음 키를 사용합니다. 사용 내역은 <strong>시작 → 사용량 보기 → DART 호출 사용량</strong>에서 확인할 수 있습니다.</p>
+<h3 id="ai-에이전트-연결">AI 에이전트 연결</h3>
+<p><strong>환경설정 → 연결 → AI 에이전트</strong>에서 사용 여부·제공자·모델을 선택합니다. 필요한 API 키를 입력하고 <strong>설정 저장 → 지금 확인</strong> 순서로 작동 여부를 확인하세요.</p>
+<table>
+<thead>
+<tr>
+<th>연결 방식</th>
+<th>준비할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code·Codex·Antigravity 구독</td>
+<td>해당 CLI 설치와 로그인. KINDart의 API 키 입력은 필요하지 않습니다.</td>
+</tr>
+<tr>
+<td>Claude·Gemini·GPT·Solar API</td>
+<td>해당 제공자의 API 키. 사용 가능한 모델과 이용 조건은 제공자 계정에서 확인합니다.</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Ollama 실행과 사용할 모델 설치</td>
+</tr>
+</tbody>
+</table>
+<p>구독 방식은 데스크톱 앱과 별개로 CLI(터미널에서 실행하는 프로그램)가 필요합니다. KINDart는 화면 뒤에서 이 CLI를 불러 일을 시킵니다. Claude 데스크톱 앱이나 ChatGPT·Codex 앱을 이미 쓰고 있어도, 같은 구독 계정으로 CLI를 따로 설치하고 로그인해야 합니다. 별도 요금은 없고 같은 구독의 사용 한도를 함께 씁니다.</p>
+<h4 id="cli를-처음-설치하는-경우">CLI를 처음 설치하는 경우</h4>
+<p>가장 쉬운 방법은 <strong>환경설정 → 연결 → AI 에이전트</strong>에서 제공자를 고르고 <strong>지금 확인</strong>을 누르는 것입니다. 설치돼 있지 않으면 <strong>설치</strong> 버튼이 나옵니다. 누르면 터미널 창이 열리고 공식 설치기와 로그인이 차례로 실행됩니다. 첫 실행 설정 창에도 같은 버튼이 있습니다.</p>
+<ol>
+<li><strong>설치</strong>를 누릅니다. 열린 창에서 설치가 끝나면 로그인 화면이 이어서 열립니다.</li>
+<li>브라우저에서 구독 계정으로 로그인합니다.</li>
+<li>터미널 창을 닫고 KINDart에서 <strong>지금 확인</strong>을 누릅니다. KINDart를 다시 켤 필요는 없습니다.</li>
+</ol>
+<p>직접 설치하려면 터미널(Windows는 PowerShell)에서 아래 공식 명령을 실행하세요. Node.js나 npm은 필요하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>제공자</th>
+<th>macOS·Linux</th>
+<th>Windows(PowerShell)</th>
+<th>로그인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>curl -fsSL https://claude.ai/install.sh | bash</code></td>
+<td><code>irm https://claude.ai/install.ps1 | iex</code></td>
+<td><code>claude auth login</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td>
+<td><code>irm https://chatgpt.com/codex/install.ps1 | iex</code></td>
+<td><code>codex login</code></td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></td>
+<td><code>irm https://antigravity.google/cli/install.ps1 | iex</code></td>
+<td><code>agy</code> (처음 실행하면 브라우저가 열립니다)</td>
+</tr>
+</tbody>
+</table>
+<p>공식 안내: <a href="https://code.claude.com/docs/en/setup">Claude Code 설치</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></p>
+<p>모델 목록에 원하는 모델이 없으면 **직접 입력…**을 선택합니다. 목록에 오래된 정보라는 안내가 있으면 제공자에서 사용 가능한 모델명을 확인하세요. 가이드의 예시 모델명을 그대로 입력할 필요는 없습니다.</p>
+<p><strong>정형 추출 모델</strong>은 같은 API 제공자의 별도 모델을 지정하는 선택 항목입니다. 비워 두면 사용하지 않습니다. 별도 API 이용료가 발생할 수 있으며, CLI 구독에는 적용하지 않습니다.</p>
+<p>AI 에이전트를 사용하지 않아도 문서 변환·수동 편집은 할 수 있습니다. 리서치와 AI 에이전트에 요청하는 작성·검증에는 연결 설정이 필요합니다.</p>
+<h3 id="기준정보-준비">기준정보 준비</h3>
+<p><strong>환경설정 → 기본 정보 → 공시 자료</strong>에서 필요한 항목을 선택한 뒤 <strong>선택 항목 받기</strong>를 누르세요. 자료별 보유 건수와 기준일을 함께 확인할 수 있습니다.</p>
+<ul>
+<li><strong>기존 자료도 갱신</strong>을 끄면 없는 자료를 받습니다. 개정된 자료를 반영하려면 이 항목을 켜세요.</li>
+<li>**주기(일)**을 지정하면 프로그램 실행 중 해당 간격으로 갱신합니다. 작성기준·해설서·거래소 규정·서식 카탈로그는 따로 정하지 않아도 30일마다 받습니다. <code>0</code>은 자동 갱신을 사용하지 않는 값입니다.</li>
+<li>거래소 로그인이 필요한 자료는 같은 화면의 <strong>거래소 자료</strong>에서 직접 준비합니다. 서버에 올라온 자료는 <strong>서버에서 받기</strong>로 받습니다.</li>
+</ul>
+<h2 id="2-메뉴별-사용법">2. 메뉴별 사용법</h2>
+<p>변환, 서식·사례 검색, 자동 작업, XBRL(실험실)은 사이드바의 <strong>도구</strong>를 펼쳐서 엽니다.</p>
+<h3 id="시작">시작</h3>
+<p>처음 켜면 <strong>시작 준비</strong>에서 AI 연결·DART 키·기준 자료 상태를 확인합니다. 막힌 항목은 <strong>설정하기</strong>로 환경설정의 해당 탭을 엽니다. 준비가 끝나면 이 카드는 사라지지만, 사용 가이드 맨 위에서 언제든 같은 상태를 볼 수 있습니다.</p>
+<p>문서 작업, 리서치, 도구가 각각 무엇을 하는지 목록으로 안내하며, 이름을 누르면 그 메뉴로 이동합니다. 문서 작업은 DSD·KSD 공시 문서와 보고서를 만들고 고치는 곳, 리서치는 공시 실무 질문을 AI가 조사해 답하는 곳, 도구는 변환·서식·사례 검색·자동 작업·XBRL(실험실)을 모아 둔 곳입니다. 확인·진행할 작업이 아래에 보이고, 토큰과 DART 호출 내역은 <strong>사용량 보기</strong>를 펼쳐 확인하세요.</p>
+<h3 id="문서-작업">문서 작업</h3>
+<p><strong>문서 작업</strong>을 열면 기존 작업 목록이 먼저 나옵니다. 검색·상태·보관함으로 작업을 찾고, 새 작업은 <strong>새 문서 작업</strong>을 누릅니다. 빈 작업, 표준 서식, 기존 문서 파일, DART 공시 URL·접수번호 중 시작 방법을 선택하고 <strong>작업 생성</strong>을 누르세요.</p>
+<p>작업 화면의 대화와 작성 문서 아래에 <strong>자료와 산출물</strong>이 있습니다. 기존 산출물·첨부 자료·작업 파일·공용데이터 구분은 유지됩니다. <strong>보기</strong>를 누르면 같은 화면에서 자료를 읽으며 문서와 비교할 수 있습니다. 목록과 대화, 대화와 문서 사이 경계는 끌거나 방향키로 조정합니다. 자료 목록과 미리보기는 위쪽 열과 함께 맞춰집니다. 문서와 자료의 보기 배율은 각각 조정할 수 있습니다.</p>
+<h3 id="기록">기록</h3>
+<p><strong>기록</strong>은 문서 작업과 리서치를 한 목록에 모읍니다.</p>
+<ul>
+<li><strong>기존 작업 찾기</strong>: 작업 이름 검색과 상태 필터를 사용합니다. 작업 이름이나 <strong>보기</strong>를 누르면 상세 화면을 엽니다.</li>
+<li><strong>보관·복원</strong>: <strong>보관</strong>하면 기본 목록에서 제외합니다. 문서·산출물·활동 이력은 유지합니다. <strong>보관함</strong>을 켜고 <strong>복원</strong>하면 기본 목록으로 돌아옵니다. 실행 중인 작업은 먼저 중단해야 보관할 수 있습니다.</li>
+<li><strong>화면 이동</strong>: 다른 메뉴를 다녀와도 열어 둔 작업을 이어 볼 수 있습니다. 브라우저 뒤로가기·앞으로가기로 이전 화면을 확인할 수 있습니다.</li>
+<li><strong>AI 에이전트에 요청</strong>: 작성할 내용이나 검토할 사항을 입력합니다. Enter는 줄바꿈, Ctrl/⌘+Enter는 전송입니다. 문서 작업을 만들 때 지시 사항을 입력하면 생성 후 요청을 보냅니다.</li>
+<li><strong>완료 기준과 채점</strong>: 큰 작업을 요청하면 작업은 바로 시작되고, 잠시 뒤 대화창에 완료 기준이 나옵니다. 실행 중에 이 기준 확인, 고치기, 채점 안 함 중에서 고릅니다. 짧은 질문이나 작은 작업에는 나오지 않습니다. 작업이 끝나면 그 기준으로 따로 채점한 결과가 대화창에 나옵니다. 고르지 않았으면 처음 기준 그대로 채점합니다. 필수 기준을 못 맞췄거나 80점 미만이면 다시 하기, 로그 보내기, 닫기 중에서 고릅니다.</li>
+<li><strong>편집기 열기 점검</strong>: 작업이 끝났을 때 문서가 DART 편집기에서 열리지 않을 꼴이면 대화창에 알림이 붙고 완료 점검표에 편집기 열기 문제로 표시됩니다. 에이전트에게 편집기 열기 문제를 고쳐 달라고 요청하세요.</li>
+<li><strong>역할</strong>: <strong>작성</strong>은 값을 수정하고, <strong>검증</strong>은 문서를 수정하지 않고 점검합니다. <strong>조사</strong>는 사례·규정 등을 찾습니다.</li>
+<li><strong>자료 첨부</strong>: 자료 파일이나 폴더를 선택하거나 요청 영역에 끌어다 놓습니다. 폴더 안의 하위 구조도 유지합니다.</li>
+<li><strong>제공자·모델</strong>: 요청 옆에서 이번 요청에 사용할 값을 선택합니다. <strong>설정값 사용</strong>은 환경설정의 값을 사용하며, 여기서 선택한 값은 환경설정을 바꾸지 않습니다.</li>
+<li><strong>중단</strong>: 진행 중인 요청을 멈추려면 <strong>중단</strong>을 누르세요. 중단까지 시간이 걸릴 수 있으며, 그때까지 만든 파일은 남습니다.</li>
+</ul>
+<p>상세 화면의 동작은 <strong>문서 편집</strong>, <strong>자료·검증</strong>, <strong>엑셀로 편집</strong>으로 나뉩니다. <strong>엑셀 서식 받기</strong>로 파일을 받아 수정한 뒤 <strong>엑셀 서식으로 문서 반영</strong>으로 다시 올리세요. 문서 화면에서는 셀을 선택해 수정할 수 있습니다.</p>
+<p>단위서식을 추가하려면 목록에서 항목을 선택하고 <strong>선택 항목 삽입</strong>을 누릅니다. 항목 이름을 누르면 삽입 위치로 이동합니다. <strong>다음 작업</strong>과 <strong>미처리 항목</strong>에서 추가로 확인할 내용을 볼 수 있습니다.</p>
+<p>산출물은 최신순으로 보이고 이전 것은 접혀 있습니다. <strong>보기</strong> 또는 파일 이름으로 열고 <strong>파일 받기</strong>로 저장합니다. 대화에 나온 산출물 파일 이름을 누르면 바로 받습니다. 에이전트 지침 파일(AGENTS.md 등)은 산출물에 나오지 않습니다. 엑셀은 시트별로, 워드·파워포인트·한글 문서는 문단과 표로 확인할 수 있습니다. 큰 파일의 미리보기는 일부 내용만 표시할 수 있으므로 전체 내용은 파일을 받아 확인하세요.</p>
+<h3 id="변환">변환</h3>
+<p><strong>변환</strong>에서 파일을 선택한 뒤 변환 방향을 누릅니다.</p>
+<ul>
+<li><strong>DSD → 엑셀 / 엑셀 → DSD</strong>: DSD를 엑셀 서식으로 변환하고, 수정한 내용을 DSD로 되돌립니다.</li>
+<li><strong>KSD → 엑셀 / 엑셀 → KSD</strong>: 거래소 문서를 엑셀로 변환하거나 수정한 엑셀로 KSD를 만듭니다.</li>
+<li><strong>내용 확인</strong>: 선택한 KSD 파일의 내용을 확인합니다.</li>
+</ul>
+<p>DART 공시 URL이나 접수번호로 시작하려면 **문서 작업 → 새 문서 작업 → 기존 DART 공시(URL, 공시번호)**를 선택하세요.</p>
+<p>거래소 HTML 공시는 원본 KSD와 다릅니다. 해당 공시를 가져오면 서식과 추출값을 엑셀로 확인할 수 있지만, 추출값을 각 항목에 직접 옮겨야 할 수 있습니다. 화면의 편집 가능 여부와 엑셀 안의 안내를 확인하세요. 원본 KSD가 있다면 그 파일을 사용하는 편이 적합합니다.</p>
+<h3 id="서식사례-검색">서식·사례 검색</h3>
+<p>서식명·업무·서식 코드로 검색하거나 분류와 업무를 선택해 목록을 살펴봅니다. 거래소·DART 구분은 기관 필터로 선택합니다.</p>
+<ul>
+<li><strong>미리보기</strong>: 서식 내용을 확인하고 해당 서식으로 작업을 시작합니다.</li>
+<li><strong>유사사례</strong>: 서식별로 같은 종류의 공시를 찾습니다. 기간·시장·규모 조건으로 결과를 좁힐 수 있습니다.</li>
+</ul>
+<p>시장·규모 필터는 켜야 적용합니다. 규모 비교는 표시된 재무 기준일을 확인하세요. 규모 필터를 적용하면 재무정보가 없는 비상장사는 제외합니다. 말로 조건을 입력한 경우에는 검색 전에 화면에 반영된 조건을 확인하세요.</p>
+<h3 id="리서치">리서치</h3>
+<p><strong>새 리서치</strong>에서 질문과 참고 자료를 입력하고 <strong>리서치 시작</strong>을 누릅니다. 자료 파일은 요청란에 끌어다 놓거나 <strong>＋ 자료 파일</strong>을 눌러 고르며, 여러 개를 한 번에 넣을 수 있습니다. 한글(.hwpx) 양식을 첨부하고 채워 달라고 하면 칸 크기에 맞춰 채운 새 파일을 만듭니다. 옛 형식(.hwp)은 한글에서 .hwpx로 저장한 뒤 첨부하세요. 기존 리서치를 열면 앞선 결과를 참고하는 후속 질문을 보낼 수 있습니다.</p>
+<p>질문 입력은 Enter로 줄바꿈하고 Ctrl/⌘+Enter로 전송합니다. 진행 상태와 세부 작업 내역을 확인하고, 완료 후 답변·출처·산출물을 검토하세요. 리서치도 <strong>보관함</strong>에서 보관·복원할 수 있습니다.</p>
+<p>큰 조사를 요청하면 대화창에 완료 기준이 나오고, 끝나면 그 기준으로 채점한 결과가 붙습니다. 버튼과 동작은 문서 작업의 <strong>완료 기준과 채점</strong>과 같습니다.</p>
+<p>세무 쟁점도 리서치에서 조사할 수 있습니다. 국세청·재정경제부 세법해석(질의회신·사전답변)과 조세심판원 재결례를 찾아 본문을 탐색하고, 문서번호와 해석일자와 함께 응답합니다.</p>
+<p>반복해서 사용할 절차가 있다면 완료된 리서치의 <strong>자동 작업 후보로 등록</strong>을 누릅니다. 이후 <strong>자동 작업</strong>에서 조건을 정하고 프로그램을 만들 수 있습니다.</p>
+<h4 id="계산-결과-확인하기">계산 결과 확인하기</h4>
+<p>합계, 증감률, 지분율, 주당금액, 단위 환산, 평균 소요기간 등을 요청할 때 기준일과 단위, 분모, 반올림 기준을 함께 적으세요. 작업을 시작하기 전에 원본 표와 정정 자료를 첨부하면 AI가 로컬 계산 도구로 처리할 수 있습니다.</p>
+<ol>
+<li>AI가 원본 위치와 산식을 지정하면 프로그램이 값을 계산합니다.</li>
+<li>저장 후 원본 변경 여부를 확인하고 분수 연산으로 다시 계산합니다. 날짜는 달력일을 기준으로 대조합니다.</li>
+<li>근거가 없거나 값이 다르면 <strong>확인 필요</strong>로 표시합니다. 파일이 있어도 해당 수치는 검토 후 사용하세요.</li>
+</ol>
+<p>원본은 CSV·엑셀 셀, DSD 코드 필드, 한 줄에 금액 하나가 있는 TXT를 지원합니다. 계산 결과는 CSV·엑셀의 숫자 셀, DSD 변경 필드 또는 대화의 지정된 항목과 비교합니다. 수식 셀, 지원하지 않는 파일 형식, 실행 중 새로 수집한 자료 등은 자동 검산이 제한됩니다. 이때는 원본을 확보한 뒤 후속 질문으로 계산을 요청하세요.</p>
+<p>검산은 지정된 원본과 산식을 기준으로 합니다. 연결·별도 구분, 계정 선택, 정정 범위와 회계상 적절한 분모는 담당자가 검토하세요.</p>
+<h3 id="자동-작업">자동 작업</h3>
+<p>반복할 절차를 프로그램으로 등록해 수동 또는 주기로 실행합니다. 프로그램 생성·수정에는 AI 에이전트를 사용하고, 등록된 프로그램의 일반 실행에는 AI 에이전트를 호출하지 않습니다.</p>
+<ol>
+<li>후보에서 원하는 대상·기간·산출물 형식을 입력하고 <strong>자동 작업으로 만들기</strong>를 누릅니다.</li>
+<li>만들어진 입력칸을 확인하고 필요한 값을 입력합니다.</li>
+<li><strong>실행</strong>을 누른 뒤 결과·산출물·실행 기록을 확인합니다.</li>
+</ol>
+<p><strong>주기</strong>에서는 수동 실행·매일·매주·매월 중 하나를 선택하고 요일·날짜·시각을 지정합니다. 매월 실행일은 1~28일 중에서 선택합니다. 카드에 다음 실행 시각을 표시합니다.</p>
+<p>주기 실행은 <strong>프로그램이 켜져 있을 때만</strong> 작동합니다. 꺼져 있던 동안 지난 예정은 프로그램을 다시 켤 때 한 번 실행합니다. 제한 시간은 분 단위로 지정하며 기본 15분, 최대 120분입니다.</p>
+<p>기간을 실행일에 맞추려면 <code>today</code>, <code>yesterday</code>, <code>-7d</code>, <code>-1m</code>, <code>year_start</code> 같은 상대 날짜를 입력하세요. 실행 기록에서 실제 적용한 날짜를 확인할 수 있습니다. API 키 입력칸에 <strong>저장된 키 사용</strong>이 표시되면 환경설정의 키를 사용합니다.</p>
+<p>코드를 수정하려면 카드의 수정 요청 영역에 바꿀 내용을 적습니다. 이전 버전으로 되돌리는 기능과 실행 기록도 카드 메뉴에서 사용할 수 있습니다. 외부에서 만든 파이썬 스크립트는 리서치에 첨부하고 용도와 실행 조건을 설명하세요.</p>
+<h3 id="환경설정">환경설정</h3>
+<p>입력값을 바꾸면 화면 위의 <strong>설정 저장</strong>을 누릅니다. 자료 받기·파일 올리기 등 별도 버튼으로 실행하는 작업은 해당 버튼을 누를 때 반영합니다.</p>
+<ul>
+<li><strong>회사</strong>: 공시에 사용할 회사와 기간 정보를 확인합니다.</li>
+<li><strong>AI 에이전트</strong>: 제공자·모델·API 키를 설정하고 <strong>지금 확인</strong>으로 작동 여부를 확인합니다.</li>
+<li><strong>AGENT.md</strong>: 회사 표기·금액 단위 등 모든 요청에 적용할 추가 지침을 입력합니다. <strong>기본 지침 보기</strong>에서 프로그램의 기본 지침을 확인할 수 있습니다.</li>
+<li><strong>스킬</strong>: 사용자 생성 스킬의 자동 채택 여부와 대기 목록을 관리합니다. 외부 스킬은 GitHub 주소나 파일로 설치합니다.</li>
+<li><strong>MCP 서버</strong>: 사용할 도구 서버의 이름과 실행 명령 또는 URL을 등록합니다.</li>
+<li><strong>법령 조회</strong>: AI 에이전트가 현행 법령 조문을 국가법령정보센터에서 바로 읽습니다. 본인 법령 ID(open.law.go.kr 무료 신청)를 넣으면 국가법령정보센터에서 바로 읽습니다. 상법·자본시장법과 각 시행령, 증권의 발행 및 공시 등에 관한 규정(금융위 고시)과 시행세칙은 기본으로 들어 있어 검색에도 잡힙니다. 법제처 법령해석례와 판례, 국세청·재정경제부 세법해석, 조세심판원 재결례도 참고합니다. 법령 ID가 없으면 기본으로 들어 있는 법령만 읽습니다. 거래소 공시규정과 기업공시서식 작성기준은 국가법령정보센터에 없어 공시 자료(기준정보)에서 받습니다.</li>
+<li><strong>실행 로그 보내기</strong>: 문제가 생긴 실행의 로그를 개발자에게 보냅니다. 성격(리서치·문서 작업·자동 작업·시스템)으로 골라 한 건씩 또는 <strong>전체 선택</strong>으로 보냅니다. 작업별 <strong>실행 로그</strong> 창에서도 보낼 수 있습니다.</li>
+<li><strong>워크스페이스</strong>: 작업 문서와 산출물의 저장 위치를 지정합니다.</li>
+<li><strong>시스템 상태</strong>: 현재 버전을 확인하고 <strong>업데이트 확인</strong>으로 새 버전을 확인합니다.</li>
+</ul>
+<p>거래소 서식 분류표와 서식 파일은 처음 켤 때 서버에서 받습니다. 다시 받으려면 <strong>서버에서 받기</strong>를 누르세요. 직접 올리거나 스크립트로 받으려면 <strong>서식관리자</strong>를 펼칩니다. 분류표는 거래소 제출시스템에 로그인한 뒤 <strong>새로 만들기</strong> 화면의 <strong>EXCEL</strong> 버튼으로 받은 파일을 <strong>파일 올리기</strong>로 반영합니다. 거래소 서식 파일은 <strong>스크립트 만들기 → 복사</strong> 후, 로그인한 거래소 공시 시스템의 개발자도구 콘솔에서 실행합니다. 화면에 표시된 절차를 따라 준비하세요.</p>
+<h3 id="xbrl">XBRL</h3>
+<p><strong>XBRL 자료 가져오기</strong>에서 계정 매핑·재무제표 금액·주석 중 자료 종류를 선택합니다. <strong>샘플 내려받기</strong>로 형식을 확인하고 회사 자료를 입력한 YAML 파일을 <strong>가져오기</strong>로 올립니다.</p>
+<p>파일은 5MB 이하로 준비하세요. 형식 검증을 통과하면 반영하며, 기존 자료는 <code>backdata/.history/</code>에 별도로 보존합니다. 화면에 보존 위치를 표시합니다.</p>
+<p>재무제표와 주석을 조회하거나 <strong>인스턴스 검사</strong>로 참조 오류·중복 fact·항등식을 점검할 수 있습니다. 전체 XBRL 규격을 검증하는 기능은 아닙니다. 제출 파일 생성과 최종 확인은 DART 편집기에서 진행하세요.</p>
+<h2 id="3-자주-묻는-질문">3. 자주 묻는 질문</h2>
+<h3 id="파일과-설정은-어디에-저장하나요">파일과 설정은 어디에 저장하나요?</h3>
+<p>처음 실행할 때 고른 폴더 안에 <code>KINDart</code> 폴더가 만들어집니다. 기본 위치는 Windows <code>C:\KINDart</code>, macOS와 Linux는 홈 폴더의 <code>KINDart</code>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>폴더</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KINDart/workspace</code></td>
+<td>문서 작업 파일. 환경설정의 워크스페이스에서 변경할 수 있습니다.</td>
+</tr>
+<tr>
+<td><code>KINDart/research</code></td>
+<td>리서치가 끝날 때 복사되는 결과물(보고서·표·그림)</td>
+</tr>
+<tr>
+<td>사용자 홈의 <code>.kindart</code></td>
+<td>설정·키·받은 서식과 기준정보·기록</td>
+</tr>
+</tbody>
+</table>
+<p>Windows와 Linux는 실행파일도 <code>KINDart</code> 폴더로 복사한 뒤 그 위치에서 다시 시작합니다. 네트워크 폴더와 쓰기가 제한된 폴더는 추천하지 않습니다.</p>
+<h3 id="보관하면-파일도-없어지나요">보관하면 파일도 없어지나요?</h3>
+<p>아닙니다. 작업·리서치를 보관해도 문서·산출물·활동 이력은 유지합니다. 보관함에서 복원할 수 있습니다.</p>
+<h3 id="ai-에이전트-연결-확인에-실패하면-어떻게-하나요">AI 에이전트 연결 확인에 실패하면 어떻게 하나요?</h3>
+<p>화면의 오류와 안내를 먼저 확인하세요. CLI 설치·로그인, API 키, 모델 접근 권한, 제공자의 사용 한도를 확인한 뒤 <strong>지금 확인</strong>을 다시 누릅니다. 설정한 제공자와 오류에 표시된 제공자가 같은지도 확인하세요.</p>
+<h3 id="작업-자료가-외부로-전송되나요">작업 자료가 외부로 전송되나요?</h3>
+<p>작업 파일과 기록은 지정한 저장 위치에 보관합니다. 외부 AI 제공자나 도구를 사용하는 요청에서는 지시문과 작업에 필요한 자료가 해당 서비스로 전달될 수 있습니다. 로컬 저장과 외부 서비스 이용은 구분해 확인하세요.</p>
+<p>실행 로그는 <strong>보내기</strong>를 누를 때만 개발자 서버로 갑니다. 키·사용자 폴더 이름·이메일·전화번호는 가려서 보내고, 질문과 공시 내용은 그대로 보냅니다.</p>
+<h3 id="프로그램을-닫아도-자동-작업이-실행되나요">프로그램을 닫아도 자동 작업이 실행되나요?</h3>
+<p>아닙니다. 주기 실행과 기준정보 자동 갱신에는 실행 중인 KINDart가 필요합니다.</p>
+</main>
+<footer><a href="https://github.com/nKiNk/openKINDart">GitHub</a> · <a href="https://github.com/nKiNk/openKINDart/releases">Releases</a></footer></body></html>

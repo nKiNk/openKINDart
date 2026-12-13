@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINDart — DART 전자공시 작성·검증·리서치 AI 오픈소스</title><meta name="description" content="KINDart는 상장회사 공시 담당자와 회계·재무 실무자를 위한 오픈소스 AI 업무 도구입니다. 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서를 작성·편집·검증하고, OpenDART를 활용해 공시 사례와 기업 재무정보를 조사합니다. 엑셀 연동, 정기">
+<link rel="canonical" href="https://nkink.github.io/openKINDart/"><link rel="alternate" hreflang="ko" href="https://nkink.github.io/openKINDart/"><link rel="alternate" hreflang="en" href="https://nkink.github.io/openKINDart/en.html">
+<meta property="og:title" content="KINDart — DART 전자공시 작성·검증·리서치 AI 오픈소스"><meta property="og:type" content="website">
+<meta property="og:description" content="KINDart는 상장회사 공시 담당자와 회계·재무 실무자를 위한 오픈소스 AI 업무 도구입니다. 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서를 작성·편집·검증하고, OpenDART를 활용해 공시 사례와 기업 재무정보를 조사합니다. 엑셀 연동, 정기">
+<meta property="og:url" content="https://nkink.github.io/openKINDart/"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "description": "KINDart는 상장회사 공시 담당자와 회계·재무 실무자를 위한 오픈소스 AI 업무 도구입니다. 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서를 작성·편집·검증하고, OpenDART를 활용해 공시 사례와 기업 재무정보를 조사합니다. 엑셀 연동, 정기"}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body><nav><a href="index.html">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a></nav><main><h1 id="kindart--dart-전자공시-작성검증리서치-ai-오픈소스">KINDart — DART 전자공시 작성·검증·리서치 AI 오픈소스</h1>
+<p>KINDart는 상장회사 공시 담당자와 회계·재무 실무자를 위한 오픈소스 AI 업무 도구입니다. 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서를 작성·편집·검증하고, OpenDART를 활용해 공시 사례와 기업 재무정보를 조사합니다. 엑셀 연동, 정기보고서 이월, 재무제표 주석 점검, 공시 자동화를 지원합니다.</p>
+<p><a href="en.html">English</a> · <a href="guide.html">사용 가이드</a> · <a href="examples.html">업무별 예시 요청</a> · <a href="faq.html">FAQ</a></p>
+<p>KINDart is an open-source AI assistant for Korean corporate disclosure, regulatory filing preparation, DART document editing, OpenDART research, and financial reporting automation.</p>
+<p><strong>이런 일을 합니다</strong></p>
+<p>문서 작성</p>
+<ul>
+<li>DART 편집기 파일(.dsd)을 편집하고 엑셀파일과 연결</li>
+<li>빈 칸, 합계 불일치, 전기 대비 급변동을 AI 점검표로 확인</li>
+<li>사업·분기·반기보고서를 다음 회차로 밀고 전기와 대조</li>
+<li>거래소 공시 서식을 찾아 작성</li>
+<li>한국공인회계사회 공시사항 점검표로 주석 점검</li>
+<li>작업 전과 후의 문서 차이 비교</li>
+<li>한글(.hwpx) 양식 자동 작성</li>
+</ul>
+<p>리서치와 분석</p>
+<ul>
+<li>전자공시를 기간·유형·회사별로 집계하고 분석</li>
+<li>공시 서식과 사례를 특정 일자 또는 이벤트 뒤 경과 기간 기준으로 검색</li>
+<li>공시 전후 주가 반응 비교</li>
+<li>공시 서식의 개정 전후 수정 사항 비교</li>
+<li>작성기준·해설서·거래소 규정을 근거로 공시 필요 사항 점검</li>
+<li>현행 법령 조문, 법령해석례, 판례 조회</li>
+<li>세법 해석례와 조세심판 결정 분석</li>
+<li>재무제표와 사채 발행 내역을 표와 차트로 정리</li>
+</ul>
+<p>반복 업무</p>
+<ul>
+<li>자주 하는 공시 업무를 자동 작업으로 등록해 다시 실행</li>
+<li>스킬과 MCP 서버를 더해 AI 에이전트가 쓸 도구 확장</li>
+</ul>
+<p><strong>다운로드</strong>: <a href="https://github.com/nKiNk/openKINDart/releases/latest">최신 릴리스</a> · Windows · macOS · Linux · 무설치 실행파일</p>
+<h2 id="공시업무-사용-사례">공시업무 사용 사례</h2>
+<table>
+<thead>
+<tr>
+<th>하고 싶은 일</th>
+<th>시작 메뉴</th>
+<th>예시 요청과 확인 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분기보고서 본문과 재무제표 주석 대조</td>
+<td>문서 작업 → 검증</td>
+<td><a href="quarterly.html">연결·별도, 금액 단위, 누락 확인</a></td>
+</tr>
+<tr>
+<td>주주총회 소집공고 초안 작성</td>
+<td>문서 작업 → 작성</td>
+<td><a href="meeting.html">확정 안건과 일시·장소 반영</a></td>
+</tr>
+<tr>
+<td>임원 보수 기재 항목 검토</td>
+<td>문서 작업 → 조사</td>
+<td><a href="pay.html">작성기준과 이전 보고서 비교</a></td>
+</tr>
+<tr>
+<td>자기주식 취득 예정금액 조사</td>
+<td>서식·사례 검색 → 유사사례</td>
+<td><a href="treasury.html">산정 근거와 정정 이력 비교</a></td>
+</tr>
+<tr>
+<td>재무제표 수치 비교</td>
+<td>리서치</td>
+<td><a href="financials.html">별도 기준으로 비교표 만들기</a></td>
+</tr>
+<tr>
+<td>상장예비심사 청구 결과 분석</td>
+<td>리서치</td>
+<td><a href="listing.html">청구 연도별 집계와 차트</a></td>
+</tr>
+<tr>
+<td>상장 트랙별 평균 소요기간 비교</td>
+<td>리서치</td>
+<td><a href="listing-duration.html">예비심사 청구부터 승인·상장까지</a></td>
+</tr>
+<tr>
+<td>신규 상장사 규모별 주관사 수수료 비교</td>
+<td>리서치</td>
+<td><a href="ipo-fees.html">공모금액 구간별 수수료와 수수료율</a></td>
+</tr>
+<tr>
+<td>공시 서식별 외부평가의견서 확인</td>
+<td>리서치</td>
+<td><a href="attachments.html">첨부 현황표와 원문 목록 만들기</a></td>
+</tr>
+<tr>
+<td>DSD와 엑셀 사이에서 표 수정</td>
+<td>변환</td>
+<td><a href="dsd-excel.html">수정 전후 대조</a></td>
+</tr>
+<tr>
+<td>정기보고서를 다음 회차로 이월</td>
+<td>문서 작업</td>
+<td><a href="rollover.html">기간·수치 구분</a></td>
+</tr>
+<tr>
+<td>공시 전후 주가 반응 비교</td>
+<td>리서치</td>
+<td><a href="event-study.html">거래일 기준 수익률</a></td>
+</tr>
+<tr>
+<td>XBRL 제출 전 자체 점검</td>
+<td>XBRL</td>
+<td><a href="xbrl.html">계정 매핑과 금액</a></td>
+</tr>
+<tr>
+<td>거래소 공시 초안 작성</td>
+<td>서식·사례 검색</td>
+<td><a href="kind-form.html">KIND 서식과 첨부 자료</a></td>
+</tr>
+<tr>
+<td>반복 공시 조회 자동화</td>
+<td>자동 작업</td>
+<td><a href="automation.html">조회 기간과 중복 확인</a></td>
+</tr>
+<tr>
+<td>AI 에이전트에 조회 도구 연결</td>
+<td>환경설정</td>
+<td><a href="mcp.html">MCP 연결 확인</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="화면">화면</h2>
+<table>
+<thead>
+<tr>
+<th>서식·사례 검색: 분류 탭 · 업무 트리 · 서식과 첨부</th>
+</tr>
+</thead>
+</table>
+<p>| <img src="images/02-search.png" alt="서식·사례 검색" /> |</p>
+<table>
+<thead>
+<tr>
+<th>문서 작업: DART 편집기와 동일하게 셀을 눌러 편집</th>
+<th>시작: 진행 중 작업 · 사용량</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/05-viewer.png" alt="문서 작업" /></td>
+<td><img src="images/01-home.png" alt="시작" /></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>문서 작업 목록: 기존 공시 URL · 서식으로 작업 시작</th>
+<th>환경설정: 연결 · 기준정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/03-works.png" alt="문서 작업 목록" /></td>
+<td><img src="images/04-settings.png" alt="환경설정" /></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠ <strong>개발 중</strong>: 아래 &quot;현재 상태&quot; 표를 참고하세요. 설계 원칙을 지향하며
+아직 개발 진행중입니다.</p>
+</blockquote>
+<h2 id="설계-원칙">설계 원칙</h2>
+<ol>
+<li><strong>로컬 실행</strong>: 운영체제에 맞는 실행파일을 열고 필요한 서비스에 본인의 API 키를 등록합니다.</li>
+<li><strong>편집 기능은 에이전트 없이 실행</strong>: 변환·편집·재대사·엑셀 서식·XBRL 이 LLM 없이 동작하는
+것을 보장합니다. 물론 에이전트가 있으면 문서 작성이 훨씬 편해집니다.</li>
+<li><strong>데이터는 개인 컴퓨터에</strong>: 문서·백데이터는 <strong>로컬 디렉터리</strong>(&quot;워크스페이스&quot;)에
+저장됩니다. 문서 편집 이력은 애플리케이션이 관리하고, 연구 저장소는 로컬 git에
+완료 시점을 기록합니다. 업데이트 확인과 자료 조회 등에는 외부 서비스를 이용합니다.
+외부 AI를 사용하면 요청과 처리에 필요한 자료가 제공자에게 전달될 수 있습니다. <a href="faq.html#%EC%9E%90%EB%A3%8C%EC%99%80-%EB%B3%B4%EC%95%88">자료와 보안</a></li>
+<li><strong>교체 가능 에이전트</strong>: LLM(모델·실행 방식)을 자유롭게 선택할 수 있습니다.</li>
+</ol>
+<h2 id="주요-특징">주요 특징</h2>
+<h3 id="문서-작업">문서 작업</h3>
+<ul>
+<li><strong>DART DSD와 거래소 KSD 모두 지원</strong>: 정기·주요사항보고(DART 편집기 .dsd)와
+거래소 공시(KIND 제출 .ksd, 거래소 서식 파일)를 AI를 통해 처리합니다. 서식은 공식 서버에서
+직접 다운로드합니다. 자주 사용되는 법령, 거래소 서식(ksd), 상장사 목록 등
+일부 자료는 KINDart 서버에서 중계합니다. DART 편집기처럼 서식 분류표로 서식을 찾고,
+<strong>미리보기</strong>로 확인한 뒤 작업을 시작할 수 있습니다.</li>
+<li><strong>문서 화면에서 바로 편집</strong>: DART 편집기 화면 그대로 보면서 셀을 눌러 수정합니다.
+문서 내 검색, 개별단위서식 추가, 주석의 새 표, 표준 재무제표의 계정 행 추가를 AI가 수행합니다.</li>
+<li><strong>수정 이력 관리</strong>: 모든 편집은 검증(XML 정합·이미지 보존)을 통과해야 적용하고,
+이전 값·새 값·수정자·시각을 활동 기록에 남깁니다. <strong>작업 전과 비교</strong>로 실행 전
+문서와 달라진 부분을 확인합니다.</li>
+<li><strong>백데이터 단일 정본(SSOT)과 재대사</strong>: 문서의 숫자를 정본과 자동 대조해(단위를
+읽고 ±1 단수차 허용) 불일치를 찾고, 문서와 정본 중 하나로 일괄 정리합니다.</li>
+<li><strong>엑셀 서식 왕복</strong>: 문서를 엑셀 서식으로 받아 엑셀에서 채우고, 다시 올리면 .dsd 로
+복원합니다(수식 셀은 Excel 계산 값 사용, 원본을 함께 담아 무손실 변환).</li>
+<li><strong>기존 공시에서 시작</strong>: DART 공시 URL이나 접수번호로 문서를 가져오고, 직전
+보고서의 서식이 업데이트된 경우 새로운 서식을 적용합니다.</li>
+</ul>
+<h3 id="리서치와-조회">리서치와 조회</h3>
+<ul>
+<li><strong>공시 실무 리서치</strong>: 질문과 자료 파일을 주면 AI 에이전트가 조사해 답변·출처·산출물을
+남깁니다. 규모가 큰 조사는 완료 기준을 먼저 보여 주고, 끝나면 그 기준으로 채점합니다.</li>
+<li><strong>조회 자료</strong>: DART 공시 목록과 원문, 거래소 상장 목록, 현행 법령 조문,
+법령해석례·판례, 국세청·재정경제부 세법해석, 조세심판원 재결례를 조회합니다.</li>
+<li><strong>작성안내 지식베이스</strong>: 받아 둔 서식의 기재요령·작성지침, 거래소 규정 본문,
+감독기관 안내서(기업공시서식 작성기준·실무안내·공시상장관리해설서)를 색인합니다.
+AI 에이전트는 <strong>추측 대신 출처를 인용해</strong> 답합니다(서식 코드·버전·쪽수).</li>
+<li><strong>문서 양식 지원</strong>: LLM이 일반적으로 처리하는 MS office, MD 파일 외에도 한글(.hwpx),
+DSD, KSD 파일로 결과물을 만들 수 있습니다.</li>
+</ul>
+<h3 id="자동-작업과-스킬">자동 작업과 스킬</h3>
+<ul>
+<li><strong>자동 작업</strong>: 반복할 절차를 프로그램으로 등록해 수동 또는 주기(매일·매주·매월)로
+실행합니다. 만들고 고칠 때는 AI 에이전트를 사용하고, 실제 실행은 코드만으로 수행합니다.</li>
+<li><strong>스킬</strong>: 끝난 리서치의 절차를 스킬로 남겨 다음 작업에 다시 사용합니다. 기본 스킬이
+들어 있고, 외부 스킬은 GitHub 주소나 파일로 설치합니다. MCP 서버도 등록할 수 있습니다.</li>
+</ul>
+<h3 id="실행-환경">실행 환경</h3>
+<ul>
+<li><strong>AI 에이전트 선택</strong>: LLM이 없어도 변환과 수동 편집은 동작합니다. LLM
+연결 방식은 구독(Claude Code·Codex·Antigravity CLI), API 키(Claude·Gemini·GPT·Solar),
+로컬(Ollama)을 지원합니다. 대략적인 토큰 사용량과 요금을 작업별로 기록합니다.</li>
+<li><strong>다중 DART 키 지원</strong>: 키를 여러 개 등록하면 한도를 넘을 때 돌려가며 사용합니다.</li>
+<li><strong>KINDart 창</strong>: Windows와 macOS는 실행파일을 켜면 KINDart 창이 열립니다(Linux는
+브라우저). 새 작업창과 분할 보기를 지원하고, 작업이 끝나면 운영체제 알림을 보냅니다.</li>
+<li><strong>업데이트</strong>: 새 버전이 나오면 화면에 업데이트 사항과 내역을 보여 줍니다.</li>
+</ul>
+<h2 id="현재-상태-2026-12-12">현재 상태 (2026-12-12)</h2>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>코어 라이브러리</td>
+<td>✅ codec·splice·locator·revision·form·body_edit·ksd·backdata·xbrl</td>
+</tr>
+<tr>
+<td>변환 (dsd↔엑셀 서식)</td>
+<td>✅ API + UI 동작(왕복)</td>
+</tr>
+<tr>
+<td>작업 (생성·지시·활동)</td>
+<td>✅ API + UI 동작. 메타·활동은 LocalStore, 문서는 워크스페이스 디렉터리</td>
+</tr>
+<tr>
+<td>AI 에이전트 실행</td>
+<td>✅ 구독 CLI(Claude Code·Codex·Antigravity) · API(Claude·Gemini·GPT·Solar) · Ollama · 사용 안 함(대기 큐)</td>
+</tr>
+<tr>
+<td>편집·재대사</td>
+<td>✅ 문서 등록·셀 편집(검증 게이트+이력) · 재대사(문서×정본 대조) · 불일치 양방향 일괄 정리</td>
+</tr>
+<tr>
+<td>문서 뷰어·편집기</td>
+<td>✅ HTML 렌더 + 셀 편집 · 문서 안 찾기 · 작업 전과 비교 · 배율</td>
+</tr>
+<tr>
+<td>문서 구조 편집</td>
+<td>✅ 단위서식 추가·삭제 · 주석 새 표 · 표준 재무제표 계정 행 · 이월 · 공시 URL 문서 가져오기</td>
+</tr>
+<tr>
+<td>리서치</td>
+<td>✅ 질문+자료 파일 → 계획 검토 → 조사 → 답변·산출물 · 완료 기준과 채점 · 후속 질문</td>
+</tr>
+<tr>
+<td>조회 도구</td>
+<td>✅ DART 공시·원문 · 거래소 상장 목록 · 법령·해석례·판례 · 세법해석·조세심판 재결례</td>
+</tr>
+<tr>
+<td>자동 작업</td>
+<td>✅ 후보 등록 · 시험 실행 후 등록 · 주기 실행(프로그램이 켜져 있는 동안) · 실행 기록</td>
+</tr>
+<tr>
+<td>스킬·MCP</td>
+<td>✅ 사용자 생성 스킬 · 기본 스킬 · 외부 스킬 설치 · MCP 서버 등록</td>
+</tr>
+<tr>
+<td>한글 양식</td>
+<td>✅ .hwpx 양식 채우기(.hwp 는 .hwpx 로 저장한 뒤 사용)</td>
+</tr>
+<tr>
+<td>XBRL (실험실)</td>
+<td>✅ 재무제표·주석 조회와 제출 전 자체 검사(제출 파일 생성은 DART 편집기에서)</td>
+</tr>
+<tr>
+<td>서식</td>
+<td>✅ 거래소 서식 분류표 469건 · 미리보기 · 엑셀 서식/문서 파일 받기 · 첨부·단위서식 트리</td>
+</tr>
+<tr>
+<td>서식·사례 검색</td>
+<td>✅ 분류 탭·업무 트리 통합 검색 · DART 유사사례</td>
+</tr>
+<tr>
+<td>거래소(KSD)</td>
+<td>✅ ksd↔엑셀·내용 확인</td>
+</tr>
+<tr>
+<td>지식베이스</td>
+<td>✅ 기재요령·규정·안내서 색인(sqlite FTS5) · 에이전트 도구 <code>search_guide</code></td>
+</tr>
+<tr>
+<td>첫 실행</td>
+<td>✅ 기준정보를 배경에서 자동으로 받아 색인</td>
+</tr>
+<tr>
+<td>실행파일·창</td>
+<td>✅ Windows·macOS·Linux 실행파일 · KINDart 창(Windows·macOS) · 화면에서 업데이트</td>
+</tr>
+<tr>
+<td><code>kindart init</code> / <code>doctor</code></td>
+<td>✅ 설정 생성·헬스체크</td>
+</tr>
+</tbody>
+</table>
+<h2 id="빠른-시작-one-command-실행">빠른 시작 (One-Command 실행)</h2>
+<p>Node.js, npm, Webpack 등 프론트엔드 빌드 도구가 <strong>필요 없습니다</strong> (100% Pure Python + Vanilla Web Stack).</p>
+<p><strong>실행파일 (권장)</strong></p>
+<p><a href="https://github.com/nKiNk/openKINDart/releases/latest">릴리스</a>에서 받아 실행합니다.
+파이썬이 없는 PC 에서도 실행가능합니다. 새 버전이 나오면 화면에서 알려 줍니다.</p>
+<table>
+<thead>
+<tr>
+<th>운영체제</th>
+<th>파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td><code>kindart.exe</code></td>
+</tr>
+<tr>
+<td>macOS Apple Silicon</td>
+<td><code>KINDart-mac.zip</code> (앱) 또는 <code>kindart</code> (받은 뒤 <code>chmod +x kindart</code>)</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td><code>kindart-linux</code> (받은 뒤 <code>chmod +x kindart-linux</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Windows와 macOS는 KINDart 창이 열리고, Linux는 브라우저가 열립니다. 열리지 않으면
+실행 창에 표시된 주소(기본 <code>http://127.0.0.1:8899</code>)로 접속하세요. 처음 켜면 설치 폴더를
+고르고(기본 위치는 Windows <code>C:\KINDart</code>, macOS·Linux는 홈 폴더의 <code>KINDart</code>), <strong>시작 준비</strong>에서
+AI 에이전트 연결·DART 키·기준정보 상태를 확인합니다. 자세한 사용법은
+<a href="guide.html">사용 가이드</a>를 보세요.</p>
+<p>설정(회사·AI 에이전트·API 키)은 화면의 <strong>환경설정</strong>에서도 바꿀 수 있습니다.</p>
+<h2 id="아키텍처-요약">아키텍처 (요약)</h2>
+<ul>
+<li>코어: 코덱·자료 수집·지식 검색·설정·저장. 서버 계층을 import하지 않습니다.</li>
+<li>서버: API·스케줄·계획 감리·제공자 어댑터. 시작과 종료는 FastAPI lifespan에서 관리합니다.</li>
+<li>실행: 작업·리서치·즉답·자동 작업을 공통 실행 서비스로 접수하고 실행 ID·상태를 기록합니다.</li>
+<li>저장: 문서·작업 JSON은 로컬 파일 정본, 조회 색인·새 사용량·실행 기록은 SQLite입니다.</li>
+<li>UI: HTML, CSS, 기능별 JavaScript 정적 파일. 제공자별 API 형식은 어댑터에서만 번역합니다.</li>
+<li>연구 저장소는 로컬 git을 사용하며 원격 push나 외부 호스팅은 자동으로 하지 않습니다.</li>
+<li>현재 실행 서비스는 단일 서버 프로세스를 대상으로 합니다.</li>
+</ul>
+<h2 id="문서">문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="guide.html">docs/USER_GUIDE.md</a></td>
+<td>사용 가이드: 처음 사용하기 · 메뉴별 사용법 · 자주 묻는 질문</td>
+</tr>
+<tr>
+<td><a href="support.html">지원 범위와 데이터 처리</a></td>
+<td>입력·출력 형식과 외부 서비스 이용 범위</td>
+</tr>
+<tr>
+<td><a href="examples.html">업무별 사용 사례</a></td>
+<td>문서 작성·검증과 리서치에 쓸 예시 요청 및 결과 확인 방법</td>
+</tr>
+<tr>
+<td><a href="faq.html">docs/FAQ.md</a></td>
+<td>자주 묻는 질문: 시작하기 · 문서 작업 · 리서치와 분석 · 자료와 보안 · 확장</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nKiNk/openKINDart/blob/main/server/ui/updates.md">server/ui/updates.md</a></td>
+<td>버전별 업데이트 내역(사용자용)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="면책">면책</h2>
+<p>이 도구는 공시 서류 작성을 돕는 보조 수단입니다. <strong>제출 서류의 최종 책임은 제출인에게
+있으며</strong>, 법령 해석·기한 계산·자동 작성 결과의 정확성을 보증하지 않습니다. 제출 전
+반드시 직접 검토하세요.</p>
+<h2 id="라이선스">라이선스</h2>
+<ul>
+<li>코드: <strong>Apache-2.0</strong> (<a href="https://github.com/nKiNk/openKINDart/blob/main/LICENSE">LICENSE</a>)</li>
+<li><a href="sources.html">제3자 자료 출처 및 라이선스</a></li>
+</ul>
+<h2 id="디렉터리">디렉터리</h2>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/</code></td>
+<td>codec(DSD·엑셀 서식·ksd) · revision(편집·검증) · backdata(SSOT 재대사) · dart·law(조회) · knowledge(지식베이스) · xbrl · automations · skills</td>
+</tr>
+<tr>
+<td><code>server/</code></td>
+<td>app(조립) · api(라우터) · ui · adapters(agent·storage·auth·vcs) · cli(init/doctor)</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>기본 스킬 · 기준정보(거래소 서식 분류표·법령·상장사 목록)</td>
+</tr>
+<tr>
+<td><code>deploy/</code></td>
+<td>Dockerfile · docker-compose · 설치 목록</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>사용 가이드 · 화면 그림 · 기능 구조도</td>
+</tr>
+<tr>
+<td><code>workspace-template/</code></td>
+<td>워크스페이스 템플릿(백데이터 스키마 예시 등)</td>
+</tr>
+</tbody>
+</table>
+</main>
+<footer><a href="https://github.com/nKiNk/openKINDart">GitHub</a> · <a href="https://github.com/nKiNk/openKINDart/releases">Releases</a></footer></body></html>
