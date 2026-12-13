@@ -196,7 +196,7 @@ async function openWork(tid){
     +'<option value="조사">조사 · 사례·규정을 찾습니다</option>'
     +'</select></label>'
     +'<select id="wkEng" class="wk-ask-opt" onchange="loadPickModels(&quot;wk&quot;)" style="font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px">'
-    +'<option value="">설정 공급자</option><option value="claude_code">Claude Code 구독</option><option value="codex">Codex 구독</option><option value="antigravity">Antigravity 구독</option><option value="gemini">Gemini</option>'
+    +'<option value="">기본 LLM공급자</option><option value="claude_code">Claude Code 구독</option><option value="codex">Codex 구독</option><option value="antigravity">Antigravity 구독</option><option value="gemini">Gemini</option>'
     +'<option value="anthropic">Claude API</option><option value="openai">GPT</option>'
     +'<option value="solar">Solar</option><option value="ollama">Ollama</option></select>'
     +'<select id="wkMdl" class="wk-ask-opt" style="font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px">'

@@ -66,11 +66,23 @@ def render(source, text):
 
 
 def page(slug, source, text):
+    actions = ""
+    if slug == "index":
+        # Keep live GitHub badges on the README only. The site loads local assets.
+        text = re.sub(r"^\[!\[.*?\]\(https://img\.shields\.io/.*$|^\[무료 다운로드\].*$", "", text, flags=re.M)
+        actions = (f'<div class="actions"><a href="{REPO}/releases/latest">무료 다운로드</a>'
+                   f'<a href="{REPO}">GitHub에서 보기</a><a href="{REPO}" aria-label="GitHub에서 KINDart Star 누르기">⭐ Star</a>'
+                   '<a href="guide.html">사용 가이드</a></div>')
     title = text.splitlines()[0].lstrip("# ")
     if "KINDart" not in title:
         title += " | KINDart"
     intro = text.split("\n\n")[1].replace("**", "")
     description = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", intro)[:155]
+    description = {
+        "guide": "KINDart 설치부터 OpenDART 인증키와 LLM공급자 연결, DSD·KSD 편집, 엑셀 반영, 공시 검증과 리서치까지 단계별로 안내합니다.",
+        "faq": "KINDart의 지원 파일과 운영체제, AI 이용 비용, 미공개 자료의 전송 범위, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
+        "examples": "공시 작성과 엑셀 연동, 재무제표 검증, 기업분석, IPO 조사와 자동화를 위한 예시 요청문과 결과 확인 방법을 업무별로 찾으세요.",
+    }.get(slug, description)
     lang = "en" if slug == "en" else "ko"
     url = urljoin(BASE, "" if slug == "index" else slug + ".html")
     image = urljoin(BASE, "images/05-viewer.png")
@@ -87,6 +99,9 @@ def page(slug, source, text):
                   "name": "KINDart", "operatingSystem": "Windows, macOS, Linux",
                   "applicationCategory": "BusinessApplication", "url": BASE,
                   "downloadUrl": REPO + "/releases/latest", "description": description}
+    body = render(source, text)
+    if actions:
+        body = body.replace("</p>", "</p>" + actions, 1)
     html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -97,7 +112,7 @@ def page(slug, source, text):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><nav>{nav}</nav><main>{render(source, text)}</main>
+<body><nav>{nav}</nav><main>{body}</main>
 <footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
     return url
@@ -106,18 +121,40 @@ def page(slug, source, text):
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     urls = []
+    old_pages = set()
+    previous = OUT / "sitemap.xml"
+    if previous.exists():
+        from xml.etree import ElementTree
+        for item in ElementTree.parse(previous).iterfind(".//{*}loc"):
+            name = (item.text or "").removeprefix(BASE)
+            if re.fullmatch(r"[a-z0-9-]+\.html", name):
+                old_pages.add(name)
     for source, slug in PAGES.items():
         text = (ROOT / source).read_text(encoding="utf-8")
         if slug == "examples":
             intro, *cases = text.split('<a id="')
-            text = intro
+            text, contents = intro.split("**주제별로 시작하기**")
+            groups = dict((key, label) for label, key in re.findall(r"\[([^\]]+)\]\(#([\w-]+)\)", contents))
+            grouped = {}
             for case in cases:
                 anchor, body = case.split('"></a>\n## ')
-                body = body.split("\n[자주 묻는 질문]")[0].strip()
-                title = body.splitlines()[0]
-                text += f"- [{title}](EXAMPLES.md#{anchor})\n"
-                urls.append(page(anchor, source, "# " + body + "\n\n[전체 사례](EXAMPLES.md) · [FAQ](FAQ.md)"))
+                if anchor in groups:
+                    section = groups[anchor]
+                    grouped[section] = {}
+                grouped[section][anchor] = body.split("\n[자주 묻는 질문]")[0].strip()
+            for section, articles in grouped.items():
+                text += f"\n## {section}\n\n"
+                links = {key: f"[{article.splitlines()[0]}](EXAMPLES.md#{key})"
+                         for key, article in articles.items()}
+                for anchor, body in articles.items():
+                    text += f"- {links[anchor]}\n"
+                    related = "".join(f"- {link}\n" for key, link in links.items() if key != anchor)
+                    detail = ("# " + body + f"\n\n## 함께 볼 사례 · {section}\n\n" + related
+                              + "\n[전체 사례](EXAMPLES.md) · [사용 가이드](USER_GUIDE.md) · [FAQ](FAQ.md)")
+                    urls.append(page(anchor, source, detail))
         urls.append(page(slug, source, text))
+    for name in old_pages - {url.removeprefix(BASE) for url in urls}:
+        (OUT / name).unlink(missing_ok=True)
     images = OUT / "images"
     images.mkdir(exist_ok=True)
     for image in re.findall(r"docs/images/([\w.-]+\.png)", (ROOT / "README.md").read_text(encoding="utf-8")):
@@ -129,6 +166,11 @@ nav a:first-child{font-weight:800;margin-right:auto}a{color:#075ca3;text-underli
 h1,h2,h3{line-height:1.4;margin:2rem 0 1rem;word-break:keep-all}h1{font-size:clamp(1.7rem,4vw,2.5rem)}
 table,pre{display:block;overflow:auto}td,th{padding:.55rem;border-bottom:1px solid #dae2eb;text-align:left}
 th,blockquote,pre{background:#f1f6fa}blockquote,pre{margin:1rem 0;padding:.6rem 1.3rem;border-left:4px solid #197569}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0 2rem}
+.actions a{border:1px solid #b7cbd8;border-radius:.5rem;text-decoration:none;padding:.5rem 1rem;font-weight:650}
+.actions a:first-child{background:#075ca3;color:#fff;border-color:#075ca3}
+.actions a:hover,.actions a:focus-visible{text-decoration:underline}
+@media(max-width:600px){nav{gap:.5rem 1rem}.actions{display:grid;grid-template-columns:1fr 1fr}.actions a{padding:.6rem .25rem;text-align:center;font-size:.9rem}}
 img{max-width:100%;height:auto}footer{margin-top:3rem;border-top:1px solid #dae2eb}
 """, encoding="utf-8")
     sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

@@ -349,7 +349,7 @@ def models_check(payload: dict = Body(default={})):
     else:
         model = str(s.model or "").strip() if eng == s.engine else ""
     if not eng:
-        raise HTTPException(400, "제공자를 고르세요.")
+        raise HTTPException(400, "LLM공급자를 고르세요.")
 
     ask = "1+1=? 숫자만."
     t0 = _t.time()

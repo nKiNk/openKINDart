@@ -1,7 +1,7 @@
 [project]
 name = "kindart"
 version = "1.0.0"
-description = "전자공시(DART·KIND) 문서 작성 도구. DART 편집기 파일(.dsd) 변환·편집, 엑셀 연동, XBRL, 공시 리서치 AI 에이전트"
+description = "KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다."
 keywords = ["DART", "OpenDART", "KIND", "KRX", "전자공시", "공시", "dsd", "XBRL", "disclosure", "MCP"]
 readme = "README.md"
 license = "Apache-2.0"

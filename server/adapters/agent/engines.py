@@ -61,9 +61,9 @@ def explain_cli_error(msg: str) -> str:
         when = f" 재설정 시각: {_reset_ko(r.group(1))}." if r else ""
         return f"구독 사용 한도에 닿았습니다.{when} 그 뒤에 다시 요청하거나, 환경설정에서 API 키로 바꿔 쓰세요." + tail
     if re.search(r"credit balance|insufficient|billing", low):
-        return "API 잔액이 부족합니다. 제공자 콘솔에서 충전하거나 구독(CLI)으로 바꾸세요." + tail
+        return "API 잔액이 부족합니다. LLM공급자 콘솔에서 충전하거나 구독(CLI)으로 바꾸세요." + tail
     if re.search(r"overloaded|\b529\b|\b5\d\d\b.*error|internal server error", low):
-        return "AI 제공자 서버가 혼잡합니다. 잠시 뒤 다시 요청하세요." + tail
+        return "LLM공급자 서버가 혼잡합니다. 잠시 뒤 다시 요청하세요." + tail
     if re.search(r"prompt is too long|context length|too many tokens", low):
         return "대화가 너무 길어졌습니다. 새 작업으로 시작하거나 요청을 나눠 주세요." + tail
     return m
@@ -246,7 +246,7 @@ def explain_antigravity_error(text: str) -> str:
     if "no capacity available" in low or "unavailable" in low or "code 503" in low:
         return "모델 서버에 여유가 없습니다. 잠시 뒤 다시 하거나 요청란에서 다른 모델을 고르세요." + tail
     if "resource_exhausted" in low or "quota" in low or "code 429" in low or "rate limit" in low:
-        return "Antigravity 사용 한도를 다 썼습니다. 한도가 풀린 뒤 다시 하거나 다른 공급자를 고르세요." + tail
+        return "Antigravity 사용 한도를 다 썼습니다. 한도가 풀린 뒤 다시 하거나 다른 LLM공급자를 고르세요." + tail
     return "Antigravity 실행 오류" + (": " + raw[:200] if raw else "")
 
 

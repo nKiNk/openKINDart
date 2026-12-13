@@ -407,7 +407,7 @@ async function pickTierNote(prefix){
     }
     await fillPickModels(prefix,d.settings_engine||'');
     const label=eng.allOptions.find(o=>o.value&&o.value===d.settings_engine)?.text||d.settings_engine||'';
-    eng.options[0].textContent=label||'설정 공급자';
+    eng.options[0].textContent=label||'기본 LLM공급자';
     if(!eng.value)mdl.options[0].textContent=d.settings_model||'설정 모델';
     note.textContent=d.notice||''; note.hidden=!d.notice;
   }catch(e){}

@@ -40,7 +40,7 @@ async function fillModels(saved){
     return;
   }
   el('stModelHint').textContent = (src==='live')
-    ? '제공자의 모델 목록'
+    ? 'LLM공급자의 모델 목록'
     : (src==='no_key' ? '키 미등록, 모델은 직접 입력'
                       : '조회 실패, 모델은 직접 입력');
   sel.innerHTML='';

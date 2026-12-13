@@ -53,7 +53,7 @@ TOOLS_SCHEMA = [
     {"name": "extract_evidence", "description": ("원문 파일에서 정형 항목을 검증·저장한다. **구독 CLI(claude·codex)면 네가 직접 뽑은 값을 values 로 넘겨라** "
                      "— {필드: {value: 원문 그대로의 값, quote: 그 값이 든 원문 문장 그대로}}. offset·limit 은 주지 않아도 된다: "
                      "도구가 quote 의 자리를 파일 전체에서 찾아 검증하고 근거로 저장한다(공백 차이는 바로잡음, evidence_query 로 재사용). "
-                     "같은 인용이 여러 곳이면 near 에 그 표의 제목 같은 기준 문구를 준다. API 제공자에서 values 없이 offset·limit 을 주면 "
+                     "같은 인용이 여러 곳이면 near 에 그 표의 제목 같은 기준 문구를 준다. LLM공급자 API에서 values 없이 offset·limit 을 주면 "
                      "작은 모델이 그 범위에서 추출한다. 성공도 의미 검증은 별도 필요. "
                      "**여러 원문의 값은 items 로 한 번에 보내라**(최대 50) — 한 차례에 하나씩 부르지 마라. "
                      "항목마다 따로 판정해 돌려주니 failed 에 든 단위만 다시 보내면 된다."),

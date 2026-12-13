@@ -440,7 +440,7 @@ function obMissingKeys(){
   const miss=[];
   if(!dart) miss.push(['DART OpenAPI 키','공시 조회·유사사례·상장사 재무가 모두 막힙니다']);
   const noKey=(eng==='ollama'||(OB_PROVIDERS[eng]&&!OB_PROVIDERS[eng].secret));
-  if(!noKey && !llm) miss.push(['AI 제공자 키','리서치·자동 작업·문서 작성이 모두 막힙니다']);
+  if(!noKey && !llm) miss.push(['LLM공급자 API 키','리서치·자동 작업·문서 작성이 모두 막힙니다']);
   return miss;
 }
 function closeOnboarding(force){

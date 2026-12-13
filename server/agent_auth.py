@@ -35,7 +35,7 @@ def recovery(engine, text, cli=None):
         return None
     if cli is None:
         cli = engine in {'claude_code','codex','antigravity'} or (oauth and engine in LOGIN)
-    name = NAMES.get(engine, engine or 'AI 제공자')
+    name = NAMES.get(engine, engine or 'LLM공급자')
     action = 'login' if cli and engine in LOGIN else 'settings'
     return {'engine': engine, 'action': action,
             'title': f'{name} 로그인이 필요합니다' if action == 'login' else f'{name} API 인증을 확인하세요',
@@ -83,7 +83,7 @@ def _open_windows_script(script, env):
 def install_script(engine, platform=None):
     from server.adapters.agent.engines import CLI_INSTALL
     if engine not in INSTALLABLE:
-        raise ValueError('설치 창은 Claude Code·Codex·Antigravity 구독에서만 엽니다. API 제공자는 환경설정에서 키를 넣으세요.')
+        raise ValueError('설치 창은 Claude Code·Codex·Antigravity 구독에서만 엽니다. LLM공급자 API는 환경설정에서 키를 넣으세요.')
     plat = platform or sys.platform
     ins = CLI_INSTALL[engine]
     login = list(LOGIN[engine][1:])
@@ -136,7 +136,7 @@ def open_install(engine):
 def open_login(engine):
     from server.adapters.agent.engines import resolve_cli
     if engine not in LOGIN:
-        raise ValueError('로그인 창을 지원하지 않는 제공자입니다. 환경설정에서 API 키를 확인하세요.')
+        raise ValueError('로그인 창을 지원하지 않는 LLM공급자입니다. 환경설정에서 API 키를 확인하세요.')
     args = list(LOGIN[engine])
     exe = resolve_cli(args[0])
     if not exe:

@@ -713,7 +713,7 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
                                    "values_format": {"<필드>": {"value": "원문 그대로의 값", "quote": "그 값이 든 원문 문장 그대로", "start": "quote 시작 인덱스(선택)"}},
                                    "path": p.relative_to(workspace.resolve()).as_posix(), "offset": offset, "chars": len(text)})
             if engine != settings.engine:
-                raise ValueError("작업 제공자와 추출 모델의 제공자가 다릅니다. 환경설정의 제공자를 확인하세요")
+                raise ValueError("작업 모델과 추출 모델의 LLM공급자가 다릅니다. 환경설정에서 같은 LLM공급자를 선택하세요")
             model = env.get("KINDART_MODEL") or settings.model
             from .engines import resolve_model
             model = resolve_model(engine, model)
@@ -1467,23 +1467,23 @@ RETRY_BASE_SLEEP = 2.0
 RETRY_MAX_429 = 5
 
 _STATUS_MSG = {
-    400: "제공자가 요청을 거절했습니다(형식 오류) — 괄호 안 사유를 보세요. 모델 이름이 틀려도 이 오류입니다.",
+    400: "LLM공급자가 요청을 거절했습니다(형식 오류) — 괄호 안 사유를 보세요. 모델 이름이 틀려도 이 오류입니다.",
     401: "인증 실패 — API 키가 올바른지 환경설정에서 확인하세요.",
     403: "권한 없음 — 이 API 키로는 해당 모델을 쓸 수 없습니다.",
     404: "모델을 찾을 수 없습니다 — 환경설정에서 모델을 다시 고르세요.",
-    408: "제공자 응답 시간 초과 — 잠시 후 다시 시도하세요.",
+    408: "LLM공급자 응답 시간 초과 — 잠시 후 다시 시도하세요.",
     429: "요청 한도 초과 — 잠시 후 다시 시도하거나 요금제를 확인하세요.",
-    500: "제공자 내부 오류 — 잠시 후 다시 시도하세요.",
-    502: "제공자 게이트웨이 오류 — 잠시 후 다시 시도하세요.",
-    503: "제공자 과부하로 지금은 응답할 수 없습니다 — 잠시 후 다시 시도하세요."
+    500: "LLM공급자 내부 오류 — 잠시 후 다시 시도하세요.",
+    502: "LLM공급자 게이트웨이 오류 — 잠시 후 다시 시도하세요.",
+    503: "LLM공급자 과부하로 지금은 응답할 수 없습니다 — 잠시 후 다시 시도하세요."
          " 계속되면 환경설정에서 다른 모델을 선택해 보세요.",
-    504: "제공자 응답 시간 초과 — 잠시 후 다시 시도하세요.",
+    504: "LLM공급자 응답 시간 초과 — 잠시 후 다시 시도하세요.",
 }
 
 
 def _friendly_http_error(e, engine: str, model: str, tried: int) -> str:
     code = e.response.status_code
-    base = _STATUS_MSG.get(code, f"제공자 오류(HTTP {code})")
+    base = _STATUS_MSG.get(code, f"LLM공급자 오류(HTTP {code})")
     retried = f" (자동 재시도 {tried}회 후 실패)" if tried else ""
     detail = ""
     try:
@@ -1915,7 +1915,7 @@ class DirectApiRunner:
             ok, summary = False, _friendly_http_error(e, self.engine, self.model, RETRY_MAX)
         except (httpx.TimeoutException, httpx.TransportError) as e:
             log_lines.append(f"{type(e).__name__}: {e}")
-            ok, summary = False, ("제공자에 연결하지 못했습니다 — 네트워크를 확인하고 "
+            ok, summary = False, ("LLM공급자에 연결하지 못했습니다 — 네트워크를 확인하고 "
                                   f"잠시 후 다시 시도하세요. ({type(e).__name__})")
         except httpx.HTTPError as e:
             log_lines.append(f"{type(e).__name__}: {e}")
@@ -2174,9 +2174,9 @@ class DirectApiRunner:
                         order_reset = True
                         log.append(f"HTTP 400 순서 거절: {protocol.describe(engine, messages)[:600]}")
                         if not self._repair_context(client, workspace, system, rounds, prompt, state, log, turn,
-                                                    archive / f"rejected-{turn}.json", "제공자 400"):
+                                                    archive / f"rejected-{turn}.json", "LLM공급자 400"):
                             save_rounds()
-                            return False, "제공자가 대화 형식을 거절했고 상태 저장도 완료되지 않았습니다. 원래 대화는 보존했습니다."
+                            return False, "LLM공급자가 대화 형식을 거절했고 상태 저장도 완료되지 않았습니다. 원래 대화는 보존했습니다."
                         save_rounds()
                         continue
                     raise

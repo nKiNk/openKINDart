@@ -1,6 +1,8 @@
 # KINDart — Korean corporate disclosure and OpenDART research
 
-KINDart is an open-source desktop tool for disclosure teams, accountants and financial analysts working with Korean filings. It supports DART editor documents (.dsd), Korea Exchange KIND forms (.ksd), spreadsheet round trips and AI-assisted research.
+KINDart is an open-source AI tool for DART and KIND filings, Excel integration, financial statement checks, filing research and company analysis on your PC.
+
+Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange KIND (.ksd) documents and research companies through OpenDART.
 
 [한국어](README.md) · [Download a release](https://github.com/nKiNk/openKINDart/releases/latest) · [Korean user guide](docs/USER_GUIDE.md)
 
@@ -8,7 +10,7 @@ KINDart is an open-source desktop tool for disclosure teams, accountants and fin
 
 1. Run the Windows, macOS or Linux release. Choose a local folder for documents and research.
 2. Open a copy of a DSD file. Export the Excel template, edit a value, import it and inspect the changes. This workflow runs locally without an AI subscription.
-3. For filing searches, register your own [OpenDART key](https://opendart.fss.or.kr/). For AI tasks, connect a supported CLI subscription, provider API or local Ollama model.
+3. For filing searches, register your own [OpenDART key](https://opendart.fss.or.kr/). For AI tasks, connect a supported CLI subscription, an LLM provider’s API or local Ollama model.
 4. Review source documents, units, dates and missing values. Check final documents in the relevant official filing system before submission.
 
 ## Example research request
@@ -19,6 +21,6 @@ KINDart is an open-source desktop tool for disclosure teams, accountants and fin
 
 ## Data and scope
 
-Documents and work history are stored locally. Updates and data lookups use external services. Remote AI providers and external tools may receive instructions and materials needed for the task. Check the contents of any log before sending it. XBRL support is experimental.
+Documents and work history are stored locally. Updates and data lookups use external services. External LLM providers and tools may receive your questions and relevant document content. Before using unpublished information, check who can access shared chats and files, how long the service retains them, and whether it uses them for training. Sending a diagnostic log to the developer does not attach the original filing. Preview the log for confidential text and figures before sending it. XBRL support is experimental.
 
 [Apache-2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -158,7 +158,7 @@ def get_usage(tid: str = Query("")):
             "price_asof": PRICE_ASOF,
             "unpriced_models": sorted(unpriced),
             "note": (f"금액은 {PRICE_ASOF} 공개 정가 기준 **어림값**입니다. 실제 청구액은 "
-                     "제공자·계약·할인·캐시 적중에 따라 달라집니다."
+                     "LLM공급자·계약·할인·캐시 적중에 따라 달라집니다."
                      + (" 모델 또는 캐시 요율을 확인하지 못해 일부 금액은 빠져 있습니다: "
                         + ", ".join(sorted(unpriced)) if unpriced else ""))}
 

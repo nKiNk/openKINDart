@@ -1,10 +1,20 @@
-# KINDart — DART 전자공시 작성·검증·리서치 AI 오픈소스
+# KINDart — DART·KIND 공시 작성, 재무제표 검증 및 기업분석 AI
 
-KINDart는 상장회사 공시 담당자와 회계·재무 실무자를 위한 오픈소스 AI 업무 도구입니다. 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서를 작성·편집·검증하고, OpenDART를 활용해 공시 사례와 기업 재무정보를 조사합니다. 엑셀 연동, 정기보고서 이월, 재무제표 주석 점검, 공시 자동화를 지원합니다.
+KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.
+
+[![최신 버전](https://img.shields.io/github/v/release/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/releases/latest)
+[![전체 다운로드](https://img.shields.io/github/downloads/nKiNk/openKINDart/total)](https://github.com/nKiNk/openKINDart/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/stargazers)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-167568)](https://github.com/nKiNk/openKINDart/releases/latest)
+
+[무료 다운로드](https://github.com/nKiNk/openKINDart/releases/latest) · [공식 홈페이지](https://nkink.github.io/openKINDart/) · [43가지 업무 사례](docs/EXAMPLES.md)
+
+상장회사 공시 담당자와 회계·재무 실무자는 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 문서(.ksd)를 편집하고, OpenDART로 기업 재무정보를 조사할 수 있습니다. 정기보고서 이월, 재무제표 주석 점검, 공시 자동화도 지원합니다.
 
 [English](README.en.md) · [사용 가이드](docs/USER_GUIDE.md) · [업무별 예시 요청](docs/EXAMPLES.md) · [FAQ](docs/FAQ.md)
 
-KINDart is an open-source AI assistant for Korean corporate disclosure, regulatory filing preparation, DART document editing, OpenDART research, and financial reporting automation.
+Open-source AI for Korean corporate disclosure, financial reporting and company analysis
 
 **이런 일을 합니다**
 
@@ -31,7 +41,7 @@ KINDart is an open-source AI assistant for Korean corporate disclosure, regulato
 - 자주 하는 공시 업무를 자동 작업으로 등록해 다시 실행
 - 스킬과 MCP 서버를 더해 AI 에이전트가 쓸 도구 확장
 
-**다운로드**: [최신 릴리스](https://github.com/nKiNk/openKINDart/releases/latest) · Windows · macOS · Linux · 무설치 실행파일
+KINDart가 업무에 도움이 되셨다면 [GitHub에서 ⭐ Star로 응원해 주세요](https://github.com/nKiNk/openKINDart).
 
 ## 공시업무 사용 사례
 
@@ -39,7 +49,9 @@ KINDart is an open-source AI assistant for Korean corporate disclosure, regulato
 |---|---|---|
 | 분기보고서 본문과 재무제표 주석 대조 | 문서 작업 → 검증 | [연결·별도, 금액 단위, 누락 확인](docs/EXAMPLES.md#quarterly) |
 | 주주총회 소집공고 초안 작성 | 문서 작업 → 작성 | [확정 안건과 일시·장소 반영](docs/EXAMPLES.md#meeting) |
-| 임원 보수 기재 항목 검토 | 문서 작업 → 조사 | [작성기준과 이전 보고서 비교](docs/EXAMPLES.md#pay) |
+| 사업보고서와 분기보고서의 기재 항목 비교 | 문서 작업 → 조사 | [기준일과 적용 근거 확인](docs/EXAMPLES.md#report-scope) |
+| 경쟁사 실적과 수익성 비교 | 리서치 | [영업이익률 검산](docs/EXAMPLES.md#peer-analysis) |
+| 전환사채 희석률 분석 | 리서치 | [잔여 원금과 전환가액 확인](docs/EXAMPLES.md#cb-dilution) |
 | 자기주식 취득 예정금액 조사 | 서식·사례 검색 → 유사사례 | [산정 근거와 정정 이력 비교](docs/EXAMPLES.md#treasury) |
 | 재무제표 수치 비교 | 리서치 | [별도 기준으로 비교표 만들기](docs/EXAMPLES.md#financials) |
 | 상장예비심사 청구 결과 분석 | 리서치 | [청구 연도별 집계와 차트](docs/EXAMPLES.md#listing) |
@@ -80,7 +92,7 @@ KINDart is an open-source AI assistant for Korean corporate disclosure, regulato
 3. **데이터는 개인 컴퓨터에**: 문서·백데이터는 **로컬 디렉터리**("워크스페이스")에
    저장됩니다. 문서 편집 이력은 애플리케이션이 관리하고, 연구 저장소는 로컬 git에
    완료 시점을 기록합니다. 업데이트 확인과 자료 조회 등에는 외부 서비스를 이용합니다.
-   외부 AI를 사용하면 요청과 처리에 필요한 자료가 제공자에게 전달될 수 있습니다. [자료와 보안](docs/FAQ.md#자료와-보안)
+   외부 AI 모델이나 도구를 사용하면 질문과 작업에 필요한 문서 내용이 해당 LLM공급자 또는 외부 도구로 전송될 수 있습니다. 미공개 자료를 입력하기 전에 LLM공급자 계정에서 대화와 파일의 공개·공유 범위를 확인하세요. 데이터 사용 설정과 이용 정책에서 보관 기간과 모델 학습에 사용되는지도 확인하세요. [자료와 보안](docs/FAQ.md#자료와-보안)
 4. **교체 가능 에이전트**: LLM(모델·실행 방식)을 자유롭게 선택할 수 있습니다.
 
 ## 주요 특징
@@ -185,10 +197,10 @@ AI 에이전트 연결·DART 키·기준정보 상태를 확인합니다. 자세
 ## 아키텍처 (요약)
 
 - 코어: 코덱·자료 수집·지식 검색·설정·저장. 서버 계층을 import하지 않습니다.
-- 서버: API·스케줄·계획 감리·제공자 어댑터. 시작과 종료는 FastAPI lifespan에서 관리합니다.
+- 서버: API·스케줄·계획 감리·LLM공급자 어댑터. 시작과 종료는 FastAPI lifespan에서 관리합니다.
 - 실행: 작업·리서치·즉답·자동 작업을 공통 실행 서비스로 접수하고 실행 ID·상태를 기록합니다.
 - 저장: 문서·작업 JSON은 로컬 파일 정본, 조회 색인·새 사용량·실행 기록은 SQLite입니다.
-- UI: HTML, CSS, 기능별 JavaScript 정적 파일. 제공자별 API 형식은 어댑터에서만 번역합니다.
+- UI: HTML, CSS, 기능별 JavaScript 정적 파일. LLM공급자별 API 형식은 어댑터에서만 번역합니다.
 - 연구 저장소는 로컬 git을 사용하며 원격 push나 외부 호스팅은 자동으로 하지 않습니다.
 - 현재 실행 서비스는 단일 서버 프로세스를 대상으로 합니다. 
 

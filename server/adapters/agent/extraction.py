@@ -67,14 +67,14 @@ def extract(text, fields, *, engine, model, small_model, api_key, tid="", ask=No
     ask = ask or ask_once
     from .engines import CLI_ONLY
     if engine in CLI_ONLY:
-        raise ValueError("권한 없는 정형 추출은 API 제공자에서만 지원합니다. CLI는 주 에이전트가 직접 추출하세요")
+        raise ValueError("권한 없는 정형 추출은 LLM공급자 API에서만 지원합니다. CLI는 주 에이전트가 직접 추출하세요")
     if not isinstance(fields, list) or not 1 <= len(fields) <= 20 or any(
             not isinstance(f, str) or not f.strip() or len(f) > 100 for f in fields) or len(set(fields)) != len(fields):
         raise ValueError("중복 없는 추출 필드 1~20개가 필요합니다")
     if not text or len(text) > 20000:
         raise ValueError("추출 원문은 1~20000자여야 합니다. 범위를 좁혀 주세요")
     if not small_model:
-        raise ValueError("환경설정 extraction_model에 같은 제공자의 추출 모델을 지정하세요")
+        raise ValueError("환경설정 extraction_model에 같은 LLM공급자의 추출 모델을 지정하세요")
     key = ev.digest(ev.canonical([VERSION, text, fields, engine, small_model, model, provenance]))
     cached = ev.extraction(key)
     if cached is not None:
