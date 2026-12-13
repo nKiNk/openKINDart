@@ -1,0 +1,23 @@
+dataset_id: account_mapping
+description: 사내 계정코드 → XBRL 원소 매핑 (예시)
+record_key_convention: '{account_code}'
+schema:
+  account_name: {type: str, label: 계정명}
+  element: {type: str, label: XBRL 원소명}
+  statement: {type: str, label: BS | IS | CF | SCE}
+
+records:
+  "1000":
+    account_name: {value: 자산총계}
+    prefix: {value: ifrs-full}
+    element: {value: Assets, status: confirmed}
+    statement: {value: BS}
+    period_type: {value: instant}
+
+  "1100":
+    account_name: {value: 유동자산}
+    prefix: {value: ifrs-full}
+    element: {value: CurrentAssets, status: confirmed}
+    statement: {value: BS}
+    period_type: {value: instant}
+    parent_element: {value: Assets}

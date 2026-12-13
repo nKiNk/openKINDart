@@ -1,0 +1,41 @@
+[project]
+name = "kindart"
+version = "1.0.0"
+description = "전자공시(DART·KIND) 문서 작성 도구. DART 편집기 파일(.dsd) 변환·편집, 엑셀 연동, XBRL, 공시 리서치 AI 에이전트"
+keywords = ["DART", "OpenDART", "KIND", "KRX", "전자공시", "공시", "dsd", "XBRL", "disclosure", "MCP"]
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pyyaml>=6.0",
+  "openpyxl>=3.1",
+  "pypdf>=5.0",
+  "olefile>=0.47",
+  "httpx>=0.27",
+  "lxml>=5.0",
+  "python-multipart>=0.0.9",
+  "certifi>=2024.2.2",
+  "matplotlib>=3.10,<4",
+  "jsonschema>=4.23,<5",
+  "pywebview==6.2.1; sys_platform == 'win32' or sys_platform == 'darwin'",
+]
+
+[project.urls]
+Homepage = "https://github.com/nKiNk/openKINDart"
+Documentation = "https://github.com/nKiNk/openKINDart/blob/main/docs/USER_GUIDE.md"
+
+[project.scripts]
+kindart = "server.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["core*", "server*", "data*", "workspace-template*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"server.ui" = ["*.html", "static/*.css", "static/*.js", "assets/*"]
+"*" = ["*.json", "*.gz", "*.md", "*.yaml", "*.csv", "BUNDLED_AT"]

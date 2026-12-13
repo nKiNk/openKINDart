@@ -1,0 +1,1624 @@
+{
+ "HOLIDAYS": [
+  "2026-01-01",
+  "2026-02-16",
+  "2026-02-17",
+  "2026-02-18",
+  "2026-03-01",
+  "2026-03-02",
+  "2026-05-05",
+  "2026-05-24",
+  "2026-05-25",
+  "2026-06-03",
+  "2026-06-06",
+  "2026-07-17",
+  "2026-08-15",
+  "2026-08-17",
+  "2026-09-24",
+  "2026-09-25",
+  "2026-09-26",
+  "2026-10-03",
+  "2026-10-05",
+  "2026-10-09",
+  "2026-12-25",
+  "2027-01-01",
+  "2027-02-06",
+  "2027-02-07",
+  "2027-02-08",
+  "2027-02-09",
+  "2027-03-01",
+  "2027-05-05",
+  "2027-05-13",
+  "2027-06-06",
+  "2027-06-07",
+  "2027-07-17",
+  "2027-08-15",
+  "2027-08-16",
+  "2027-09-14",
+  "2027-09-15",
+  "2027-09-16",
+  "2027-10-03",
+  "2027-10-04",
+  "2027-10-09",
+  "2027-12-25",
+  "2027-12-27"
+ ],
+ "EVENTS": [
+  {
+   "id": "rights_offering",
+   "category": "발행/자본",
+   "name": "유상증자 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(유상증자 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(증자)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": "상장법인은 거래소 공시와 동일서식으로 당일 함께 제출 권장"
+    },
+    {
+     "name": "모집·매출 공정공시",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "공정공시",
+     "note": "공매도 제한 기간 산정 시작점"
+    }
+   ]
+  },
+  {
+   "id": "bonus_issue",
+   "category": "발행/자본",
+   "name": "무상증자 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(무상증자 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "cb_issue",
+   "category": "발행/자본",
+   "name": "전환사채(CB) 발행 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(CB 발행 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(전환사채권 발행)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "다음날 또는 납입기일 1주 전 중 먼저 도래하는 날까지"
+    }
+   ]
+  },
+  {
+   "id": "bw_issue",
+   "category": "발행/자본",
+   "name": "신주인수권부사채(BW) 발행 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(BW 발행 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(신주인수권부사채권 발행)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "다음날 또는 납입기일 1주 전 중 먼저 도래하는 날까지"
+    }
+   ]
+  },
+  {
+   "id": "eb_issue",
+   "category": "발행/자본",
+   "name": "교환사채(EB) 발행 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(EB 발행 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(교환사채권 발행)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "다음날 또는 납입기일 1주 전 중 먼저 도래하는 날까지"
+    }
+   ]
+  },
+  {
+   "id": "treasury_buy",
+   "category": "자기주식",
+   "name": "자기주식 취득 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(자기주식 취득 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(자기주식 취득 결정)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "treasury_sell",
+   "category": "자기주식",
+   "name": "자기주식 처분 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(자기주식 처분 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(자기주식 처분 결정)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "record_date_setting",
+   "category": "배당",
+   "name": "배당기준일 설정(주주명부폐쇄·기준일 결정)",
+   "baseLabel": "배당기준일(권리주주 확정일)",
+   "note": "정관에 배당기준일이 고정돼 있지 않아 이사회로 기준일을 정하는 경우. 기준일 2주 전까지 공고·공시 필요.",
+   "disclosures": [
+    {
+     "name": "주주명부폐쇄기간(또는 기준일) 결정 공시",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "beforeDays",
+      "n": 14,
+      "roll": "back"
+     },
+     "baseLabel": "배당기준일",
+     "legalBasis": "거래소 공시규정, 상법 §354",
+     "note": "기준일 설정 이사회 결의일 당일 공시(공고 2주 전 요건 충족 위해 늦어도 기준일 2주 전 영업일까지 결의·공시)"
+    },
+    {
+     "name": "배당기준일 공고(회사 홈페이지 등)",
+     "authority": "회사",
+     "deadline": {
+      "mode": "beforeDays",
+      "n": 14,
+      "roll": "none"
+     },
+     "baseLabel": "배당기준일",
+     "legalBasis": "상법 §354③",
+     "note": "기준일·주주명부 폐쇄기간을 기준일 2주 전까지 공고"
+    },
+    {
+     "name": "권리주주(배당대상) 확정",
+     "authority": "정보",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "배당기준일",
+     "legalBasis": "-",
+     "note": "기준일 현재 주주를 배당 대상으로 확정(공시 아님, 일정 표시용)"
+    }
+   ]
+  },
+  {
+   "id": "dividend",
+   "category": "배당",
+   "name": "현금·현물배당 결정",
+   "baseLabel": "배당금액 확정 이사회 결의일",
+   "note": "분기·중간배당은 사업연도 개시일부터 3·6·9개월 경과 후 45일 이내 이사회 결의(예: 2분기 → 6/30+45=8/14 이내).",
+   "disclosures": [
+    {
+     "name": "주요경영사항(현금·현물배당 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시. 액면배당률 대신 시가배당률 기준으로 기재"
+    },
+    {
+     "name": "배당금 지급",
+     "authority": "회사",
+     "deadline": {
+      "mode": "afterMonths",
+      "n": 1
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "상법 §464의2 / 자본시장법 §165의12③(분기배당, 2025.1.21 개정)",
+     "note": "결의일부터 1개월 이내 지급(2025.1.21 개정: 분기배당 종전 20일→1개월). 정관·이사회로 지급시기 별도 지정 가능"
+    }
+   ]
+  },
+  {
+   "id": "capital_reduction",
+   "category": "발행/자본",
+   "name": "감자 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(감자 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(감자)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "stock_split",
+   "category": "발행/자본",
+   "name": "주식분할 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주식분할 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "stock_merge",
+   "category": "발행/자본",
+   "name": "주식병합 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주식병합 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "stock_cancel",
+   "category": "자기주식",
+   "name": "자기주식 소각 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주식소각 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "agm_convene",
+   "category": "주주총회",
+   "name": "주주총회 소집 결의",
+   "baseLabel": "이사회 결의일(소집 결의)",
+   "note": "주총일 2주 전까지 소집통지·공고 필요(상법 §363).",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주주총회 소집 결의)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "other_co_stock",
+   "category": "영업/계약",
+   "name": "타법인 주식·출자증권 취득/처분 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(타법인주식 취득/처분 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시(대규모는 주요사항보고 별도 검토)"
+    }
+   ]
+  },
+  {
+   "id": "merger",
+   "category": "구조변경",
+   "name": "합병 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(합병 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(합병)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 3
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "3일 이내"
+    }
+   ]
+  },
+  {
+   "id": "spinoff",
+   "category": "구조변경",
+   "name": "분할·분할합병 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(분할·분할합병 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(분할·분할합병)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 3
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "3일 이내"
+    }
+   ]
+  },
+  {
+   "id": "stock_swap",
+   "category": "구조변경",
+   "name": "주식의 포괄적 교환·이전 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주식교환·이전 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(주식교환·이전)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 3
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161 단서",
+     "note": "3일 이내"
+    }
+   ]
+  },
+  {
+   "id": "business_transfer",
+   "category": "구조변경",
+   "name": "영업·자산 양수도 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(영업양수도 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(영업양수도)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "supply_contract",
+   "category": "영업/계약",
+   "name": "단일판매·공급계약 체결",
+   "baseLabel": "계약 체결일(확정일)",
+   "disclosures": [
+    {
+     "name": "주요경영사항(단일판매·공급계약 체결)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "계약 체결일",
+     "legalBasis": "거래소 공시규정",
+     "note": "매출액 일정비율 이상 시 공시. 결정 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "default_event",
+   "category": "부실/사고",
+   "name": "부도·당좌거래 정지 발생",
+   "baseLabel": "사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(부도 발생)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(부도)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "contingent_capital",
+   "category": "발행/자본",
+   "name": "조건부자본증권·신종자본증권 발행 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(조건부자본증권 발행 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(조건부자본증권 등 발행)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": "회계상 자본인정 채무증권 발행에 따른 부채 증가 포함"
+    }
+   ]
+  },
+  {
+   "id": "conversion_exercise",
+   "category": "발행/자본",
+   "name": "전환청구권 행사",
+   "baseLabel": "전환청구(행사)일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(전환청구권 행사)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "전환청구일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "conversion_price_adj",
+   "category": "발행/자본",
+   "name": "전환가액(행사가액)의 조정",
+   "baseLabel": "조정 결정일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(전환가액의 조정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "조정 결정일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "treasury_trust_set",
+   "category": "자기주식",
+   "name": "자기주식취득 신탁계약 체결 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(자기주식취득 신탁계약 체결 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(자기주식취득 신탁계약 체결 결정)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "treasury_trust_end",
+   "category": "자기주식",
+   "name": "자기주식취득 신탁계약 해지 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(자기주식취득 신탁계약 해지 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(자기주식취득 신탁계약 해지 결정)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "own_bond_buy",
+   "category": "자기주식",
+   "name": "자기 전환사채 등 만기 전 취득 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(발행 후 만기 전 사채취득)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(자기 CB·BW 만기 전 취득 결정)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "자본시장법 §161(상장법인)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "stock_dividend",
+   "category": "배당",
+   "name": "주식배당 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주식배당 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "agm_result",
+   "category": "주주총회",
+   "name": "주주총회 결과",
+   "baseLabel": "주주총회 개최일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(주주총회 결과)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "주주총회일",
+     "legalBasis": "거래소 공시규정",
+     "note": "개최 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "earnings_change",
+   "category": "손익/재무",
+   "name": "매출액·손익구조 30%(대규모법인 15%) 이상 변동",
+   "baseLabel": "확정일(이사회/감사보고서 수령 등)",
+   "disclosures": [
+    {
+     "name": "주요경영사항(매출액 또는 손익구조 변동)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "확정일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생(확정) 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "debt_guarantee",
+   "category": "손익/재무",
+   "name": "타인에 대한 채무보증 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(타인에 대한 채무보증 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "collateral_provide",
+   "category": "손익/재무",
+   "name": "타인에 대한 담보제공 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(타인에 대한 담보제공 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "biz_suspension",
+   "category": "영업/계약",
+   "name": "영업의 정지(전부 또는 중요한 일부)",
+   "baseLabel": "사유 발생일(이사회 결의/처분일)",
+   "disclosures": [
+    {
+     "name": "주요경영사항(영업정지)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(영업정지)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "new_facility_invest",
+   "category": "영업/계약",
+   "name": "신규시설투자 등 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(신규시설투자 등)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "tangible_asset",
+   "category": "영업/계약",
+   "name": "유형자산 양수/양도 결정",
+   "baseLabel": "이사회 결의일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(유형자산 양수/양도 결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "이사회 결의일",
+     "legalBasis": "거래소 공시규정",
+     "note": "결의 당일 공시(중요 자산양수도면 주요사항보고서 별도 검토)"
+    }
+   ]
+  },
+  {
+   "id": "production_halt",
+   "category": "영업/계약",
+   "name": "생산·판매활동 중단",
+   "baseLabel": "사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(생산·판매활동 중단)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "patent_acquisition",
+   "category": "영업/계약",
+   "name": "특허권 등의 취득(자율공시)",
+   "baseLabel": "특허권 취득(등록)일",
+   "note": "특허·실용신안·디자인 등 지식재산권 취득은 코스닥 자율공시 대상. 사업·매출에 미치는 영향이 중요하다고 판단될 때 신고.",
+   "disclosures": [
+    {
+     "name": "특허권 등의 취득(자율공시)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "취득(등록)일",
+     "legalBasis": "코스닥시장 공시규정 제28조(자율공시)",
+     "note": "사유발생일 다음 날까지 신고(휴일이면 익영업일)"
+    }
+   ]
+  },
+  {
+   "id": "rehab_filing",
+   "category": "부실/사고",
+   "name": "회생절차 개시신청",
+   "baseLabel": "신청일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(회생절차 개시신청)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "신청일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(회생절차 개시신청)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "신청일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "dissolution",
+   "category": "부실/사고",
+   "name": "해산사유 발생",
+   "baseLabel": "사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(해산사유 발생)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(해산사유 발생)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "creditor_mgmt",
+   "category": "부실/사고",
+   "name": "채권은행 등의 관리절차 개시/중단",
+   "baseLabel": "사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(채권은행 관리절차)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(기업구조조정촉진법 관리절차)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "embezzlement",
+   "category": "부실/사고",
+   "name": "횡령·배임 혐의발생/확인",
+   "baseLabel": "사유 발생(확인)일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(횡령·배임 혐의발생/사실확인)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생(확인) 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "litigation_filed",
+   "category": "소송/분쟁",
+   "name": "소송 등의 제기·신청",
+   "baseLabel": "소장 접수(통지)일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(소송 등의 제기·신청)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "소장 접수일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    },
+    {
+     "name": "주요사항보고서(증권 관련 중대한 소송 제기)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "nextDay"
+     },
+     "baseLabel": "소장 접수일",
+     "legalBasis": "자본시장법 §161, 영 §171",
+     "note": "증권에 관한 중대한 소송에 한함"
+    }
+   ]
+  },
+  {
+   "id": "litigation_result",
+   "category": "소송/분쟁",
+   "name": "소송 등의 판결·결정",
+   "baseLabel": "판결·결정 송달일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(소송 등의 판결·결정)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "송달일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "largest_shareholder_change",
+   "category": "지배구조",
+   "name": "최대주주 변경",
+   "baseLabel": "사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(최대주주 변경)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "largest_shareholder_pledge",
+   "category": "지배구조",
+   "name": "최대주주 변경 수반 주식담보제공 계약",
+   "baseLabel": "계약 체결일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(최대주주변경 수반 주식담보 계약)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "계약 체결일",
+     "legalBasis": "거래소 공시규정",
+     "note": "체결 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "inquiry_answer",
+   "category": "시장/기타",
+   "name": "조회공시 요구(풍문·보도)에 대한 답변",
+   "baseLabel": "조회공시 요구받은 날",
+   "disclosures": [
+    {
+     "name": "조회공시 답변",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "요구일",
+     "legalBasis": "거래소 공시규정",
+     "note": "오전 요구 시 당일, 오후 요구 시 다음 날 오전까지 답변"
+    }
+   ]
+  },
+  {
+   "id": "rumor_clarification",
+   "category": "시장/기타",
+   "name": "풍문·보도에 대한 해명(자율공시)",
+   "baseLabel": "해명 사유 발생일",
+   "disclosures": [
+    {
+     "name": "주요경영사항(풍문 또는 보도에 대한 해명)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "사유 발생일",
+     "legalBasis": "거래소 공시규정",
+     "note": "사유발생 당일 공시"
+    }
+   ]
+  },
+  {
+   "id": "ir_event",
+   "category": "시장/기타",
+   "name": "기업설명회(IR) 개최(자율공시)",
+   "baseLabel": "IR 개최 결정일",
+   "disclosures": [
+    {
+     "name": "기업설명회(IR) 개최(자율공시)",
+     "authority": "KRX",
+     "deadline": {
+      "mode": "sameDay"
+     },
+     "baseLabel": "결정일",
+     "legalBasis": "거래소 공시규정(자율공시)",
+     "note": "개최 사실·일시·장소 등 공시"
+    }
+   ]
+  },
+  {
+   "id": "major_holding_new",
+   "category": "지분공시",
+   "name": "대량보유(5%) 신규보고",
+   "baseLabel": "보유비율 5% 도달일(계약 체결일)",
+   "disclosures": [
+    {
+     "name": "주식등의 대량보유상황보고서(신규)",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "businessDays",
+      "n": 5
+     },
+     "baseLabel": "5% 도달일",
+     "legalBasis": "자본시장법 §147①, 영 §153",
+     "note": "5영업일 이내(초일불산입). 경영참여목적 시 냉각기간 유의"
+    }
+   ]
+  },
+  {
+   "id": "major_holding_change",
+   "category": "지분공시",
+   "name": "대량보유 변동보고(경영참여, 1%↑ 변동)",
+   "baseLabel": "변동 발생일(계약 체결일)",
+   "disclosures": [
+    {
+     "name": "주식등의 대량보유상황보고서(변동)",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "businessDays",
+      "n": 5
+     },
+     "baseLabel": "변동 발생일",
+     "legalBasis": "자본시장법 §147①, 영 §153",
+     "note": "5영업일 이내(초일불산입)"
+    }
+   ]
+  },
+  {
+   "id": "major_holding_simple",
+   "category": "지분공시",
+   "name": "대량보유 변동보고(단순/일반투자)",
+   "baseLabel": "변동 발생일",
+   "disclosures": [
+    {
+     "name": "주식등의 대량보유상황보고서(단순투자)",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "nextMonth10"
+     },
+     "baseLabel": "변동 발생일",
+     "legalBasis": "영 §154③",
+     "note": "단순투자: 익월 10일까지 / 일반투자: 10일(달력일) 이내"
+    }
+   ]
+  },
+  {
+   "id": "exec_holding_new",
+   "category": "지분공시",
+   "name": "임원·주요주주 소유상황 신규보고",
+   "baseLabel": "임원 선임일/주요주주 지위 취득일(결제일 기준)",
+   "disclosures": [
+    {
+     "name": "임원·주요주주 특정증권등 소유상황보고서(신규)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "businessDays",
+      "n": 5
+     },
+     "baseLabel": "지위 취득일",
+     "legalBasis": "자본시장법 §173, 영 §200",
+     "note": "5영업일 이내(초일불산입). 결제일(체결+2영업일) 기준"
+    }
+   ]
+  },
+  {
+   "id": "exec_holding_change",
+   "category": "지분공시",
+   "name": "임원·주요주주 소유상황 변동보고",
+   "baseLabel": "소유주식 변동일(결제일 기준)",
+   "disclosures": [
+    {
+     "name": "임원·주요주주 특정증권등 소유상황보고서(변동)",
+     "authority": "DART",
+     "deadline": {
+      "mode": "businessDays",
+      "n": 5
+     },
+     "baseLabel": "변동일",
+     "legalBasis": "영 §200④",
+     "note": "1,000주 이상 또는 1천만원 이상 거래 시. 5영업일 이내(초일불산입)"
+    }
+   ]
+  },
+  {
+   "id": "annual_report",
+   "category": "정기공시",
+   "name": "사업보고서",
+   "baseLabel": "사업연도 종료일(예: 12-31)",
+   "disclosures": [
+    {
+     "name": "사업보고서",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 90
+     },
+     "baseLabel": "사업연도 종료일",
+     "legalBasis": "자본시장법 §159",
+     "note": "종료 후 90일 이내"
+    }
+   ]
+  },
+  {
+   "id": "semiannual_report",
+   "category": "정기공시",
+   "name": "반기보고서",
+   "baseLabel": "반기 종료일(예: 06-30)",
+   "disclosures": [
+    {
+     "name": "반기보고서",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 45
+     },
+     "baseLabel": "반기 종료일",
+     "legalBasis": "자본시장법 §160",
+     "note": "종료 후 45일 이내"
+    }
+   ]
+  },
+  {
+   "id": "quarterly_report",
+   "category": "정기공시",
+   "name": "분기보고서",
+   "baseLabel": "분기 종료일(예: 03-31, 09-30)",
+   "disclosures": [
+    {
+     "name": "분기보고서",
+     "authority": "DART+KRX",
+     "deadline": {
+      "mode": "calendarDays",
+      "n": 45
+     },
+     "baseLabel": "분기 종료일",
+     "legalBasis": "자본시장법 §160",
+     "note": "종료 후 45일 이내"
+    }
+   ]
+  }
+ ],
+ "EVENT_CRITERIA": {
+  "rights_offering": "금액 무관 — 유상증자 이사회 결의 시 의무공시",
+  "bonus_issue": "금액 무관 — 무상증자 결의 시",
+  "cb_issue": "금액 무관 — 전환사채 발행 결의 시",
+  "bw_issue": "금액 무관 — 신주인수권부사채 발행 결의 시",
+  "eb_issue": "금액 무관 — 교환사채 발행 결의 시",
+  "contingent_capital": "금액 무관 — 조건부자본증권·신종자본증권 발행 결의 시",
+  "capital_reduction": "금액 무관 — 감자 결의 시",
+  "stock_split": "금액 무관 — 주식분할 결의 시",
+  "stock_merge": "금액 무관 — 주식병합 결의 시",
+  "conversion_exercise": "금액 무관 — 전환청구권 행사 사유 발생 시",
+  "conversion_price_adj": "금액 무관 — 전환가액 조정 사유 발생 시",
+  "treasury_buy": "금액 무관 — 자기주식 취득 결의 시(취득한도 내)",
+  "treasury_sell": "금액 무관 — 자기주식 처분 결의 시",
+  "stock_cancel": "금액 무관 — 자기주식 소각 결의 시",
+  "treasury_trust_set": "금액 무관 — 자기주식취득 신탁계약 체결 결의 시",
+  "treasury_trust_end": "금액 무관 — 자기주식취득 신탁계약 해지 결의 시",
+  "own_bond_buy": "금액 무관 — 자기 전환사채 등 만기 전 취득 결의 시",
+  "record_date_setting": "정관에 배당기준일이 고정돼 있지 않아 이사회로 기준일을 새로 정한 경우 의무",
+  "dividend": "금액 무관 — 배당 결의 시(분기·중간배당은 정관 근거 필요)",
+  "stock_dividend": "금액 무관 — 주식배당 결의 시",
+  "agm_convene": "금액 무관 — 주주총회 소집 결의 시",
+  "agm_result": "금액 무관 — 주주총회 개최(결과) 시",
+  "supply_contract": "최근 사업연도 매출액의 10% 이상 + 계약금액 3억원 이상",
+  "other_co_stock": "자기자본의 10%(대규모법인 5%) 이상 출자/주식·출자증권 취득·처분",
+  "biz_suspension": "최근 사업연도 매출액의 10% 이상에 해당하는 영업의 전부/일부 정지",
+  "new_facility_invest": "자기자본의 10%(대규모법인 5%) 이상 신규시설투자",
+  "tangible_asset": "최근 사업연도말 자산총액의 10% 이상 유형자산 양수/양도(자산총액 10%↑이면 주요사항보고서 대상)",
+  "production_halt": "최근 사업연도 매출액의 10%(대규모법인 5%) 이상 생산 공장의 생산활동 중단",
+  "patent_acquisition": "자율공시 — 특허권 등 지식재산권 취득으로 사업·매출에 중요한 영향이 예상되는 경우(자율 판단)",
+  "merger": "금액 무관 — 합병 결의 시",
+  "spinoff": "금액 무관 — 분할·분할합병 결의 시",
+  "stock_swap": "금액 무관 — 주식 포괄적 교환·이전 결의 시",
+  "business_transfer": "영업: 매출액의 10% 이상 / 자산: 자산총액의 10% 이상(중요한 양수도)",
+  "earnings_change": "매출액·영업손익·법인세차감전손익·당기순손익 중 하나가 직전 사업연도 대비 30%(대규모법인 15%) 이상 변동",
+  "debt_guarantee": "자기자본의 10%(대규모법인 5%) 이상 채무보증",
+  "collateral_provide": "자기자본의 10%(대규모법인 5%) 이상 담보제공",
+  "default_event": "금액 무관 — 어음·수표 부도, 당좌거래 정지·금지 발생 시",
+  "rehab_filing": "금액 무관 — 회생절차(간이회생) 개시신청 시",
+  "dissolution": "금액 무관 — 해산사유 발생 시",
+  "creditor_mgmt": "금액 무관 — 채권은행 등 관리절차 개시/중단 시",
+  "embezzlement": "임원: 자기자본 3% 이상 또는 10억원 이상 / 직원: 자기자본 5% 이상 (혐의발생·사실확인)",
+  "litigation_filed": "경영권 분쟁 소송 등은 금액 무관, 그 외는 청구금액이 자기자본 일정비율 이상. 증권 관련 중대한 소송은 주요사항보고서 대상",
+  "litigation_result": "공시했던 소송 등의 판결·결정을 송달받은 때",
+  "largest_shareholder_change": "금액 무관 — 최대주주 변경 사유 발생 시",
+  "largest_shareholder_pledge": "금액 무관 — 최대주주 변경을 수반하는 주식담보 계약 체결 시",
+  "inquiry_answer": "거래소로부터 조회공시(풍문·보도, 현저한 시황변동) 요구를 받은 경우",
+  "rumor_clarification": "풍문·보도가 있고 회사가 자율적으로 해명하는 경우",
+  "ir_event": "자율공시 — 기업설명회(IR) 개최를 결정한 경우",
+  "major_holding_new": "본인+특별관계자 합산 보유비율이 5% 이상에 도달",
+  "major_holding_change": "5% 이상 보유자의 보유비율이 1%p 이상 변동",
+  "major_holding_simple": "단순투자·일반투자 목적 보유자의 변동(보고기한 완화 적용)",
+  "exec_holding_new": "임원이 되거나 의결권 있는 주식 10% 이상 주요주주가 된 경우",
+  "exec_holding_change": "소유 특정증권등이 1,000주 이상 또는 1천만원 이상 변동",
+  "annual_report": "상장법인 의무 — 사업연도 종료 시",
+  "semiannual_report": "상장법인 의무 — 반기 종료 시",
+  "quarterly_report": "상장법인 의무 — 분기 종료 시"
+ },
+ "DART_EXAMPLES": {
+  "rights_offering": {
+   "detailTy": "B001",
+   "searchName": "유상증자결정"
+  },
+  "bonus_issue": {
+   "detailTy": "B001",
+   "searchName": "무상증자결정"
+  },
+  "cb_issue": {
+   "detailTy": "B001",
+   "searchName": "전환사채권발행결정"
+  },
+  "bw_issue": {
+   "detailTy": "B001",
+   "searchName": "신주인수권부사채권발행결정"
+  },
+  "eb_issue": {
+   "detailTy": "B001",
+   "searchName": "교환사채권발행결정"
+  },
+  "treasury_buy": {
+   "detailTy": "B001",
+   "searchName": "자기주식취득결정"
+  },
+  "treasury_sell": {
+   "detailTy": "B001",
+   "searchName": "자기주식처분결정"
+  },
+  "record_date_setting": {
+   "detailTy": "I001",
+   "searchName": "주주명부폐쇄기간또는기준일설정",
+   "krxExact": true
+  },
+  "dividend": {
+   "detailTy": "I001",
+   "searchName": "현금ㆍ현물배당결정",
+   "krxExact": true
+  },
+  "capital_reduction": {
+   "detailTy": "B001",
+   "searchName": "감자결정"
+  },
+  "stock_split": {
+   "detailTy": "I001",
+   "searchName": "주식분할결정",
+   "krxExact": true
+  },
+  "stock_merge": {
+   "detailTy": "I001",
+   "searchName": "주식병합결정",
+   "krxExact": true
+  },
+  "stock_cancel": {
+   "detailTy": "I001",
+   "searchName": "주식소각결정",
+   "krxExact": true
+  },
+  "agm_convene": {
+   "detailTy": "I001",
+   "searchName": "주주총회소집결의",
+   "krxExact": true
+  },
+  "other_co_stock": {
+   "detailTy": "I001",
+   "searchName": "타법인주식및출자증권취득결정",
+   "krxExact": true
+  },
+  "merger": {
+   "detailTy": "B001",
+   "searchName": "회사합병결정"
+  },
+  "spinoff": {
+   "detailTy": "B001",
+   "searchName": "회사분할결정"
+  },
+  "stock_swap": {
+   "detailTy": "B001",
+   "searchName": "주식교환ㆍ이전"
+  },
+  "business_transfer": {
+   "detailTy": "B001",
+   "searchName": "영업양수도결정"
+  },
+  "supply_contract": {
+   "detailTy": "I001",
+   "searchName": "단일판매ㆍ공급계약체결",
+   "krxExact": true
+  },
+  "default_event": {
+   "detailTy": "I001",
+   "searchName": "부도발생"
+  },
+  "major_holding_new": {
+   "detailTy": "D001",
+   "searchName": "주식등의대량보유상황보고서"
+  },
+  "major_holding_change": {
+   "detailTy": "D001",
+   "searchName": "주식등의대량보유상황보고서"
+  },
+  "major_holding_simple": {
+   "detailTy": "D001",
+   "searchName": "주식등의대량보유상황보고서"
+  },
+  "exec_holding_new": {
+   "detailTy": "D002",
+   "searchName": "임원ㆍ주요주주특정증권등소유상황보고서"
+  },
+  "exec_holding_change": {
+   "detailTy": "D002",
+   "searchName": "임원ㆍ주요주주특정증권등소유상황보고서"
+  },
+  "contingent_capital": {
+   "detailTy": "B001",
+   "searchName": "조건부자본증권"
+  },
+  "conversion_exercise": {
+   "detailTy": "I001",
+   "searchName": "전환청구권행사",
+   "krxExact": true
+  },
+  "conversion_price_adj": {
+   "detailTy": "I001",
+   "searchName": "전환가액의조정",
+   "krxExact": true
+  },
+  "treasury_trust_set": {
+   "detailTy": "B001",
+   "searchName": "자기주식취득신탁계약체결결정"
+  },
+  "treasury_trust_end": {
+   "detailTy": "B001",
+   "searchName": "자기주식취득신탁계약해지결정"
+  },
+  "own_bond_buy": {
+   "detailTy": "I001",
+   "searchName": "발행후만기전사채취득"
+  },
+  "stock_dividend": {
+   "detailTy": "I001",
+   "searchName": "주식배당결정",
+   "krxExact": true
+  },
+  "agm_result": {
+   "detailTy": "I001",
+   "searchName": "주주총회결과"
+  },
+  "earnings_change": {
+   "detailTy": "I001",
+   "searchName": "손익구조"
+  },
+  "debt_guarantee": {
+   "detailTy": "I001",
+   "searchName": "타인에대한채무보증결정",
+   "krxExact": true
+  },
+  "collateral_provide": {
+   "detailTy": "I001",
+   "searchName": "담보제공"
+  },
+  "biz_suspension": {
+   "detailTy": "B001",
+   "searchName": "영업정지"
+  },
+  "new_facility_invest": {
+   "detailTy": "I001",
+   "searchName": "신규시설투자"
+  },
+  "tangible_asset": {
+   "detailTy": "I001",
+   "searchName": "유형자산"
+  },
+  "production_halt": {
+   "detailTy": "I001",
+   "searchName": "생산중단",
+   "krxExact": true
+  },
+  "patent_acquisition": {
+   "detailTy": "I001",
+   "searchName": "특허권"
+  },
+  "rehab_filing": {
+   "detailTy": "B001",
+   "searchName": "회생절차개시신청"
+  },
+  "dissolution": {
+   "detailTy": "B001",
+   "searchName": "해산"
+  },
+  "creditor_mgmt": {
+   "detailTy": "B001",
+   "searchName": "관리절차"
+  },
+  "embezzlement": {
+   "detailTy": "I001",
+   "searchName": "횡령"
+  },
+  "litigation_filed": {
+   "detailTy": "I001",
+   "searchName": "소송등의제기"
+  },
+  "litigation_result": {
+   "detailTy": "I001",
+   "searchName": "소송등의판결"
+  },
+  "largest_shareholder_change": {
+   "detailTy": "I001",
+   "searchName": "최대주주변경",
+   "krxExact": true
+  },
+  "largest_shareholder_pledge": {
+   "detailTy": "I001",
+   "searchName": "최대주주변경을수반하는주식담보"
+  },
+  "inquiry_answer": {
+   "detailTy": "I001",
+   "searchName": "조회공시"
+  },
+  "rumor_clarification": {
+   "detailTy": "I001",
+   "searchName": "풍문또는보도에대한해명",
+   "krxExact": true
+  },
+  "ir_event": {
+   "detailTy": "I001",
+   "searchName": "기업설명회"
+  },
+  "annual_report": {
+   "detailTy": "A001",
+   "searchName": "사업보고서"
+  },
+  "semiannual_report": {
+   "detailTy": "A002",
+   "searchName": "반기보고서"
+  },
+  "quarterly_report": {
+   "detailTy": "A003",
+   "searchName": "분기보고서"
+  }
+ }
+}

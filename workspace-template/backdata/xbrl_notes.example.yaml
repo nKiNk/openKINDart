@@ -1,0 +1,24 @@
+dataset_id: xbrl_notes
+description: 주석 XBRL fact·textblock 정본 (예시 — 가상의 회사, 원 단위)
+record_key_convention: '{note_id}|{concept}|{period}|{seq}'
+schema:
+  kind: {type: str, label: fact(수치) | textblock(서술)}
+  fact_value: {type: int, unit: 원, label: 수치 fact 값}
+  note: {type: str, label: 비고(사람이 읽는 라벨)}
+
+records:
+  "ppe|ifrs-full_PropertyPlantAndEquipment|2026Q1|1":
+    kind: {value: fact}
+    prefix: {value: ifrs-full}
+    element: {value: PropertyPlantAndEquipment}
+    period_type: {value: instant}
+    fact_value: {value: 2972415000, unit: KRW, decimals: 0, status: prefilled}
+    note: {value: 비품 취득원가 (당분기말)}
+
+  "ppe|ifrs-full_PropertyPlantAndEquipment|2025FY|1":
+    kind: {value: fact}
+    prefix: {value: ifrs-full}
+    element: {value: PropertyPlantAndEquipment}
+    period_type: {value: instant}
+    fact_value: {value: 2769737741, unit: KRW, decimals: 0, status: prefilled}
+    note: {value: 비품 취득원가 (전기말)}

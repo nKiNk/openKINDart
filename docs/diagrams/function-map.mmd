@@ -1,0 +1,69 @@
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    fontFamily: 'system-ui, sans-serif'
+    fontSize: 18px
+    primaryTextColor: '#24384B'
+    lineColor: '#8D9FAF'
+    clusterBkg: '#F5F8FC'
+    clusterBorder: '#CCD9E5'
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    nodeSpacing: 32
+    rankSpacing: 64
+    padding: 24
+---
+flowchart TB
+    accTitle: KINDart 기능 지도
+    accDescr: 서식과 공시 배경지식을 활용하는 AI 에이전트와 도구가 중앙 처리를 담당한다. 주요 작업은 문서 작성, 변환, 백데이터 관리, 리서치다. 리서치에서 보고서, 스킬, 자동 작업이 나온다.
+      U(["사용자 요청 · 자료"])
+      F@{ shape: docs, label: "DART · 거래소 서식<br/>공개 자료 받기 · 갱신" }
+      K[("공시 배경지식<br/>거래소 규정 · 공시 안내<br/>DART 작성기준 · 실무안내")]
+
+    subgraph CORE["중앙 처리 · AI + 도구"]
+      direction TB
+      A("AI 에이전트<br/>해석 · 계획 · 판단 · 검증")
+      T("연결된 도구<br/>공시 조회 · 규정 검색<br/>문서 편집 · 계산 · 외부 MCP")
+      A <--> T
+    end
+    U --> A
+    F --> T
+    K --> T
+      D@{ shape: doc, label: "공시 문서 작업<br/>작성 · 수정 · 검증" }
+      X("DSD · KSD 변환<br/>공시 문서 ↔ 엑셀 서식")
+      B[("백데이터 관리<br/>수치 · 출처 연결<br/>정본과 재대사")]
+      R("리서치<br/>수집 · 비교 · 분석")
+
+    T --> D
+    T --> X
+    T --> B
+    T --> R
+      O@{ shape: docs, label: "보고서 · 근거 자료<br/>조사 결과와 출처" }
+      S@{ shape: doc, label: "스킬<br/>재사용할 절차 정리 · 채택" }
+      J("자동 작업<br/>후보 → 설정 검토<br/>시험 실행 → 등록")
+
+    R --> O
+    R --> S
+    R --> J
+    S -.-> REUSE(["다음 요청에서 중앙 처리에 재사용"])
+    J --> E(["프로그램으로 수동 · 예약 실행<br/>일반 실행에는 AI 미사용"])
+    classDef input fill:#ECF3FB,stroke:#83A4CA,color:#284767,stroke-width:1.5px;
+    classDef knowledge fill:#F0EDFA,stroke:#A99ACB,color:#51416E,stroke-width:1.5px;
+    classDef brain fill:#274B6B,stroke:#274B6B,color:#FFFFFF,stroke-width:2px;
+    classDef tool fill:#E2EDF6,stroke:#698EAE,color:#234762,stroke-width:1.5px;
+    classDef work fill:#E8F5F0,stroke:#72A895,color:#285B4B,stroke-width:1.5px;
+    classDef research fill:#DDEFEA,stroke:#3C8B73,color:#245646,stroke-width:2px;
+    classDef result fill:#FFF4DF,stroke:#CFAC67,color:#77591F,stroke-width:1.5px;
+    classDef execution fill:#F4EEE5,stroke:#B49C7D,color:#654E32,stroke-width:1.5px;
+    class U input;
+    class F,K knowledge;
+    class A brain;
+    class T tool;
+    class D,X,B work;
+    class R research;
+    class O,S,J result;
+    class E,REUSE execution;
+    style CORE fill:#F0F5FA,stroke:#6285A4,stroke-width:2px

@@ -1,0 +1,17 @@
+services:
+  kindart:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: kindart:local
+    ports:
+      - "8899:8899"
+    environment:
+      KINDART_HOME: /data
+    volumes:
+      - kindart-data:/data
+      - ./workspace:/workspace
+    restart: unless-stopped
+
+volumes:
+  kindart-data:

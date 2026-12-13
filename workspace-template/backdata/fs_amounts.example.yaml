@@ -1,0 +1,19 @@
+dataset_id: fs_amounts
+description: 재무제표 본표 금액 정본 (예시 — 가상의 회사, 원 단위)
+record_key_convention: '{account_id}|{fs_type}|{period}'
+schema:
+  amount: {type: int, unit: 원, label: 재무제표 본표 금액}
+  label_kor: {type: str, label: 계정 한글 라벨}
+
+records:
+  "ifrs-full_Assets|separate|2025FY":
+    amount: {value: 1234000, source: {type: example, doc: 예시 데이터}, status: prefilled}
+    label_kor: {value: 자산총계}
+
+  "ifrs-full_Assets|separate|2026H1":
+    amount: {value: 2468000, source: {type: example, doc: 예시 데이터}, status: prefilled}
+    label_kor: {value: 자산총계}
+
+  "ifrs-full_CurrentAssets|separate|2025FY":
+    amount: {value: 567000, source: {type: example, doc: 예시 데이터}, status: prefilled}
+    label_kor: {value: 유동자산}
