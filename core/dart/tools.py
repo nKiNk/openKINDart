@@ -193,16 +193,23 @@ def dart_list_around(keyword: str, anchors=None, rows=None, date_column: str = "
         d = datetime.strptime(u["date"], "%Y%m%d")
         u["bgn"], u["end"] = (d - timedelta(days=before)).strftime("%Y%m%d"), (d + timedelta(days=after)).strftime("%Y%m%d")
 
+    from core import execution, reuse
+    from contextvars import copy_context
+    review = execution.review()
     fp, done = None, {}
     if workspace:
-        tag = hashlib.sha256(f"{keyword}|{before}|{after}|{detail_ty}".encode("utf-8")).hexdigest()[:8]
+        tag = hashlib.sha256(f"{keyword}|{before}|{after}|{detail_ty}|{limit}".encode("utf-8")).hexdigest()[:8]
         name = re.sub(r"[^0-9A-Za-z가-힣]+", "_", keyword)[:24]
         fp = Path(workspace) / ".agent-results" / f"공시목록_기준일_{name}_{tag}.csv"
-        if fp.exists():
+        if fp.exists() and 0 <= time.time() - fp.stat().st_mtime < opendart.CACHE_TTL and not (
+                review and review.requires_refresh(str(fp))):
             with fp.open(encoding="utf-8-sig", newline="") as f:
                 for r in csv.DictReader(f):
                     done.setdefault((r.get("corp_code"), r.get("기준일")), []).append(r)
     todo = [u for u in units if (u["corp_code"], u["date"]) not in done]
+
+    if done:
+        reuse.measure("OpenDART", len(units)-len(todo), 0)
 
     def one(u):
         st: dict = {}
@@ -218,7 +225,7 @@ def dart_list_around(keyword: str, anchors=None, rows=None, date_column: str = "
             if hold.remaining() > 0:
                 held = hold.message(); break
             part = todo[i:i + 8]
-            futs = [(u, ex.submit(one, u)) for u in part]
+            futs = [(u, ex.submit(copy_context().run, one, u)) for u in part]
             for u, f in futs:
                 try:
                     hits = f.result()
@@ -234,14 +241,16 @@ def dart_list_around(keyword: str, anchors=None, rows=None, date_column: str = "
                 fresh.append((u, rows_out or [base + ["없음", "", "", "", "", ""]]))
     if fp and fresh:
         fp.parent.mkdir(parents=True, exist_ok=True)
-        new_file = not fp.exists()
-        with fp.open("a", encoding="utf-8-sig" if new_file else "utf-8", newline="") as f:
+        new_file = not done
+        with fp.open("w" if new_file else "a", encoding="utf-8-sig" if new_file else "utf-8", newline="") as f:
             w = csv.writer(f)
             if new_file:
                 w.writerow(_AROUND_HEAD)
             for _u, rs in fresh:
                 w.writerows(rs)
     got = {(u["corp_code"], u["date"]): [dict(zip(_AROUND_HEAD, r)) for r in rs] for u, rs in fresh}
+    if fp and fresh and review:
+        review.mark_current(str(fp))
     got.update({k: v for k, v in done.items() if k in {(u["corp_code"], u["date"]) for u in units}})
     with_hits = sum(1 for rs in got.values() if any(r.get("상태") == "있음" for r in rs))
     pending = len(units) - len(got) - sum(1 for x in failed if x not in bad)
@@ -441,9 +450,14 @@ def krx_listings(kind: str = "신규상장", bgn: str = "", end: str = "", works
         return ToolResult("기간은 YYYYMMDD 시작·종료(시작 ≤ 종료)로 주세요", is_error=True)
     iso = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}"
     key = (kind, s, e)
+    from core import execution, reuse
+    review = execution.review()
     hit = _KRX_CACHE.get(key)
-    if hit and time.time() - hit[0] < _KRX_TTL:
+    if review and review.requires_refresh(key):
+        hit = None
+    if hit and 0 <= time.time() - hit[0] < _KRX_TTL:
         rows = hit[1]
+        reuse.measure("KIND", 1, 0)
     else:
         try:
             rows = kx.fetch_review(iso(s), iso(e)) if kind == "예비심사" else kx.fetch_listings_by_market(iso(s), iso(e))
@@ -451,6 +465,9 @@ def krx_listings(kind: str = "신규상장", bgn: str = "", end: str = "", works
             return ToolResult(f"거래소 목록 조회 오류: {type(ex).__name__}: {ex} — 망이 거래소(kind.krx.co.kr)를 막으면 "
                               f"kind_search_disclosures('신규상장') 공시 목록으로 대신한다", is_error=True)
         _KRX_CACHE[key] = (time.time(), rows)
+        reuse.measure("KIND", 0, 1)
+        if review:
+            review.mark_current(key)
     if not rows:
         return ToolResult.from_data({"ok": True, "rows": 0, "reason": f"{iso(s)}~{iso(e)} 에 해당 목록 없음"})
     num = lambda v: re.sub(r"[,\s]", "", str(v or "")).strip("-")

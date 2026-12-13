@@ -1027,6 +1027,12 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
         original = doc.read_bytes() if protected else None
         needs_check = calculations.required(job.question) or (role == "작성" and planning.formats(job.question))
         before_outputs = artifacts.snapshot(job.workspace) if needs_check else None
+        from core import reuse
+        review = reuse.begin(job.question, context=current_work.get("title", ""))
+        if review.catalog:
+            job.instructions += review.catalog
+            if job.resume_instructions:
+                job.resume_instructions += review.catalog
         with calculations.session(tid, job.workspace, job.question, before_outputs or {}) as audit:
             res = runner.fire(job)
         problems = []
@@ -1041,6 +1047,7 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
         if problems:
             res.fired = False
             res.reason = "확인 필요 — " + " · ".join(problems)
+            reuse.remember(job.question, context=current_work.get("title", ""), problem=res.reason)
         summary = (res.summary or "에이전트 실행됨") if res.fired else res.reason
         status = "검증중" if res.fired else (
             "준비중" if (not res.fired and settings.runner == "none") else "보류")
@@ -1054,7 +1061,7 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
                        + "\n\n⚠ 이번 실행은 문서·산출물을 바꾸지 않았습니다"
                        "(답변만 하고 종료). 상위 모델로 바꿔 다시 요청하세요.")
         _graded_ok = bool(res.fired)
-        if res.fired:
+        if res.fired and status == "검증중":
             from server import skills_hook
             skills_hook.review_async(tid, res.log_path, job.instructions,
                                      res.summary or "", job.workspace)
@@ -1072,6 +1079,10 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
         w.setdefault("activity", []).append(
             {"role": "assistant", "text": summary,
              "ts": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        measured = execution.review()
+        if measured and measured.summary():
+            w["activity"].append({"role": "system", "text": measured.summary(),
+                                  "ts": time.strftime("%Y-%m-%dT%H:%M:%S")})
         try:
             if calculations.required(job.question):
                 note = fold_note if _graded_ok else ""
@@ -1187,10 +1198,11 @@ def fire_work(request: Request, tid: str, payload: dict = Body(...)):
     raw_instructions = instructions
     instructions += _take_rubric(work, payload or {})
     from server.work_collaboration import dispatch_id
+    built = _build_payload(work, instructions, role)
     job = AgentJob(tid=tid, collaboration_id=dispatch_id(), question=instructions,
-                   instructions=_build_payload(work, instructions, role),
+                   instructions=built,
                    policy=work_policy(),
-                   resume_instructions=_build_payload(work, instructions, role),
+                   resume_instructions=built,
                    workspace=work.get("dir") or settings.workspace,
                    context="\n".join(a["text"] for a in work.get("activity", [])[-5:]))
     eng = f"{settings.engine}{(' ' + settings.model) if settings.model else ''}"

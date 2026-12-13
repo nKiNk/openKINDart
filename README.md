@@ -2,6 +2,8 @@
 
 KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.
 
+**KINDart는 쓸수록 업무 경험이 쌓이고, 반복 작업이 줄어듭니다.** 조사한 공시 자료와 근거는 내 컴퓨터에 쌓입니다. 새 리서치를 시작하면 KINDart가 보유 자료 목록을 AI에 자동으로 전달합니다. 이전 작업을 찾아 첨부할 필요 없이, AI는 기존 자료와 작업 지침을 참고해 추가로 조사할 범위를 정합니다.
+
 [![최신 버전](https://img.shields.io/github/v/release/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/releases/latest)
 [![전체 다운로드](https://img.shields.io/github/downloads/nKiNk/openKINDart/total)](https://github.com/nKiNk/openKINDart/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/stargazers)

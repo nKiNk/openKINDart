@@ -64,14 +64,19 @@ def fetch_xml(rcpno: str, workspace: Path, env: dict | None = None,
     rcpno = "".join(c for c in str(rcpno) if c.isdigit())
     if len(rcpno) != 14:
         raise ValueError(f"접수번호는 14자리다: {rcpno!r}")
+    from core import reuse
+    if rcpno == "0" * 14:
+        raise ValueError("실제 공시 목록에 있는 접수번호를 사용하세요")
     dst = raw_dir(workspace) / f"{rcpno}.xml"
     if dst.is_file() and not refresh and dst.stat().st_size > 0:
+        reuse.measure("OpenDART", 1, 0)
         return dst, _decode(dst.read_bytes())[0], False
     shared = shared_path(rcpno)
     if shared is not None and shared.is_file() and not refresh and shared.stat().st_size > 0:
         data = shared.read_bytes()
         from core import fsatomic
         fsatomic.write_bytes(dst, data)
+        reuse.measure("OpenDART", 1, 0)
         return dst, _decode(data)[0], False
     key = _key(env)
     if not key:
@@ -94,6 +99,7 @@ def fetch_xml(rcpno: str, workspace: Path, env: dict | None = None,
             fsatomic.write_bytes(shared, data)
         except OSError:
             pass
+    reuse.measure("OpenDART", 0, 1)
     return dst, _decode(data)[0], True
 
 

@@ -33,6 +33,8 @@ def connect():
             locator TEXT, status TEXT);
           CREATE INDEX IF NOT EXISTS evidence_source ON evidence_facts(source_id,extractor);
           CREATE INDEX IF NOT EXISTS evidence_lookup ON evidence_facts(issuer,field,receipt);
+          CREATE INDEX IF NOT EXISTS evidence_receipt ON evidence_facts(receipt,source_id);
+          CREATE INDEX IF NOT EXISTS evidence_current ON evidence_heads(id);
           CREATE TABLE IF NOT EXISTS research_requests(
             key TEXT PRIMARY KEY, source_id TEXT NOT NULL, expires REAL NOT NULL);
           CREATE TABLE IF NOT EXISTS evidence_extractions(
@@ -76,16 +78,29 @@ def task_request_key(workspace, task_id, version, key):
 
 
 def cached_request(key, now=None):
+    from core import execution
+    review = execution.review()
+    if review and review.requires_refresh(key):
+        return None
     with connect() as con:
-        row = con.execute("SELECT source_id FROM research_requests WHERE key=? AND expires>?",
-                          (key, time.time() if now is None else now)).fetchone()
-    return source(row[0]) if row else None
+        # A correction observed by another task invalidates older task-local hits.
+        row = con.execute("""SELECT s.* FROM research_requests r
+            JOIN evidence_sources s ON s.id=r.source_id
+            JOIN evidence_heads h ON h.source_key=s.source_key AND h.id=s.id
+            WHERE r.key=? AND r.expires>?""", (key, time.time() if now is None else now)).fetchone()
+    if not row:
+        return None
+    return {**dict(row), "body": json.loads(row["body"])}
 
 
 def cache_request(key, sid, expires):
     with connect() as con:
         con.execute("INSERT INTO research_requests VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET source_id=excluded.source_id,expires=excluded.expires",
                     (key, sid, expires))
+    from core import execution
+    review = execution.review()
+    if review:
+        review.mark_current(key)
 
 
 def extraction(key, value=None):

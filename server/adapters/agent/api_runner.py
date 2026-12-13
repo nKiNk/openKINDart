@@ -268,6 +268,12 @@ def _unit_label(single_key, u: dict) -> str:
     return f"{u.get('path', '')}#{','.join(str(f) for f in fields)}" if fields else str(u.get("path", ""))
 
 
+def _parallel_tools(pool, fn, items):
+    from contextvars import copy_context
+    tasks = [pool.submit(copy_context().run, fn, item) for item in items]
+    return [task.result() for task in tasks]
+
+
 def _run_batch(workspace: Path, name: str, spec, env: dict, tid: str) -> ToolResult:
     list_key, single_key, cap, units = spec
     batch, pending = units[:cap], units[cap:]
@@ -297,7 +303,7 @@ def _run_batch(workspace: Path, name: str, spec, env: dict, tid: str) -> ToolRes
         if name in _BATCH_PARALLEL and len(batch) > 1:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(min(4, len(batch))) as ex:
-                return list(ex.map(one, batch))
+                return _parallel_tools(ex, one, batch)
         return [one(u) for u in batch]
 
     if name == "dart_list_disclosures":
@@ -465,7 +471,7 @@ def _run_steps(workspace: Path, args: dict, env: dict, tid: str) -> ToolResult:
         outs = []
         if len(par) > 1:
             with ThreadPoolExecutor(min(4, len(par))) as ex:
-                outs.extend(ex.map(one, par))
+                outs.extend(_parallel_tools(ex, one, par))
         else:
             outs.extend(one(x) for x in par)
         outs.extend(one(x) for x in ser)
@@ -565,6 +571,11 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
             stop = _budget_gate(name, args, tid)
             if stop:
                 return stop
+        from core import execution, reuse, research_store
+        review = execution.review()
+        if review and name in research_store.REMOTE_TOOLS:
+            with review.lock:
+                review.tools[name] += 1
         if name == "render_chart":
             g = _plan_gate_msg(workspace, tid)
             if g:
@@ -605,8 +616,10 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
             if g:
                 return ToolResult(g, is_error=True)
             from core.research_pipeline import run
-            return ToolResult.from_data(run(workspace, args.get("spec"), refresh=args.get("refresh") is True,
-                                  cancelled=lambda: is_cancelled(tid)))
+            result = run(workspace, args.get("spec"), refresh=args.get("refresh") is True,
+                         cancelled=lambda: is_cancelled(tid))
+            reuse.measure("OpenDART", result["cache_hits"], result["calls"], result["extraction_hits"])
+            return ToolResult.from_data(result)
         if name == "evidence_query":
             from core import evidence
             if args.get("source_id"):
@@ -903,11 +916,15 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
                              fs_divs=args.get("fs_divs", ["CFS", "OFS"]), env=env, task_id=tid,
                              refresh=args.get("refresh", False),
                              cancelled=lambda: is_cancelled(tid) if tid else False)
+            reuse.measure("OpenDART", result["cache_hits"], result["calls"])
             return ToolResult.from_data(result)
         if name == "dart_get_bond_issues":
             from core.dart.bonds import collect
-            return ToolResult.from_data(collect(workspace, args.get("corp_code", ""), args.get("bgn", ""),
-                                      args.get("end", ""), env=env, task_id=tid, refresh=args.get("refresh", False)))
+            result = collect(workspace, args.get("corp_code", ""), args.get("bgn", ""),
+                             args.get("end", ""), env=env, task_id=tid, refresh=args.get("refresh", False))
+            hit = int(result["cache_hit"])
+            reuse.measure("OpenDART", hit, 1-hit)
+            return ToolResult.from_data(result)
         if name in ("law_search", "law_article", "law_cases"):
             from core.law import client as _law
             try:
@@ -1877,7 +1894,7 @@ class DirectApiRunner:
         today = time.strftime("%Y-%m-%d (%A)")
         try:
             from core.skills import store as _sk
-            skill_md = _sk.index_prompt()
+            skill_md = _sk.index_prompt(job.question)
         except Exception:
             skill_md = ""
         try:

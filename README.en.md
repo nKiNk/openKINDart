@@ -2,6 +2,8 @@
 
 KINDart is an open-source AI tool for DART and KIND filings, Excel integration, financial statement checks, filing research and company analysis on your PC.
 
+**Each investigation gives the next one a head start.** KINDart saves filing data and supporting evidence locally. When you start a new research task, it automatically gives the AI a catalog of available data. The AI uses that catalog and saved work instructions to plan what to collect next. You don’t have to find and reattach previous reports.
+
 Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange KIND (.ksd) documents and research companies through OpenDART.
 
 [한국어](README.md) · [Download a release](https://github.com/nKiNk/openKINDart/releases/latest) · [Korean user guide](docs/USER_GUIDE.md)

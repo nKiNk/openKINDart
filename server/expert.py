@@ -76,6 +76,7 @@ PLAN_PROMPT = """너는 한국 공시·재무 자료 조사의 전문가다. 아
 [질문]
 {question}
 
+기존 CSV 경로가 주어지고 요청과 같은 기간·항목이면 첫 단계는 로컬에서 해당 CSV의 범위와 누락을 확인한다. 이후 필요한 건만 조건부로 수집한다. anchors_csv에는 실제 CSV 경로 문자열 하나만 쓰며 여러 행이나 객체를 넘기지 않는다.
 원칙: 원격 조회는 가장 적게, 이미 있는 자료는 다시 받지 않는다, 질문이 요구한 범위만, 자료가 없는 부분은 없다고 쓴다.
 대상 범위·완전성·공식 근거·기준일과 검증 가능성을 먼저 비교하고 같은 품질이면 원격 요청 수로 고른다. 요청 수는 도구 호출 수가 아니라 대상 수 × 대상 하나의 요청 수다(지도의 도구별 요청 수를 쓴다).
 같은 답을 내는 경로가 여럿이면 요청이 가장 적은 것을 고르고 '예상_원격'에 그 경로의 요청 수를 적는다.
@@ -170,6 +171,8 @@ def plan(question: str, tid: str = "", catalog: str = "", ask=None) -> dict | No
         if standard:
             _PLANS[tid] = standard
     if standard:
+        if execution.review() and execution.review().candidates:
+            standard["판단"] += " 기존 표의 등록일만으로 정정 여부를 알 수 없어 거래소 목록과 대조한다."
         record("standard_plan")
         return standard
     eng = _engine()
@@ -201,6 +204,15 @@ def plan(question: str, tid: str = "", catalog: str = "", ask=None) -> dict | No
             return None
         p = _parse(raw)
         errors = validate(p) + planning.scope_errors(question, p) if p else ['JSON 객체와 단계 배열이 필요합니다']
+        review = execution.review()
+        if not errors and review:
+            from core.tool_catalog import COLLECTION_TOOLS
+            collecting = budget.plan_estimate(p) or any(
+                str(step.get("도구", "")).removeprefix("mcp__kindart__") in COLLECTION_TOOLS
+                for step in p["단계"] if isinstance(step, dict))
+            error = review.error(str(p.get("판단", "")), collecting)
+            if error:
+                errors.append(error.replace("reuse에", "판단에"))
         if not errors:
             est = budget.plan_estimate(p)
             if est > budget.RUN_LIMIT and not budget.confirmed(str(tid)):

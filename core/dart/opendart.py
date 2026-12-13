@@ -17,6 +17,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from datetime import date, timedelta
 import urllib.parse
 import urllib.request
@@ -173,7 +174,8 @@ def query_disclosures(keys: list[str], *, keyword: str, corp_code: str | None = 
             if rest and len(picks_all) < recent:
                 import concurrent.futures as _cf
                 with _cf.ThreadPoolExecutor(max_workers=min(4, len(rest))) as ex:
-                    for rows in ex.map(_one_win, rest):
+                    futures = [ex.submit(copy_context().run, _one_win, w) for w in rest]
+                    for rows in (f.result() for f in futures):
                         _absorb(rows)
             return picks_all[:recent]
     if not corp_code and not (bgn and end):
@@ -205,9 +207,13 @@ def query_disclosures(keys: list[str], *, keyword: str, corp_code: str | None = 
             days = min(days, 90)
         end = time.strftime("%Y%m%d")
         bgn = time.strftime("%Y%m%d", time.localtime(time.time() - days * 86400))
-    ck = f"ex_{corp_code or ''}_{detail_ty or ''}_{pblntf_ty or ''}_{_norm(keyword)}_{bgn}_{end}"
-    hit = _cache_get(ck)
+    ck = f"ex_{corp_code or ''}_{detail_ty or ''}_{pblntf_ty or ''}_{_norm(keyword)}_{bgn}_{end}_{recent}_{page_cap}"
+    from core import execution, reuse
+    review = execution.review()
+    hit = None if review and review.requires_refresh(ck) else _cache_get(ck)
     if hit is not None:
+        reuse.measure("OpenDART", 1, 0)
+        _stat("ok" if hit else "no_data", count=len(hit))
         return hit
 
     params = {"bgn_de": bgn, "end_de": end, "page_count": "100",
@@ -229,8 +235,11 @@ def query_disclosures(keys: list[str], *, keyword: str, corp_code: str | None = 
         return _http_json(url)
 
     data = _page(1)
+    reuse.measure("OpenDART", 0, 1)
     if data.get("status") == "013":
         _cache_put(ck, [])
+        if review:
+            review.mark_current(ck)
         _stat("no_data")
         return []
     if not data.get("list"):
@@ -240,7 +249,7 @@ def query_disclosures(keys: list[str], *, keyword: str, corp_code: str | None = 
         total_page = int(data.get("total_page") or 1)
     except Exception:
         total_page = 1
-    if nk and total_page > 1:
+    if (nk or recent > len(rows)) and total_page > 1:
         more = min(total_page, page_cap or _PAGE_CAP)
         got = {}
         with ThreadPoolExecutor(max_workers=_PAGE_WORKERS) as ex:
@@ -282,6 +291,8 @@ def query_disclosures(keys: list[str], *, keyword: str, corp_code: str | None = 
         if not nk or nk in _norm(it.get("report_nm", "")):
             add(it)
     _cache_put(ck, picks)
+    if review:
+        review.mark_current(ck)
     _stat("ok", count=len(picks))
     return picks
 

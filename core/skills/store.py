@@ -205,16 +205,21 @@ def bump_use(name: str) -> None:
     save(s)
 
 
-def index_lines() -> list[str]:
+def index_lines(question="") -> list[str]:
     out = []
-    for s in list_skills():
+    skills = list_skills()
+    if question:
+        from core.reuse import ranker
+        score = ranker(question)
+        skills = sorted(skills, key=lambda s: score(f"{s['name']} {s.get('when_to_use', '')}"), reverse=True)
+    for s in skills:
         use = (s.get("when_to_use") or "").strip()
         out.append(f"- {s['name']}" + (f" — {use}" if use else ""))
     return out[:INDEX_LIMIT]
 
 
-def index_prompt() -> str:
-    lines = index_lines()
+def index_prompt(question="") -> str:
+    lines = index_lines(question)
     if not lines:
         return ""
     return ("[쓸 수 있는 스킬] 아래는 지난 작업에서 검증된 절차다. 해당하는 일이면 "

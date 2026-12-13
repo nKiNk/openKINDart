@@ -11,7 +11,7 @@ from fastapi import APIRouter, Body, File, Form, HTTPException, Request, UploadF
 from server.adapters.agent import AgentJob
 from server.api.works import _runner, _save, _store, _load, set_progress, with_engine
 from core.config import Settings
-from core import execution, artifacts, planning, calculations
+from core import execution, artifacts, planning, calculations, reuse
 
 router = APIRouter(prefix="/api/research", tags=["research"])
 
@@ -36,7 +36,8 @@ def _expert_compute(tid: str, question: str, root=None, quiet: bool = False):
         from core import research_store
         if not quiet:
             set_progress(tid, "전문가가 풀이 계획을 짜는 중", root)
-        catalog = "" if planning.standard_plan(question) else research_store.catalog_text()
+        review = execution.review()
+        catalog = review.catalog if review else research_store.catalog_text(question=question)
         return expert.plan(question, tid=tid, catalog=catalog)
     except Exception as e:
         try:
@@ -60,7 +61,7 @@ def _expert_apply(tid: str, ws_root: str, p, root=None) -> str:
         estimate = budget.plan_estimate(p)
         if estimate > budget.RUN_LIMIT and not budget.confirmed(str(tid)):
             p["_over_limit"] = estimate
-        plan_gate.save_plan(ws_root, {"routes": p.get("판단", ""), "tools": ", ".join(
+        plan_gate.save_plan(ws_root, {"routes": p.get("판단", ""), "reuse": p.get("판단", ""), "tools": ", ".join(
             str(x.get("도구")) for x in p.get("단계") or [] if isinstance(x, dict)), "expert": p}, tid)
         if p.get("_over_limit"):
             budget.ask(str(tid), int(p["_over_limit"]), block=True)
@@ -131,7 +132,20 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
         runner = _runner(settings, tid, role="조사", root=root)
         from server.adapters.agent.local import LocalSubprocessRunner
         current_work = _load(tid, root)
+        review = reuse.begin(question, research=True, context=current_work.get("question", "") if followup else "")
+        if review.catalog:
+            payload += "\n\n" + review.catalog
+            delta += "\n\n" + review.catalog
+        if review.candidates:
+            current_work.setdefault("activity", []).append({
+                "role": "system", "text": f"사전 검색 · 관련 표 후보 {len(review.candidates)}개를 계획에 전달했습니다.",
+                "ts": time.strftime("%Y-%m-%dT%H:%M:%S")})
         current_work['run_transport'] = 'cli' if isinstance(runner, LocalSubprocessRunner) else 'api'
+        # CLI tool paths are relative to the job folder served by the MCP bridge.
+        tool_root = base if isinstance(runner, LocalSubprocessRunner) else Path(ws_root)
+        path_note = f"\n[경로] 도구의 상대경로(.agent-results/ 포함)는 {tool_root} 기준이다. 직접 파일을 읽을 때는 이 경로를 붙여라.\n"
+        payload += path_note
+        delta += path_note
         _save(current_work, root)
         from server.research_answers import prepare, save_answer
         from server.api.works import set_progress
@@ -181,10 +195,10 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
                     plan_obj = _expert_compute(tid, question or payload, root)
                 if execution.cancelled():
                     return
-                applied = _expert_apply(tid, ws_root, plan_obj, root)
+                applied = _expert_apply(tid, str(tool_root), plan_obj, root)
                 if applied and not plan_obj.get("_over_limit") and not execution.cancelled():
                     from server import expert
-                    results = expert.execute_prefix(plan_obj, Path(ws_root), tid, settings.engine)
+                    results = expert.execute_prefix(plan_obj, tool_root, tid, settings.engine)
                     if results:
                         applied = expert.render(plan_obj, executed=True) + results
                 prepared += applied
@@ -205,6 +219,7 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
             problems = planning.verify(question, res.summary or "", made_files, base, audit)
             if problems:
                 res.fired = False
+                reuse.remember(question, context=current_work.get("question", ""), problem=" ".join(problems))
                 partial = True
                 res.reason = "부분 완료 — " + " · ".join(problems)
         if not direct and res.fired and str(res.summary or "").strip():
@@ -228,7 +243,9 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
             ts = time.strftime("%Y-%m-%dT%H:%M:%S")
             if res.summary:
                 activity.append({"role": "assistant", "text": res.summary, "ts": ts})
-            note = _route_note(tid, ws_root, question or payload, res, sent0)
+            if usage := review.summary():
+                activity.append({"role": "system", "text": usage, "ts": ts})
+            note = _route_note(tid, tool_root, question or payload, res, sent0, started=t0)
             if note:
                 activity.append({"role": "system", "text": note, "ts": ts})
             if not res.fired or not res.summary:
@@ -310,28 +327,31 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
     RUNNING.discard(tid)
     plan_gate.clear(plan_gate.key_of(tid, base))
 
-def _route_note(tid: str, workspace, question: str, res, sent0: int = -1) -> str:
+def _route_note(tid: str, workspace, question: str, res, sent0: int = -1, *, started=None) -> str:
     try:
         from core import research_store as _rs
         from server import plan_gate
-        by_tool = _rs.count_remote(getattr(res, "log_path", "") or "")
+        review = execution.review()
+        by_tool = dict(review.tools) if review else _rs.count_remote(getattr(res, "log_path", "") or "")
         sent = -1
         if sent0 >= 0:
             from core.dart import ratewindow as _rw
             now = _rw.total()
             sent = now - sent0 if now >= sent0 else -1
         pf = plan_gate.plan_file(workspace, tid)
-        plan = json.loads(pf.read_text(encoding="utf-8")) if pf.is_file() else {}
+        current = pf.is_file() and (started is None or pf.stat().st_mtime >= started)
+        plan = json.loads(pf.read_text(encoding="utf-8")) if current else {}
         if not by_tool and not plan and sent <= 0:
             return ""
-        _rs.record_route(question, plan.get("routes", ""), by_tool, tid, opendart=sent)
+        _rs.record_route(question, plan.get("routes", ""), by_tool, tid, opendart=sent,
+                         success=getattr(res, "fired", None), seconds=time.time() - started if started else None)
         n = sum(by_tool.values())
         estimate = plan.get("estimated_calls")
         if estimate is not None:
-            return (f"계획 예상 {estimate:,}회 · 실행 로그 조회 {n:,}회"
-                    + (f" · OpenDART 실제 전송 {sent:,}건" if sent >= 0 else ""))
-        return (f"원격 조회 {n}회" + (" (" + ", ".join(f"{k} {v}" for k, v in by_tool.items()) + ")" if by_tool else "")
-                + (f" · OpenDART 실제 전송 {sent:,}건(수집 스크립트 포함)" if sent > 0 else ""))
+            return (f"계획 예상 {estimate:,}회 · 조회 도구 호출 {n:,}회"
+                    + (f" · 실행 중 전체 OpenDART 실제 전송 {sent:,}건" if sent >= 0 else ""))
+        return (f"조회 도구 호출 {n}회" + (" (" + ", ".join(f"{k} {v}" for k, v in by_tool.items()) + ")" if by_tool else "")
+                + (f" · 실행 중 전체 OpenDART 실제 전송 {sent:,}건(수집 스크립트 포함)" if sent > 0 else ""))
     except Exception:
         return ""
 
@@ -378,10 +398,6 @@ async def create_research(request: Request, question: str = Form(...),
                 "다른 폴더(직접 지은 이름 포함)에 쓰면 화면 산출물 목록에 "
                 "나타나지 않는다.** "
                 "업무 지침은 자동 적재된다. 아래 데이터 목록을 활용하고 tools/ 의 검증된 도구를 먼저 쓴다.")
-    from core import research_store
-    cat = research_store.catalog_text()
-    if cat:
-        payload += "\n\n" + cat
     note = canon_note()
     if note:
         payload += "\n\n" + note

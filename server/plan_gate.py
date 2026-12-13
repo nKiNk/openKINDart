@@ -189,6 +189,15 @@ def machine_check(plan: dict, question: str = "") -> list[str]:
     started = time.perf_counter()
     from core.planning import scope_errors
     bad = _machine_check(plan) + scope_errors(question, plan)
+    review = execution.review()
+    if review:
+        collect = str(plan.get("collect") or "").strip()
+        steps = plan.get("steps")
+        remote_steps = isinstance(steps, list) and any(
+            isinstance(s, dict) and str(s.get("tool", "")) in tool_catalog.COLLECTION_TOOLS for s in steps)
+        error = review.error(str(plan.get("reuse") or ""), remote_steps or (collect and not _NONE_RE.match(collect)))
+        if error:
+            bad.append(error)
     execution.record_gate('plan_machine', 'rejected' if bad else 'passed', started)
     return bad
 

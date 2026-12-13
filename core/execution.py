@@ -33,6 +33,20 @@ def for_target(target):
         _RUN_ID.reset(token)
 
 
+def set_review(value):
+    with _LOCK:
+        for rec in _ACTIVE.values():
+            if rec["id"] == current_id():
+                rec["review"] = value
+                return
+
+
+def review():
+    # The CLI bridge and parallel API tools share the execution id, not a thread.
+    with _LOCK:
+        return next((rec.get("review") for rec in _ACTIVE.values() if rec["id"] == current_id()), None)
+
+
 def record(text, kind="progress", root=None):
     if not current_id():
         return
