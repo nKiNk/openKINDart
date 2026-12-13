@@ -35,6 +35,6 @@
 
 ## 미공개 공시 자료를 다룰 때 무엇을 확인해야 하나요?
 
-외부 AI를 연결하면 질문과 작업에 필요한 문서 내용이 전송될 수 있습니다. 회사의 정보보안 정책과 LLM공급자의 공개·공유 범위, 보관 및 학습 설정을 먼저 확인하세요. [Ollama로 로컬에서 검토](EXAMPLES.md#local-llm)하더라도 외부 조회 도구와 MCP 연결은 따로 점검하세요.
+회사의 정보보안 정책과 LLM공급자의 공개·공유 범위, 보관 및 학습 설정을 먼저 확인하세요. [Ollama로 로컬에서 검토](EXAMPLES.md#local-llm)하더라도 외부 조회 도구와 MCP 연결은 따로 점검하세요.
 
 [사용 가이드](USER_GUIDE.md) · [KIND 서식과 엑셀 편집](EXAMPLES.md#ksd-edit) · [Claude Code로 초안 작성](EXAMPLES.md#claude-dart) · [OpenDART MCP 활용](EXAMPLES.md#opendart-mcp)

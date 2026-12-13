@@ -25,6 +25,6 @@ Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange 
 
 ## Data and scope
 
-Documents and work history are stored locally. Updates and data lookups use external services. External LLM providers and tools may receive your questions and relevant document content. Before using unpublished information, check who can access shared chats and files, how long the service retains them, and whether it uses them for training. Sending a diagnostic log to the developer does not attach the original filing. Preview the log for confidential text and figures before sending it. XBRL support is experimental.
+Documents and work history are stored locally. Updates and data lookups use external services. Before using unpublished information, check who can access shared chats and files, how long the service retains them, and whether it uses them for training. Sending a diagnostic log to the developer does not attach the original filing. Preview the log for confidential text and figures before sending it. XBRL support is experimental.
 
 [Apache-2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

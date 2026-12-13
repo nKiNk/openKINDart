@@ -90,7 +90,7 @@ def page(slug, source, text, *, section=""):
     description = {
         "index": "상장회사 공시·회계 담당자를 위한 오픈소스 AI 프로그램입니다. DART DSD와 KIND KSD 편집, 엑셀 연동, 주석 대사, 전기 보고서 이월과 OpenDART 조사 이력 재사용을 지원합니다.",
         "guide": "KINDart 설치부터 OpenDART 인증키와 LLM공급자 연결, DSD·KSD 편집, 엑셀 반영, 공시 검증과 리서치까지 단계별로 안내합니다.",
-        "faq": "KINDart가 이전 조사 자료를 활용하는 방식과 지원 파일, 운영체제, AI 이용 비용, 미공개 자료의 전송 범위, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
+        "faq": "KINDart가 이전 조사 자료를 활용하는 방식과 지원 파일, 운영체제, AI 이용 비용, LLM공급자 설정, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
         "examples": "공시 작성과 엑셀 연동, 재무제표 검증, 기업분석, IPO 조사와 자동화를 위한 예시 요청문과 결과 확인 방법을 업무별로 찾으세요.",
     }.get(slug, description)
     lang = "en" if slug == "en" else "ko"
