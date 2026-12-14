@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/site"
 BASE = "https://nkink.github.io/openKINDart/"
 REPO = "https://github.com/nKiNk/openKINDart"
+settings = json.loads((ROOT / "docs/site.json").read_text(encoding="utf-8"))
+GA4 = settings["ga4"]
+GOOGLE = settings["google_site_verification"]
+if GA4 and not re.fullmatch(r"G-[A-Z0-9]+", GA4):
+    raise ValueError("Invalid GA4 measurement ID")
+if GOOGLE and not re.fullmatch(r"[A-Za-z0-9_-]+", GOOGLE):
+    raise ValueError("Invalid Google verification value")
 md = MarkdownIt("commonmark").enable("table")
 PAGES = {
     "README.md": "index",
@@ -72,14 +79,47 @@ def html_path(slug):
     return "./" if slug == "index" else slug + ".html"
 
 
+def download_links(lang):
+    assets = [("windows", "Windows x64", "kindart.exe"),
+              ("macos", "macOS Apple Silicon", "KINDart-mac.zip"),
+              ("linux", "Linux x64", "kindart-linux")]
+    label = "Free download" if lang == "en" else "무료 다운로드"
+    links = "".join(
+        f'<a data-platform="{platform}" data-asset="{file}" '
+        f'href="{REPO}/releases/latest/download/{file}">{name}</a>'
+        for platform, name, file in assets)
+    more = "Release notes &amp; checksums" if lang == "en" else "버전 정보 및 체크섬"
+    return (f'<div id="download"><strong>{label}</strong><div class="actions">{links}</div>'
+            f'<a href="{REPO}/releases/latest">{more}</a></div>')
+
+
+def analytics_controls(lang):
+    if not GA4:
+        return ""
+    if lang == "en":
+        title, yes, no = "Analytics settings", "Allow", "Decline"
+        notice = ("Allow Google Analytics cookies to measure visits, referrals and download "
+                  "clicks on this website? You can change this choice in the footer.")
+    else:
+        title, yes, no = "방문 통계 설정", "허용", "거절"
+        notice = ("홈페이지 방문·유입 경로·다운로드 클릭 분석을 위해 Google Analytics 쿠키를 "
+                  "허용하시겠습니까? 선택은 페이지 하단에서 변경할 수 있습니다.")
+    return (f'<button id="analytics-settings" hidden>{title}</button>'
+            f'<aside id="analytics-choice" hidden aria-label="{title}">{notice} '
+            f'<a href="https://policies.google.com/technologies/partner-sites">Google</a> '
+            f'<button data-choice="yes">{yes}</button> <button data-choice="no">{no}</button></aside>')
+
+
 def page(slug, source, text, *, section=""):
     actions = ""
     if slug == "index":
         # Keep live GitHub badges on the README only. The site loads local assets.
         text = re.sub(r"^\[!\[.*?\]\(https://img\.shields\.io/.*$|^\[무료 다운로드\].*$", "", text, flags=re.M)
-        actions = (f'<div class="actions"><a href="{REPO}/releases/latest">무료 다운로드</a>'
-                   f'<a href="{REPO}">GitHub에서 보기</a><a href="{REPO}" aria-label="GitHub에서 KINDart Star 누르기">⭐ Star</a>'
+        actions = (download_links("ko") + f'<div class="actions"><a href="{REPO}">GitHub에서 보기</a>'
+                   f'<a href="{REPO}" aria-label="GitHub에서 KINDart Star 누르기">⭐ Star</a>'
                    '<a href="guide.html">사용 가이드</a></div>')
+    elif slug == "en":
+        actions = download_links("en")
     title = text.splitlines()[0].lstrip("# ")
     if "KINDart" not in title:
         title += " | KINDart"
@@ -102,6 +142,8 @@ def page(slug, source, text, *, section=""):
         screenshot = "04-settings.png"
     image = urljoin(BASE, "images/" + screenshot)
     nav = " ".join(f'<a href="{html_path(k)}">{v}</a>' for k, v in NAV.items())
+    if slug not in ("index", "en", "guide"):
+        nav += ' <a href="./#download">다운로드</a>'
     alternate = ""
     if slug in ("index", "en"):
         alternate = (f'<link rel="alternate" hreflang="ko" href="{BASE}">'
@@ -130,15 +172,20 @@ def page(slug, source, text, *, section=""):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": pos, "name": label, "item": dest}
             for pos, (label, dest) in enumerate(trail, 1)]})
+    if slug == "guide":
+        body = body.replace('<h3 id="프로그램-실행">프로그램 실행</h3>',
+                            '<h3 id="프로그램-실행">프로그램 실행</h3>' + download_links(lang))
     if section:
         header = (f'<div class="path"><a href="./">KINDart</a> / '
                   f'<a href="examples.html">업무별 사례</a> / {escape(section)}</div>')
-        cta = (f'<div class="actions"><a href="{REPO}/releases/latest">KINDart 무료 다운로드</a>'
+        cta = ('<div class="actions"><a href="./#download">KINDart 무료 다운로드</a>'
                '<a href="guide.html#프로그램-실행">처음 실행하는 방법</a></div>')
         body = header + body.replace("<h2 ", cta + "<h2 ", 1)
     schema = {"@context": "https://schema.org", "@graph": graph}
     if actions:
         body = body.replace("</p>", "</p>" + actions, 1)
+    verification = f'<meta name="google-site-verification" content="{GOOGLE}">' if GOOGLE and slug == "index" else ""
+    analytics = f'<script defer src="analytics.js" data-ga4="{GA4}"></script>' if GA4 else ""
     html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -151,15 +198,19 @@ def page(slug, source, text, *, section=""):
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css">{verification}{analytics}</head>
 <body><nav>{nav}</nav><main>{body}</main>
-<footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
+<footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a>{analytics_controls(lang)}</footer></body></html>"""
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
     return url
 
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    if GA4:
+        shutil.copyfile(ROOT / "docs/analytics.js", OUT / "analytics.js")
+    else:
+        (OUT / "analytics.js").unlink(missing_ok=True)
     urls = []
     old_pages = set()
     previous = OUT / "sitemap.xml"
@@ -207,11 +258,17 @@ nav a:first-child{font-weight:800;margin-right:auto}a{color:#075ca3;text-underli
 h1,h2,h3{line-height:1.4;margin:2rem 0 1rem;word-break:keep-all}h1{font-size:clamp(1.7rem,4vw,2.5rem)}
 table,pre{display:block;overflow:auto}td,th{padding:.55rem;border-bottom:1px solid #dae2eb;text-align:left}
 th,blockquote,pre{background:#f1f6fa}blockquote,pre{margin:1rem 0;padding:.6rem 1.3rem;border-left:4px solid #197569}
+#download{margin:1.4rem 0;padding:1rem;background:#f1f6fa;border-radius:.6rem}
+#download .actions{margin:.5rem 0}
+#download .actions a{background:#075ca3;color:white;text-align:center}
+#download>a{font-size:.9rem}
+#analytics-choice{position:fixed;bottom:1rem;left:4%;right:4%;margin:auto;max-width:42rem;background:white;box-shadow:0 2px 20px #18334a33;padding:1rem;border:1px solid #b7cbd8;border-radius:.6rem;z-index:10;font-size:.9rem}
+footer button{font:inherit;color:#075ca3;background:white;border:1px solid #b7cbd8;padding:.3rem .7rem;cursor:pointer;border-radius:.4rem}
 .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0 2rem}
 .actions a{border:1px solid #b7cbd8;border-radius:.5rem;text-decoration:none;padding:.5rem 1rem;font-weight:650}
 .actions a:first-child{background:#075ca3;color:#fff;border-color:#075ca3}
 .actions a:hover,.actions a:focus-visible{text-decoration:underline}
-@media(max-width:600px){nav{gap:.5rem 1rem}.actions{display:grid;grid-template-columns:1fr 1fr}.actions a{padding:.6rem .25rem;text-align:center;font-size:.9rem}}
+@media(max-width:600px){#download .actions{grid-template-columns:1fr}nav{gap:.5rem 1rem}.actions{display:grid;grid-template-columns:1fr 1fr}.actions a{padding:.6rem .25rem;text-align:center;font-size:.9rem}}
 img{max-width:100%;height:auto}footer{margin-top:3rem;border-top:1px solid #dae2eb}
 """, encoding="utf-8")
     sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
