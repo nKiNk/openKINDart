@@ -159,6 +159,11 @@ def apply_verdict(v: dict, tid: str, auto: bool) -> dict:
                 meta["version"] = int(old.get("version") or 1) + (1 if auto else 0)
             except Exception:
                 meta["version"] = 2
-    p = store.save(meta, pending=not auto)
+    from core.knowledge_history import propose_skill
+    proposal=propose_skill(meta,tid,auto)
+    if proposal:
+        return {"ok":True,"decision":v["decision"],"name":meta["name"],"adopted":False,
+                "proposal":proposal,"why":"업무 지식 및 변경 이력에서 검토 · "+meta["why"]}
+    p = store.save(meta, pending=False)
     return {"ok": True, "decision": v["decision"], "name": meta["name"],
             "adopted": auto, "path": str(p), "why": v.get("why", "")}

@@ -5,6 +5,7 @@ def _kd_home():
     return _h()
 
 
+from core.knowledge_history import tracked
 import json
 import os
 import re
@@ -141,6 +142,7 @@ def get(name: str, pending: bool = False) -> dict | None:
     return d
 
 
+@tracked("skill", "스킬 저장")
 def save(meta: dict, pending: bool = False) -> Path:
     d = pending_dir() if pending else skills_dir()
     d.mkdir(parents=True, exist_ok=True)
@@ -182,27 +184,28 @@ def drop(name: str) -> bool:
     return False
 
 
+@tracked("skill", "스킬 삭제")
 def remove(name: str) -> dict:
     p = skills_dir() / f"{slug(name)}.md"
     had = p.is_file()
-    if had:
-        p.unlink()
     if is_bundled(name):
         return {"ok": False, "bundled": True,
                 "reason": "기본 스킬이라 지울 수 없습니다"}
+    if had:
+        p.unlink()
     return {"ok": had, "bundled": False,
             "reason": "" if had else "그런 스킬이 없습니다"}
 
 
 def bump_use(name: str) -> None:
-    s = get(name)
-    if not s:
-        return
-    try:
-        s["uses"] = int(s.get("uses") or 0) + 1
-    except Exception:
-        s["uses"] = 1
-    save(s)
+    if not is_bundled(name):
+        from core import fsatomic
+        from core.knowledge_history import LOCK
+        with LOCK:
+            cur=get(name)
+            if cur and not cur.get("bundled"):
+                cur["uses"]=int(cur.get("uses",0))+1
+                fsatomic.write_text(skills_dir()/(slug(name)+".md"),_render(cur))
 
 
 def index_lines(question="") -> list[str]:

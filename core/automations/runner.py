@@ -56,6 +56,8 @@ def run(name: str, params: dict | None = None, env: dict | None = None,
     if missing:
         return {"ok": False, "reason": "단계 파일이 없습니다: " + ", ".join(missing)}
 
+    from core import knowledge_history as kh
+    kh.begin("automation:"+name,"automation",name,trigger=trigger,parameters=_mask(params,meta))
     ws = workspace_of(meta)
     ws.mkdir(parents=True, exist_ok=True)
     before = {p.name: p.stat().st_mtime_ns for p in ws.iterdir() if p.is_file()}
@@ -237,6 +239,8 @@ def run(name: str, params: dict | None = None, env: dict | None = None,
            "ok": code == 0, "cancelled": "사용자 중단" in err, "files": kept or made,
            "stdout": out[:MAX_OUT], "stderr": err[:MAX_OUT]}
     try:
+        kh.update(answer=kh.redact(rec["stdout"] if rec["ok"] else rec["stderr"]),success=rec["ok"],
+                  files=[{"path":n,"sha256":kh.file_hash(ws/n)} for n in made])
         store.record_run(name, rec)
     finally:
         _RUNNING.pop(str(name), None)

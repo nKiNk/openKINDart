@@ -1029,6 +1029,13 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
         before_outputs = artifacts.snapshot(job.workspace) if needs_check else None
         from core import reuse
         review = reuse.begin(job.question, context=current_work.get("title", ""))
+        from core import knowledge_history as kh
+        guide=kh.begin(tid,"work",job.question,settings,checks=reuse.reminders(job.question+" "+current_work.get("title","")[:200]),
+                       role=role,before=current_work.get("run_before",""),document=doc.name if doc else "",
+                       input_hash=kh.file_hash(doc))
+        job.instructions+=guide
+        if job.resume_instructions:
+            job.resume_instructions+=guide
         if review.catalog:
             job.instructions += review.catalog
             if job.resume_instructions:
@@ -1044,6 +1051,9 @@ def _bg_fire(settings, tid: str, job: AgentJob, role: str = "",
         if res.fired and before_outputs is not None:
             problems.extend(planning.verify(job.question, res.summary or "",
                                             artifacts.changed(job.workspace, before_outputs), job.workspace, audit))
+        problems.extend(kh.result(res.summary or res.reason or "",res.fired and not problems,
+                      artifacts.changed(job.workspace,before_outputs) if before_outputs is not None else
+                      ([{"path":doc.name,"sha256":kh.file_hash(doc)}] if doc else [])))
         if problems:
             res.fired = False
             res.reason = "확인 필요 — " + " · ".join(problems)

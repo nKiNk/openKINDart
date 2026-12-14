@@ -88,7 +88,7 @@ def review_now(tid: str, log_path: str, instructions: str, summary: str,
     out = rv.apply_verdict(v, tid, cfg["auto"])
     _log(f"{tid} {out.get('decision')} {out.get('name','')} "
          f"(turns={shape['turns']}, auto={cfg['auto']}) — {out.get('why','')[:120]}")
-    if (cfg.get("auto_register", True) and cfg["auto"] and out.get("decision") in ("new", "improve")
+    if (cfg.get("auto_register", True) and out.get("adopted") and out.get("decision") in ("new", "improve")
             and v.get("automatable") and str(v.get("script") or "").strip()):
         try:
             from core.automations import autopromote
@@ -110,4 +110,6 @@ def review_async(tid: str, log_path: str | None, instructions: str, summary: str
             review_now(tid, log_path, instructions, summary, workspace)
         except Exception as e:
             _log(f"{tid} 검토 오류: {type(e).__name__}: {e}")
-    threading.Thread(target=_go, daemon=True).start()
+    from contextvars import copy_context
+    ctx=copy_context()
+    threading.Thread(target=ctx.run,args=(_go,),daemon=True).start()

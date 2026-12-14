@@ -379,11 +379,14 @@ def register(ident, schedule_spec=None):
                 raise ValueError('원본 작업이 실행 중이거나 검토 중 변경됐습니다. 다시 설정 검토를 시작하세요.')
             base = store.dir_of(name)
             manifest = base / 'manifest.json'
+            from core.knowledge_history import record
+            record("automation",name)
             old = manifest.read_text(encoding='utf-8')
             current = json.loads(old)
             current.update(params=c['params'], defaults=c['defaults'], expected=c['expected'], output_mode=c.get('output_mode','files'), output_rules=c['output_rules'])
             fsatomic.write_text(base / 'versions' / ('settings-' + ident + '.json'), old)
             fsatomic.write_text(manifest, json.dumps(current, ensure_ascii=False, indent=2))
+            record("automation",name,"시운전 통과 후 실행 조건 변경","사용자")
             d['state'] = 'registered'
             save(d)
             return {'name': name}
@@ -403,6 +406,8 @@ def register(ident, schedule_spec=None):
         copy_inputs(d['source_dir'], ws)
         target.parent.mkdir(parents=True, exist_ok=True)
         ready.rename(target)
+        from core.knowledge_history import record
+        record("automation",c["name"],"시운전 통과 후 등록","사용자")
         d['state'] = 'registered'
         save(d)
         return {'name': c['name']}

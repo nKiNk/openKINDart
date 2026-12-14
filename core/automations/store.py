@@ -5,6 +5,7 @@ def _kd_home():
     return _h()
 
 
+from core.knowledge_history import tracked
 import json
 import os
 import re
@@ -57,6 +58,7 @@ def list_all() -> list[dict]:
     return [x for x in out if x]
 
 
+@tracked("automation", "실행 조건 또는 코드 변경")
 def save(meta: dict, code: str | None = None) -> Path:
     if code is not None:
         compile(code, "run.py", "exec")
@@ -80,12 +82,13 @@ def save(meta: dict, code: str | None = None) -> Path:
     return d
 
 
+@tracked("automation", "단계 구성 변경")
 def save_pipeline(meta: dict, files: dict[str, str]) -> Path:
     for filename, source in files.items():
         compile(source, filename, "exec")
     meta = dict(meta)
     meta["pipeline"] = [n for n in (meta.get("pipeline") or []) if n in files]
-    d = save(meta)
+    d = save.__wrapped__(meta)
     sd = d / "scripts"
     sd.mkdir(exist_ok=True)
     from core import fsatomic
@@ -110,6 +113,7 @@ def stage_code(name: str, stage: str) -> str:
         return ""
 
 
+@tracked("automation", "단계 코드 수정")
 def save_stage(name: str, stage: str, code: str) -> None:
     from core import fsatomic
     fsatomic.write_text(stage_path(name, stage), code)
@@ -155,6 +159,7 @@ def _split_version(stem: str) -> tuple[str, str]:
     return stem, ""
 
 
+@tracked("automation", "코드 복원")
 def restore(name: str, version_file: str) -> bool:
     d = dir_of(name) / "versions"
     p = d / Path(version_file).name
@@ -189,6 +194,7 @@ def code_of(name: str) -> str:
         return ""
 
 
+@tracked("automation", "자동 작업 삭제")
 def remove(name: str) -> bool:
     import shutil
     d = dir_of(name)

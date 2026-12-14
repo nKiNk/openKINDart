@@ -1417,12 +1417,14 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
             return ToolResult(f"반려(감리):\n{note}\n\n사유를 반영해 submit_plan 을 다시 제출하라.", is_error=True)
         if name == "use_skill":
             from core.skills import store as _sk
+            from core import knowledge_history as kh
             want = args.get("name", "")
             s = _sk.get(want)
             if not s:
                 from server.agent_skills import get_agent_skill, list_agent_skills
                 a = get_agent_skill(want)
                 if a:
+                    kh.use("agent",want,a["body"],tid)
                     extra = ""
                     if a["extras"]:
                         extra = ("\n\n[딸린 파일 — 워크스페이스 .claude/skills/"
@@ -1432,6 +1434,10 @@ def _run_tool(workspace: Path, name: str, args: dict, env: dict, tid: str = "") 
                     [x["name"] for x in _sk.list_skills()]
                     + [x["name"] for x in list_agent_skills()]) or "(없음)"
                 return ToolResult(f"'{want}' 스킬이 없다. 가진 스킬: {have}", is_error=True)
+            if s.get("bundled"):
+                kh.use("agent",s["name"],s.get("body",""),tid)
+            else:
+                kh.use("skill",s["name"],kh.read("skill",s["name"]),tid)
             _sk.bump_use(s["name"])
             return ToolResult(f"[스킬: {s['name']}]\n{s.get('body') or ''}")
         if name == "form_deadline":
@@ -1891,6 +1897,8 @@ class DirectApiRunner:
         from server.agent_skills import plant_skills
         plant_skills(workspace)
         system_md = _find_agents_md(workspace)
+        from core.knowledge_history import use
+        use("base","API 사용자 지침",system_md,job.tid)
         today = time.strftime("%Y-%m-%d (%A)")
         try:
             from core.skills import store as _sk

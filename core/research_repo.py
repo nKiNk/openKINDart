@@ -489,7 +489,10 @@ def ensure_repo() -> Path:
         from core import fsatomic
         if cur:
             fsatomic.write_text(r / ".guide-history" / (time.strftime("%Y%m%dT%H%M%S") + ".md"), cur)
+        from core.knowledge_history import record
+        record("research","기본")
         fsatomic.write_text(g, GUIDE + extra)
+        record("research","기본","기본 정책 버전 갱신","시스템")
     from core.dart.bundle import export_client
     export_client(r / "tools" / "_kindart_dart")
     for fname, body3 in (("dart_전수열거.py", SEED_TOOL),

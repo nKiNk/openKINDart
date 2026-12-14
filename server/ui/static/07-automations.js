@@ -1623,7 +1623,7 @@ async function loadMemory(){
   const t=el('stMemory'); if(!t)return;
   try{
     const d=await (await fetch('/api/settings/memory')).json();
-    t.value=d.text||'';
+    t.value=d.text||''; t.dataset.saved=t.value;
     el('memSt').className='muted';
     el('memSt').textContent=d.text?(d.text.length+'자 저장됨'):(d.empty_reason||'아직 비어 있습니다');
     const bi=el('memBuiltin'); if(bi) bi.textContent=d.builtin||'(기본 지침을 읽지 못했습니다)';
@@ -1636,10 +1636,10 @@ async function saveMemory(btn){
     try{
       const r=await fetch('/api/settings/memory',{method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({text:el('stMemory').value})});
+        body:JSON.stringify({text:el('stMemory').value,previous:el('stMemory').dataset.saved,reason:el('memReason').value})});
       const d=await r.json();
       if(!r.ok)throw new Error(formatErrorMsg(d.detail, r.status));
-      st.className='status'; sayOk(st,'저장됨 · 다음 요청부터 반영됩니다');
+      st.className='status'; el('stMemory').dataset.saved=el('stMemory').value; el('memReason').value=''; sayOk(st,'저장됨 · 다음 요청부터 반영됩니다');
     }catch(e){ st.className='status err'; st.textContent=e.message; }
   });
 }

@@ -238,10 +238,7 @@ def canon_note() -> str:
             lines.append(f"- 서식 원본(.xfm/.dst/기재요령): {fx}/")
         wg = _ensure_workguide()
         if wg:
-            lines.append(f"- **작업지침(누적 노하우): {wg} — 작업 전 먼저 읽어라.** "
-                         "작업 중 확인한 비자명 사실(우회 경로·데이터 함정·캐비엇)은 "
-                         "거기에 3줄 이내로 추가하라(상한 200줄, 넘으면 정리 먼저). "
-                         "파일에 못 쓰는 환경이면 보고서 말미 '지침 제안' 절로 남겨라.")
+            lines.append("- 승인된 작업지침(상한 200줄)은 요청에 포함된다. 지침 파일을 직접 수정하지 않는다.")
         if len(lines) == 1:
             return ""
         env = _environment()

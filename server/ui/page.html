@@ -295,10 +295,16 @@
   </div>
 
   <div class="set-pane" id="setPaneAdv" role="tabpanel" aria-labelledby="setTabAdv" hidden>
-  <div class="card"><h2>AGENT.md <span class="muted" style="font-weight:400;font-size:12.5px">모든 작업에 적용할 추가 지침</span></h2>
+  <details class="card" ontoggle="if(this.open) knowledgeList()">
+    <summary style="cursor:pointer;font-weight:700">업무 지식 및 변경 이력</summary>
+    <p class="muted">새 지침과 주요 스킬 변경은 검토 후 승인하세요. 실행별 적용 버전, 변경 사유와 결과를 이 PC에 보관합니다.</p>
+    <div id="khPanel" style="display:grid;gap:10px;overflow-wrap:anywhere"></div>
+    <div id="khStatus" role="status"></div>
+  </details>
+  <div class="card"><h2>AGENTS.md <span class="muted" style="font-weight:400;font-size:12.5px">모든 작업에 적용할 추가 지침</span></h2>
     <p class="muted" style="font-size:12.5px;margin:0 0 8px">여기 적은 내용은 <b>기본 지침 뒤에 덧붙여</b> 에이전트를 부를 때마다 함께 전달됩니다. 예: <i>금액은 백만원 단위로 적는다 · 감사인은 ○○회계법인 · 분기보고서에는 연결만 싣는다</i></p>
     <textarea id="stMemory" rows="6" placeholder="예)&#10;- 금액은 백만원 단위, 천단위 쉼표&#10;- 대표이사는 홍길동&#10;- 재무제표는 연결 기준을 먼저 쓴다" style="width:100%;font:inherit;font-size:13px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:8px;resize:vertical"></textarea>
-    <div class="row" style="margin-top:8px"><button type="button" onclick="saveMemory(this)">저장</button>
+    <div class="row" style="margin-top:8px"><input id="memReason" placeholder="지침 변경 사유" aria-label="지침 변경 사유"><button type="button" onclick="saveMemory(this)">지침 저장</button>
       <span class="status" id="memSt" style="font-size:12.5px"></span></div>
     <details style="margin-top:10px" id="memBuiltinBox">
       <summary class="muted" style="cursor:pointer;font-size:12.5px">이 프로그램이 늘 붙이는 기본 지침 보기 (읽기 전용)</summary>
@@ -324,7 +330,7 @@
         <input type="checkbox" id="skEnabled" onchange="saveSkillSettings(this)" style="margin:0"> 작업 후 자동 검토
       </label>
       <label class="muted" style="font-size:12.5px;display:inline-flex;align-items:center;gap:5px">
-        <input type="checkbox" id="skAuto" onchange="saveSkillSettings(this)" style="margin:0"> 자동 채택
+        <input type="checkbox" id="skAuto" onchange="saveSkillSettings(this)" style="margin:0"> 단순 조회·점검 스킬만 자동 채택
       </label>
       <label class="muted" style="font-size:12.5px">도구 호출
         <input type="number" id="skMinTurns" min="1" max="60" onchange="saveSkillSettings(this)" style="width:58px;margin:0 4px">턴 이상</label>
@@ -1026,4 +1032,4 @@
 <script defer src="/static/12-logs.js"></script>
 <script defer src="/static/13-windows.js"></script>
 <script defer src="/static/14-find.js"></script>
-<script defer src="/static/15-doc-find.js"></script></body></html>
+<script defer src="/static/15-doc-find.js"></script><script defer src="/static/16-knowledge.js"></script></body></html>

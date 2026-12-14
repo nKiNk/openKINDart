@@ -6,6 +6,8 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 
 **쓸수록 업무 경험이 자산으로 쌓입니다.** 새 리서치를 시작하면 AI가 이전 조사 자료와 점검 사항을 먼저 확인합니다. 전에 만든 파일을 직접 찾아줄 필요가 없습니다. [IPO 11건을 조사한 시험](docs/REUSE.md)에서 첫 조사 때 22건이었던 OpenDART 전송은 같은 근거 표를 다시 만들 때 0건이었습니다.
 
+**어떤 지침 때문에 결과가 달라졌는지 확인할 수 있습니다.** 설정 → 고급 → 업무 지식 및 변경 이력에서 제안을 승인하거나 반려하고, 이전 버전을 복원하거나 실행별 지침과 답변을 비교하세요.
+
 [DSD를 엑셀로 변환하기](docs/EXAMPLES.md#dsd-excel) · [전기 보고서 이월하기](docs/EXAMPLES.md#rollover) · [DART 공시 작성 도구와 OpenDART MCP 비교](docs/DART_OPEN_SOURCE.md)
 
 [![최신 버전](https://img.shields.io/github/v/release/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/releases/latest)

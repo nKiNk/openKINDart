@@ -395,6 +395,8 @@ class LocalSubprocessRunner:
                 if ver and ver < CLAUDE_MIN_VERSION:
                     execution.record(f"Claude Code {'.'.join(map(str, ver))} — 2.1.300 이상으로 업데이트하면 긴 작업의 "
                                      "요약·이어서 실행이 안정적입니다(터미널에서 claude update)", 'session')
+            from core.knowledge_history import use
+            use("base","CLI 적용 정책",policy,job.tid)
             policy_stamp = sessions.plant_policy(job.workspace, policy)
             import json
             file_root = job.files_root or job.workspace

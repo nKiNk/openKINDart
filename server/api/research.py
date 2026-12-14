@@ -133,6 +133,11 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
         from server.adapters.agent.local import LocalSubprocessRunner
         current_work = _load(tid, root)
         review = reuse.begin(question, research=True, context=current_work.get("question", "") if followup else "")
+        from core import knowledge_history as kh
+        guide=kh.begin(tid,"research",question,settings,checks=reuse.reminders(question+" "+(current_work.get("question","")[:200] if followup else "")),
+                       followup=followup,attachments=kh.inputs(base/"소스"))
+        payload+=guide
+        delta+=guide
         if review.catalog:
             payload += "\n\n" + review.catalog
             delta += "\n\n" + review.catalog
@@ -228,6 +233,11 @@ def _bg_run_research(settings, tid: str, base: Path, payload: str,
         if res.fired and not (str(res.summary or "").strip() or artifacts.research_complete(made_files, base, planning.formats(question))):
             res.fired = False
             res.reason = "이번 요청의 답변이나 새 보고서를 확인하지 못했습니다. 실행 로그를 확인하세요."
+        issues=kh.result(res.summary or res.reason or "",res.fired,made_files)
+        if issues:
+            res.fired=False
+            partial=True
+            res.reason="확인 필요 — "+" · ".join(issues)
         execution.outcome("finished" if res.fired else "failed", "" if res.fired else res.reason, root)
         if res.summary:
             execution.record(res.summary, "answer", root)
@@ -424,10 +434,10 @@ async def create_research(request: Request, question: str = Form(...),
     from server.api.works import cancel_work
     from server import rubric_flow
     rubric_flow.start_draft(tid, q, "리서치", settings.engine, settings.model, _home())
-    execution.start(tid, "research", _bg_run_research,
+    run_id = execution.start(tid, "research", _bg_run_research,
                     args=(settings, tid, base, payload, _home(), False, q),
                     cancel=lambda: cancel_work(tid))
-    return {"ok": True, "tid": tid, "fired": True, "status": "진행중",
+    return {"ok": True, "tid": tid, "run_id":run_id, "fired": True, "status": "진행중",
             "reason": "리서치가 백그라운드에서 진행 중입니다.", "attachments": saved,
             "warning": tier_note}
 

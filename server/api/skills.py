@@ -52,9 +52,9 @@ async def upload(request: Request):
     if not meta.get("when_to_use"):
         meta["when_to_use"] = str(form.get("when_to_use") or "").strip()
     meta["sources"] = ["업로드"]
-    p = sk.save(meta, pending=not skills_hook.settings()["auto"])
+    p = sk.save(meta, pending=True)
     return {"ok": True, "name": meta["name"], "path": str(p),
-            "pending": not skills_hook.settings()["auto"]}
+            "pending": True}
 
 
 @router.post("/settings")

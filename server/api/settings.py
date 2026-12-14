@@ -495,7 +495,15 @@ def save_memory(payload: dict = Body(...)):
         raise HTTPException(400, f"{MEMORY_MAX:,}자를 넘을 수 없습니다.")
     p = _memory_path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    from core import knowledge_history as kh,fsatomic
+    with kh.LOCK:
+        if "previous" in payload and payload["previous"] != (p.read_text(encoding="utf-8") if p.exists() else ""):
+            raise HTTPException(409,"지침이 변경되었습니다. 다시 불러오세요.")
+        if p.is_symlink():
+            raise HTTPException(409,"링크된 지침 파일은 변경할 수 없습니다.")
+        kh.record("memory",kh.key("memory"))
+        fsatomic.write_text(p,text)
+        kh.record("memory",kh.key("memory"),str(payload.get("reason") or "사용자 지침 직접 저장"),"사용자")
     return {"ok": True, "path": str(p), "chars": len(text)}
 
 
@@ -804,13 +812,100 @@ def install_engine(request: Request, payload: dict = Body(...)):
 @router.post("/engines/login")
 def login_engine(request: Request, payload: dict = Body(...)):
     from urllib.parse import urlsplit
+
     origin = request.headers.get("origin")
     if origin and urlsplit(origin).netloc != request.url.netloc:
         raise HTTPException(403, "KINDart 화면에서 로그인 창을 열어주세요.")
     from server.agent_auth import open_login
+
     try:
         return open_login(str(payload.get("engine") or ""))
     except ValueError as exc:
         raise HTTPException(400, str(exc))
     except (OSError, subprocess.SubprocessError):
-        raise HTTPException(503, "로그인 창을 열지 못했습니다. 표시된 명령을 터미널에서 실행하세요.")
+        raise HTTPException(
+            503, "로그인 창을 열지 못했습니다. 표시된 명령을 터미널에서 실행하세요."
+        )
+
+
+@router.get("/knowledge")
+def knowledge_get(id: int = 0, run: str = "", compare: str = ""):
+    from core import knowledge_history as kh
+
+    try:
+        if run:
+            return kh.compare(run, compare) if compare else kh.run_info(run)
+        return kh.detail(id) if id else kh.overview()
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.post("/knowledge")
+def knowledge_change(payload: dict = Body(...)):
+    from core import knowledge_history as kh
+
+    try:
+        action = payload.get("action")
+        if action == "submit":
+            return {"id": kh.submit(payload)}
+        return {
+            "id": kh.decide(
+                int(payload.get("id", 0)),
+                action,
+                str(payload.get("reason", "")),
+                payload.get("expected"),
+            )
+        }
+    except (ValueError, TypeError, KeyError, SyntaxError) as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+@router.post("/knowledge/replay")
+async def knowledge_replay(request: Request, payload: dict = Body(...)):
+    from contextlib import ExitStack
+    from fastapi import UploadFile
+    from core import knowledge_history as kh
+    from server.api import research, works
+    import time, uuid
+
+    if payload.get("confirmed") is not True:
+        raise HTTPException(400, "별도 실행에 동의해야 합니다.")
+    try:
+        old = kh.run_info(str(payload.get("run", "")))
+        work = works._load(old["tid"]) or {}
+        sources = kh.replay_inputs(old, work)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    d = old["details"]
+    question = d["question"]
+    if old["kind"] == "research":
+        with ExitStack() as stack:
+            files = [
+                UploadFile(file=stack.enter_context(path.open("rb")), filename=name)
+                for name, path in sources.items()
+            ]
+            result = await research.create_research(request, question, "", "", files)
+    else:
+        tid = "wt_" + uuid.uuid4().hex[:16]
+        folder = kh.workspace() / "disclosure" / ("재검증-" + tid)
+        folder.mkdir(parents=True)
+        for name, path in sources.items():
+            shutil.copyfile(path, folder / name)
+        works._save(
+            dict(
+                tid=tid,
+                title="재검증 " + d["document"],
+                dir=str(folder),
+                document=str(folder / d["document"]),
+                created=time.strftime("%Y-%m-%dT%H:%M:%S"),
+                status="작성중",
+                activity=[],
+            )
+        )
+        result = works.fire_work(
+            request, tid, dict(instructions=question, role=d["role"])
+        )
+        result["tid"] = tid
+    with kh.db() as c:
+        c.execute("INSERT INTO replays VALUES(?,?)", (result["run_id"], old["run"]))
+    return result
