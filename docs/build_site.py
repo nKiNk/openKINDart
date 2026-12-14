@@ -17,6 +17,9 @@ OUT = ROOT / "build/site"
 BASE = "https://nkink.github.io/openKINDart/"
 REPO = "https://github.com/nKiNk/openKINDart"
 settings = json.loads((ROOT / "docs/site.json").read_text(encoding="utf-8"))
+GTM = settings.get("gtm", "")
+if GTM and not re.fullmatch(r"GTM-[A-Z0-9]+", GTM):
+    raise ValueError("Invalid container ID")
 GA4 = settings["ga4"]
 GOOGLE = settings["google_site_verification"]
 if GA4 and not re.fullmatch(r"G-[A-Z0-9]+", GA4):
@@ -185,7 +188,7 @@ def page(slug, source, text, *, section=""):
     if actions:
         body = body.replace("</p>", "</p>" + actions, 1)
     verification = f'<meta name="google-site-verification" content="{GOOGLE}">' if GOOGLE and slug == "index" else ""
-    analytics = f'<script defer src="analytics.js" data-ga4="{GA4}"></script>' if GA4 else ""
+    analytics = f'<script defer src="analytics.js" data-ga4="{GA4}" data-gtm="{GTM}"></script>' if GA4 else ""
     html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

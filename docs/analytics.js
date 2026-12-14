@@ -1,4 +1,5 @@
 (() => {
+  const container = document.currentScript.dataset.gtm;
   const id = document.currentScript.dataset.ga4;
   if (!/^G-[A-Z0-9]+$/.test(id) || location.origin !== "https://nkink.github.io") return;
   const box = document.querySelector("#analytics-choice");
@@ -23,7 +24,6 @@
       analytics_storage: "granted", ad_storage: "denied",
       ad_user_data: "denied", ad_personalization: "denied"
     });
-    gtag("js", new Date());
     const page = new URL(location.href);
     const tags = new URLSearchParams();
     for (const name of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
@@ -33,11 +33,14 @@
     page.search = tags.toString();
     page.hash = "";
     const referrer = document.referrer ? new URL(document.referrer).origin : "";
-    gtag("config", id, {
+    const settings = {
       page_location: page.href, page_referrer: referrer,
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_path: "/openKINDart/", cookie_domain: "none"
-    });
+    };
+    if (container) gtag("set", settings);
+    gtag("js", new Date());
+    if (!container) gtag("config", id, settings);
     function track(e) {
       if (e.defaultPrevented || (e.type === "auxclick" && e.button !== 1)) return;
       const link = e.target.closest("a[href]");
@@ -54,7 +57,9 @@
     document.addEventListener("auxclick", track);
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    script.src = container
+      ? "https://www.googletagmanager.com/gtm.js?id=" + container
+      : "https://www.googletagmanager.com/gtag/js?id=" + id;
     document.head.append(script);
   }
   box.hidden = choice === "yes" || choice === "no";
