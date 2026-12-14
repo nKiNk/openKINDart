@@ -101,16 +101,21 @@ def analytics_controls(lang):
         return ""
     if lang == "en":
         title, yes, no = "Analytics settings", "Allow", "Decline"
-        notice = ("Allow Google Analytics cookies to measure visits, referrals and download "
-                  "clicks on this website? You can change this choice in the footer.")
+        notice = "Allow Google Analytics cookies to measure visits, referrals and download clicks on this website?"
+        fallback = "Analytics is off. The settings script has not loaded."
+        policy = "How Google uses data"
     else:
         title, yes, no = "방문 통계 설정", "허용", "거절"
-        notice = ("홈페이지 방문·유입 경로·다운로드 클릭 분석을 위해 Google Analytics 쿠키를 "
-                  "허용하시겠습니까? 선택은 페이지 하단에서 변경할 수 있습니다.")
-    return (f'<button id="analytics-settings" hidden>{title}</button>'
-            f'<aside id="analytics-choice" hidden aria-label="{title}">{notice} '
-            f'<a href="https://policies.google.com/technologies/partner-sites">Google</a> '
-            f'<button data-choice="yes">{yes}</button> <button data-choice="no">{no}</button></aside>')
+        notice = "방문 경로와 다운로드 클릭을 분석하기 위해 이 홈페이지에서 Google Analytics 쿠키를 허용하시겠습니까?"
+        fallback = "설정 스크립트가 로드되지 않아 방문 통계 수집이 꺼져 있습니다."
+        policy = "Google의 데이터 사용 안내"
+    return (f'<details id="visit-options"><summary id="analytics-settings">{title}'
+            '<span id="visit-state" aria-live="polite"></span></summary>'
+            f'<div id="analytics-choice"><span id="visit-message">{fallback}</span>'
+            f'<div id="visit-controls" hidden>{notice} '
+            f'<a href="https://policies.google.com/technologies/partner-sites">{policy}</a>'
+            f'<div><button data-choice="yes">{yes}</button> <button data-choice="no">{no}</button>'
+            '</div></div></div></details>')
 
 
 def page(slug, source, text, *, section=""):
@@ -188,7 +193,7 @@ def page(slug, source, text, *, section=""):
     if actions:
         body = body.replace("</p>", "</p>" + actions, 1)
     verification = f'<meta name="google-site-verification" content="{GOOGLE}">' if GOOGLE and slug == "index" else ""
-    analytics = f'<script defer src="analytics.js" data-ga4="{GA4}" data-gtm="{GTM}"></script>' if GA4 else ""
+    analytics = f'<script defer src="analytics.js?v=2" data-ga4="{GA4}" data-gtm="{GTM}"></script>' if GA4 else ""
     html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -201,9 +206,9 @@ def page(slug, source, text, *, section=""):
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-<link rel="stylesheet" href="style.css">{verification}{analytics}</head>
-<body><nav>{nav}</nav><main>{body}</main>
-<footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a>{analytics_controls(lang)}</footer></body></html>"""
+<link rel="stylesheet" href="style.css?v=2">{verification}{analytics}</head>
+<body><nav>{nav}</nav>{analytics_controls(lang)}<main>{body}</main>
+<footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
     return url
 
@@ -249,12 +254,17 @@ def build():
         urls.append(page(slug, source, text))
     for name in old_pages - {url.removeprefix(BASE) for url in urls}:
         (OUT / name).unlink(missing_ok=True)
+    fonts = OUT / "fonts"
+    fonts.mkdir(exist_ok=True)
+    for name in ("PretendardVariable.woff", "LICENSE-Pretendard.txt"):
+        shutil.copyfile(ROOT / "server/ui/static/fonts" / name, fonts / name)
     images = OUT / "images"
     images.mkdir(exist_ok=True)
     for image in re.findall(r"docs/images/([\w.-]+\.png)", (ROOT / "README.md").read_text(encoding="utf-8")):
         shutil.copyfile(ROOT / "docs/images" / image, images / image)
     (OUT / "style.css").write_text("""
-body{max-width:65rem;margin:auto;padding:0 5%;font:17px/1.8 system-ui,sans-serif;color:#18334a;overflow-wrap:anywhere}
+@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:local("Pretendard Variable"),url("fonts/PretendardVariable.woff") format("woff")}
+body{max-width:65rem;margin:auto;padding:0 5%;font:17px/1.8 "Pretendard Variable",Pretendard,system-ui,sans-serif;color:#18334a;overflow-wrap:anywhere}
 .path{font-size:.9rem;color:#47677a;margin-top:1.6rem}.path+h1{margin-top:.6rem}
 nav,footer{display:flex;gap:1.3rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid #dae2eb}
 nav a:first-child{font-weight:800;margin-right:auto}a{color:#075ca3;text-underline-offset:4px}
@@ -265,8 +275,14 @@ th,blockquote,pre{background:#f1f6fa}blockquote,pre{margin:1rem 0;padding:.6rem 
 #download .actions{margin:.5rem 0}
 #download .actions a{background:#075ca3;color:white;text-align:center}
 #download>a{font-size:.9rem}
-#analytics-choice{position:fixed;bottom:1rem;left:4%;right:4%;margin:auto;max-width:42rem;background:white;box-shadow:0 2px 20px #18334a33;padding:1rem;border:1px solid #b7cbd8;border-radius:.6rem;z-index:10;font-size:.9rem}
-footer button{font:inherit;color:#075ca3;background:white;border:1px solid #b7cbd8;padding:.3rem .7rem;cursor:pointer;border-radius:.4rem}
+#visit-options{font-size:.92rem;margin:.6rem 0}
+#visit-options summary{cursor:pointer;color:#075ca3;margin-left:auto;width:fit-content;padding:.25rem .45rem;font-weight:600}
+#visit-state:not(:empty)::before{content:" · "}
+#analytics-choice{background:#f1f6fa;padding:1rem 1.25rem;border:1px solid #cbdde8;border-radius:.6rem;word-break:keep-all}
+#visit-controls>div{display:flex;gap:.6rem;margin-top:.65rem}
+#visit-controls button{font:inherit;font-weight:600;color:#075ca3;background:white;border:1px solid #92b4cc;padding:.36rem 1.35rem;cursor:pointer;border-radius:.4rem}
+#visit-controls button:hover{background:#e4eff7}
+#visit-message:not(:empty){display:block}
 .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0 2rem}
 .actions a{border:1px solid #b7cbd8;border-radius:.5rem;text-decoration:none;padding:.5rem 1rem;font-weight:650}
 .actions a:first-child{background:#075ca3;color:#fff;border-color:#075ca3}

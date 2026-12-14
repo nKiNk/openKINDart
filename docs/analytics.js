@@ -2,18 +2,29 @@
   const container = document.currentScript.dataset.gtm;
   const id = document.currentScript.dataset.ga4;
   if (!/^G-[A-Z0-9]+$/.test(id) || location.origin !== "https://nkink.github.io") return;
-  const box = document.querySelector("#analytics-choice");
+  const options = document.querySelector("#visit-options");
+  const controls = document.querySelector("#visit-controls");
+  const message = document.querySelector("#visit-message");
+  const state = document.querySelector("#visit-state");
+  const en = document.documentElement.lang === "en";
   const key = "openKINDart.analytics";
-  const blocked = navigator.globalPrivacyControl || navigator.doNotTrack === "1";
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") {
+    state.textContent = en ? "Blocked by browser" : "브라우저 추적 방지 중";
+    message.textContent = en
+      ? "Your browser requests no tracking. Analytics is off."
+      : "브라우저의 추적 방지 요청에 따라 방문 통계를 수집하지 않습니다.";
+    return;
+  }
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
-  if (blocked) return;
-  const toggle = document.querySelector("#analytics-settings");
-  toggle.hidden = false;
-  toggle.onclick = () => {
-    box.hidden = false;
-    box.querySelector("button").focus();
-  };
+  function showChoice(value) {
+    state.textContent = value === "yes" ? (en ? "Allowed" : "허용됨")
+      : value === "no" ? (en ? "Declined" : "거절됨") : "";
+    options.open = !state.textContent;
+  }
+  controls.hidden = false;
+  message.textContent = "";
+  showChoice(choice);
   let loaded = false;
   function start() {
     if (loaded) return;
@@ -60,15 +71,20 @@
     script.src = container
       ? "https://www.googletagmanager.com/gtm.js?id=" + container
       : "https://www.googletagmanager.com/gtag/js?id=" + id;
+    script.onerror = () => {
+      state.textContent = en ? "Tag unavailable" : "태그 로드 실패";
+      message.textContent = en ? "Google Analytics could not load. Check your browser or network."
+        : "Google 태그를 불러올 수 없습니다. 브라우저의 차단 설정이나 네트워크를 확인하세요.";
+    };
     document.head.append(script);
   }
-  box.hidden = choice === "yes" || choice === "no";
   if (choice === "yes") start();
-  box.onclick = e => {
+  controls.onclick = e => {
     const value = e.target.dataset.choice;
     if (!value) return;
     try { localStorage.setItem(key, value); } catch {}
-    box.hidden = true;
+    showChoice(value);
+    document.querySelector("#analytics-settings").focus({preventScroll: true});
     if (value === "yes") start();
     else if (loaded) {
       window["ga-disable-" + id] = true;
