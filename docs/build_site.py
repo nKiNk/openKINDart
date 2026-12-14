@@ -215,6 +215,12 @@ def page(slug, source, text, *, section=""):
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    for proof in (ROOT / "docs/verification").glob("google*.html"):
+        if not re.fullmatch(r"google[a-f0-9]+\.html", proof.name) or proof.read_bytes().strip() != (
+            f"google-site-verification: {proof.name}".encode()
+        ):
+            raise ValueError(f"Invalid verification file: {proof.name}")
+        shutil.copyfile(proof, OUT / proof.name)
     if GA4:
         shutil.copyfile(ROOT / "docs/analytics.js", OUT / "analytics.js")
     else:
