@@ -1,5 +1,6 @@
 
-body{max-width:65rem;margin:auto;padding:0 5%;font:17px/1.8 system-ui,sans-serif;color:#18334a;overflow-wrap:anywhere}
+@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:local("Pretendard Variable"),url("fonts/PretendardVariable.woff") format("woff")}
+body{max-width:65rem;margin:auto;padding:0 5%;font:17px/1.8 "Pretendard Variable",Pretendard,system-ui,sans-serif;color:#18334a;overflow-wrap:anywhere}
 .path{font-size:.9rem;color:#47677a;margin-top:1.6rem}.path+h1{margin-top:.6rem}
 nav,footer{display:flex;gap:1.3rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid #dae2eb}
 nav a:first-child{font-weight:800;margin-right:auto}a{color:#075ca3;text-underline-offset:4px}
@@ -10,8 +11,14 @@ th,blockquote,pre{background:#f1f6fa}blockquote,pre{margin:1rem 0;padding:.6rem 
 #download .actions{margin:.5rem 0}
 #download .actions a{background:#075ca3;color:white;text-align:center}
 #download>a{font-size:.9rem}
-#analytics-choice{position:fixed;bottom:1rem;left:4%;right:4%;margin:auto;max-width:42rem;background:white;box-shadow:0 2px 20px #18334a33;padding:1rem;border:1px solid #b7cbd8;border-radius:.6rem;z-index:10;font-size:.9rem}
-footer button{font:inherit;color:#075ca3;background:white;border:1px solid #b7cbd8;padding:.3rem .7rem;cursor:pointer;border-radius:.4rem}
+#visit-options{font-size:.92rem;margin:.6rem 0}
+#visit-options summary{cursor:pointer;color:#075ca3;margin-left:auto;width:fit-content;padding:.25rem .45rem;font-weight:600}
+#visit-state:not(:empty)::before{content:" · "}
+#analytics-choice{background:#f1f6fa;padding:1rem 1.25rem;border:1px solid #cbdde8;border-radius:.6rem;word-break:keep-all}
+#visit-controls>div{display:flex;gap:.6rem;margin-top:.65rem}
+#visit-controls button{font:inherit;font-weight:600;color:#075ca3;background:white;border:1px solid #92b4cc;padding:.36rem 1.35rem;cursor:pointer;border-radius:.4rem}
+#visit-controls button:hover{background:#e4eff7}
+#visit-message:not(:empty){display:block}
 .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0 2rem}
 .actions a{border:1px solid #b7cbd8;border-radius:.5rem;text-decoration:none;padding:.5rem 1rem;font-weight:650}
 .actions a:first-child{background:#075ca3;color:#fff;border-color:#075ca3}
