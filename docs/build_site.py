@@ -38,6 +38,8 @@ PAGES = {
     "THIRD_PARTY_NOTICES.md": "sources",
     "docs/SUPPORT.md": "support",
 }
+GUIDES = {p.stem for p in (ROOT / "docs/guides").glob("*.md")}
+PAGES.update({f"docs/guides/{slug}.md": slug for slug in sorted(GUIDES)})
 NAV = {"index": "KINDart", "guide": "사용 가이드", "examples": "업무별 사례",
        "dart-open-source": "도구 비교", "reuse": "반복 조사 실험",
        "faq": "FAQ", "support": "지원 범위", "sources": "출처", "en": "English"}
@@ -132,11 +134,11 @@ def page(slug, source, text, *, section=""):
     if "KINDart" not in title:
         title += " | KINDart"
     if slug == "index":
-        title = "DART·KIND 공시 작성 오픈소스 AI | KINDart DSD·KSD 편집과 재무제표 검증"
+        title = "KINDart | 공시 업무 자동화 AI 오픈소스 – DART·KIND 작성, 재무제표 검증"
     intro = text.split("\n\n")[1].replace("**", "").replace("\n", " ")
     description = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", intro)[:155]
     description = {
-        "index": "상장회사 공시·회계 담당자를 위한 오픈소스 AI 프로그램입니다. DART DSD와 KIND KSD 편집, 엑셀 연동, 주석 대사, 전기 보고서 이월과 OpenDART 조사 이력 재사용을 지원합니다.",
+        "index": "KINDart는 상장회사 공시·회계·재무 실무자를 위한 오픈소스 공시 자동화 AI입니다. DART DSD와 KIND KSD 편집, 엑셀 연동, 주석 대사, 전기 보고서 이월과 OpenDART 조사 이력 재사용을 지원합니다.",
         "guide": "KINDart 설치부터 OpenDART 인증키와 LLM공급자 연결, DSD·KSD 편집, 엑셀 반영, 공시 검증과 리서치까지 단계별로 안내합니다.",
         "faq": "KINDart가 이전 조사 자료를 활용하는 방식과 지원 파일, 운영체제, AI 이용 비용, LLM공급자 설정, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
         "examples": "공시 작성과 엑셀 연동, 재무제표 검증, 기업분석, IPO 조사와 자동화를 위한 예시 요청문과 결과 확인 방법을 업무별로 찾으세요.",
@@ -161,16 +163,26 @@ def page(slug, source, text, *, section=""):
            "url": BASE, "downloadUrl": REPO + "/releases/latest", "sameAs": REPO,
            "license": REPO + "/blob/main/LICENSE", "isAccessibleForFree": True,
            "inLanguage": "ko", "image": urljoin(BASE, "images/05-viewer.png")}
-    article = bool(section) or slug in ("dart-open-source", "guide", "reuse")
+    article = bool(section) or slug in GUIDES or slug in ("dart-open-source", "guide", "reuse")
     main = {"@type": "TechArticle" if article else "WebPage", "@id": url + "#content",
             "name": title, "url": url, "description": description, "inLanguage": lang,
             "image": image, "about": {"@id": app["@id"]}}
     if article:
-        main.update(headline=text.splitlines()[0].lstrip("# "), articleSection=section or NAV[slug])
+        main.update(headline=text.splitlines()[0].lstrip("# "), articleSection=section or NAV.get(slug, "공시 업무 가이드"))
     if slug in ("index", "en"):
         main["mainEntity"] = {"@id": app["@id"]}
         app["description"] = description
     graph = [main, app]
+    if slug in ("index", "en"):
+        source_code = {
+            "@type": "SoftwareSourceCode", "@id": BASE + "#source",
+            "name": "openKINDart", "codeRepository": REPO, "url": REPO,
+            "license": app["license"], "programmingLanguage": ["Python", "JavaScript"],
+            "targetProduct": {"@id": app["@id"]},
+        }
+        app.update(alternateName="openKINDart", isBasedOn={"@id": source_code["@id"]},
+                   featureList=["DART DSD", "KIND KSD", "Excel", "OpenDART", "MCP", "Ollama"])
+        graph.append(source_code)
     body = render(source, text)
     if slug != "index":
         trail = [("KINDart", BASE)]
@@ -180,6 +192,10 @@ def page(slug, source, text, *, section=""):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": pos, "name": label, "item": dest}
             for pos, (label, dest) in enumerate(trail, 1)]})
+    if slug in GUIDES:
+        body += ('<div class="actions"><a href="./#download">KINDart 무료 다운로드</a>'
+                 '<a href="guide.html#프로그램-실행">처음 실행하는 방법</a>'
+                 '<a href="examples.html">업무별 사례</a></div>')
     if slug == "guide":
         body = body.replace('<h3 id="프로그램-실행">프로그램 실행</h3>',
                             '<h3 id="프로그램-실행">프로그램 실행</h3>' + download_links(lang))
@@ -258,6 +274,8 @@ def build():
                               + "\n[전체 사례](EXAMPLES.md) · [사용 가이드](USER_GUIDE.md) · [FAQ](FAQ.md)")
                     urls.append(page(anchor, source, detail, section=section))
         urls.append(page(slug, source, text))
+    if len(set(urls)) != len(urls):
+        raise ValueError("Duplicate site URL")
     for name in old_pages - {url.removeprefix(BASE) for url in urls}:
         (OUT / name).unlink(missing_ok=True)
     fonts = OUT / "fonts"

@@ -1,8 +1,8 @@
-# KINDart — DART·KIND 공시 작성과 재무제표 검증을 위한 오픈소스 AI
+# KINDart — 공시 업무 자동화 AI 오픈소스 · DART·KIND 작성과 재무제표 검증
 
 KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.
 
-**상장회사 공시 담당자와 회계·재무 실무자를 위한 PC용 프로그램입니다.** 금융감독원 전자공시시스템 DART의 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 직접 편집합니다. 전기 보고서와 당기 엑셀 정산표로 초안을 만들고 재무제표 본문과 주석을 대조할 수 있습니다.
+**상장회사 공시 담당자와 회계·재무 실무자를 위한 공시 자동화 프로그램입니다.** 금융감독원 전자공시시스템 DART의 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 직접 편집합니다. 전기 보고서와 당기 엑셀 정산표로 사업보고서 초안을 만들고 재무제표 본문과 주석을 대조할 수 있습니다.
 
 **쓸수록 업무 경험이 자산으로 쌓입니다.** 새 리서치를 시작하면 AI가 이전 조사 자료와 점검 사항을 먼저 확인합니다. 전에 만든 파일을 직접 찾아줄 필요가 없습니다. [IPO 11건을 조사한 시험](docs/REUSE.md)에서 첫 조사 때 22건이었던 OpenDART 전송은 같은 근거 표를 다시 만들 때 0건이었습니다.
 
@@ -20,7 +20,16 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 
 [English](README.en.md) · [사용 가이드](docs/USER_GUIDE.md) · [업무별 예시 요청](docs/EXAMPLES.md) · [FAQ](docs/FAQ.md)
 
-Open-source AI for Korean corporate disclosure, financial reporting and company analysis
+Open-source AI for Korean corporate disclosure automation, financial reporting and company analysis
+
+## 공시업무 AI로 어떤 일부터 시작할까요?
+
+| 하고 싶은 일 | 시작 가이드 |
+|---|---|
+| 반복해서 조사한 자료와 지침 활용 | [업무 이력이 재작업을 줄이는 방식](docs/guides/work-history.md) · [주간 공시 조회 자동화](docs/guides/disclosure-automation.md) |
+| 제출할 공시 문서 준비 | [상장회사 공시 담당자의 도구 선택](docs/guides/disclosure-team.md) · [DART 사업보고서 작성 자동화](docs/guides/dart-annual-report.md) |
+| 결산 수치와 주석 검토 | [회계·재무 실무자를 위한 AI](docs/guides/accounting-ai.md) · [로컬 AI로 미공개 자료 검토 준비](docs/guides/local-disclosure.md) |
+| AI와 공시 조회 도구 연결 | [ChatGPT·Claude 연결](docs/guides/claude-chatgpt.md) · [OpenDART MCP와 KINDart의 차이](docs/guides/dart-mcp-guide.md) |
 
 **이런 일을 합니다**
 
@@ -209,7 +218,27 @@ AI 에이전트 연결·DART 키·기준정보 상태를 확인합니다. 자세
 - 연구 저장소는 로컬 git을 사용하며 원격 push나 외부 호스팅은 자동으로 하지 않습니다.
 - 현재 실행 서비스는 단일 서버 프로세스를 대상으로 합니다. 
 
+## 자주 묻는 질문
+
+### OpenDART API와 무엇이 다른가요?
+
+OpenDART API는 공개된 공시와 재무정보를 조회하는 수단입니다. KINDart는 조회한 근거를 보관하고, DSD·KSD 파일 사본 편집과 엑셀 반영, 재무제표 대사까지 지원합니다. [도구별 비교](docs/DART_OPEN_SOURCE.md)
+
+### ChatGPT나 Claude를 쓰려면 MCP 서버가 필요한가요?
+
+기본 조회에는 별도 MCP 서버가 필요 없습니다. 구독 방식은 Codex CLI 또는 Claude Code에 로그인하고 AI 에이전트 설정에서 연결을 확인하세요. [연결 순서](docs/guides/claude-chatgpt.md)
+
+### 미공개 자료를 로컬에서 검토할 수 있나요?
+
+Ollama로 로컬 모델을 사용할 수 있습니다. 외부 검색 도구와 별도 검토 모델은 각각 설정을 확인하세요. [공개 자료로 먼저 시험하기](docs/guides/local-disclosure.md)
+
+### 과거 작업을 직접 찾아야 하나요?
+
+새 조사에서 기존 자료를 자동으로 확인합니다. 지침과 스킬 제안은 검토 후 승인하거나 반려할 수 있습니다. [업무 이력 활용 사례](docs/guides/work-history.md)
+
 ## 문서
+
+[개발자가 소개하는 KINDart의 제작 배경과 사용 사례](https://wikidocs.net/blog/%40JNCD/40680/)
 
 | 문서 | 내용 |
 |---|---|

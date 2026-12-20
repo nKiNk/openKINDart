@@ -4,6 +4,12 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 
 ## 시작하기
 
+### 공시 업무 자동화는 어디까지 가능한가요?
+[동종사 공시 조회](guides/disclosure-automation.md)를 반복 실행하거나 [전기 사업보고서와 당기 엑셀로 초안](guides/dart-annual-report.md)을 만들 수 있습니다. 제출 전 공식 작성기에서 최종본을 확인하세요.
+
+### ChatGPT와 Claude를 어떻게 연결하나요?
+구독 방식은 [Codex CLI 또는 Claude Code](guides/claude-chatgpt.md)를 설치하고 로그인합니다. 로컬에서 검토하려면 [Ollama 설정](guides/local-disclosure.md)을 먼저 확인하세요.
+
 ### DART 공시 작성에 쓸 수 있는 오픈소스가 있나요?
 KINDart는 DART 편집기 파일(.dsd)과 한국거래소 KIND 파일(.ksd)을 PC에서 직접 편집합니다. 엑셀로 변환한 뒤 수정한 셀을 반영할 수 있고, AI를 연결하면 초안 작성과 검토도 요청할 수 있습니다. [공시 작성 프로그램·MCP 서버·Python 라이브러리 비교](DART_OPEN_SOURCE.md)
 
