@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DART 사업보고서 작성 자동화와 엑셀 연동 | KINDart</title><meta name="description" content="KINDart로 전기 사업보고서 DSD와 당기 정산표 XLSX를 연결해 당기 초안을 만들 수 있습니다. 처음에는 재무제표 한 표를 골라 어떤 셀에서 어떤 금액을 가져왔는지 확인하세요.">
+<link rel="canonical" href="https://nkink.github.io/openKINDart/dart-annual-report.html">
+<meta property="og:title" content="DART 사업보고서 작성 자동화와 엑셀 연동 | KINDart"><meta property="og:type" content="article">
+<meta property="og:site_name" content="KINDart"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="https://nkink.github.io/openKINDart/sitemap.xml">
+<meta property="og:description" content="KINDart로 전기 사업보고서 DSD와 당기 정산표 XLSX를 연결해 당기 초안을 만들 수 있습니다. 처음에는 재무제표 한 표를 골라 어떤 셀에서 어떤 금액을 가져왔는지 확인하세요.">
+<meta property="og:url" content="https://nkink.github.io/openKINDart/dart-annual-report.html"><meta property="og:image" content="https://nkink.github.io/openKINDart/images/05-viewer.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://nkink.github.io/openKINDart/dart-annual-report.html#content", "name": "DART 사업보고서 작성 자동화와 엑셀 연동 | KINDart", "url": "https://nkink.github.io/openKINDart/dart-annual-report.html", "description": "KINDart로 전기 사업보고서 DSD와 당기 정산표 XLSX를 연결해 당기 초안을 만들 수 있습니다. 처음에는 재무제표 한 표를 골라 어떤 셀에서 어떤 금액을 가져왔는지 확인하세요.", "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png", "about": {"@id": "https://nkink.github.io/openKINDart/#app"}, "headline": "DART 사업보고서 작성 자동화와 엑셀 연동", "articleSection": "공시 업무 가이드"}, {"@type": "SoftwareApplication", "@id": "https://nkink.github.io/openKINDart/#app", "name": "KINDart", "operatingSystem": "Windows, macOS, Linux", "applicationCategory": "BusinessApplication", "url": "https://nkink.github.io/openKINDart/", "downloadUrl": "https://github.com/nKiNk/openKINDart/releases/latest", "sameAs": "https://github.com/nKiNk/openKINDart", "license": "https://github.com/nKiNk/openKINDart/blob/main/LICENSE", "isAccessibleForFree": true, "inLanguage": "ko", "image": "https://nkink.github.io/openKINDart/images/05-viewer.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KINDart", "item": "https://nkink.github.io/openKINDart/"}, {"@type": "ListItem", "position": 2, "name": "DART 사업보고서 작성 자동화와 엑셀 연동", "item": "https://nkink.github.io/openKINDart/dart-annual-report.html"}]}]}</script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="analytics.js?v=2" data-ga4="G-2QQJG6YR0T" data-gtm="GTM-W7H8HZ8Q"></script></head>
+<body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a> <a href="./#download">다운로드</a></nav><details id="visit-options"><summary id="analytics-settings">방문 통계 설정<span id="visit-state" aria-live="polite"></span></summary><div id="analytics-choice"><span id="visit-message">설정 스크립트가 로드되지 않아 방문 통계 수집이 꺼져 있습니다.</span><div id="visit-controls" hidden>방문 경로와 다운로드 클릭을 분석하기 위해 이 홈페이지에서 Google Analytics 쿠키를 허용하시겠습니까? <a href="https://policies.google.com/technologies/partner-sites">Google의 데이터 사용 안내</a><div><button data-choice="yes">허용</button> <button data-choice="no">거절</button></div></div></div></details><main><h1 id="dart-사업보고서-작성-자동화와-엑셀-연동">DART 사업보고서 작성 자동화와 엑셀 연동</h1>
+<p>KINDart로 전기 사업보고서 DSD와 당기 정산표 XLSX를 연결해 당기 초안을 만들 수 있습니다. 처음에는 재무제표 한 표를 골라 어떤 셀에서 어떤 금액을 가져왔는지 확인하세요.</p>
+<h2 id="전기-보고서를-이월하는-순서">전기 보고서를 이월하는 순서</h2>
+<ol>
+<li>원본을 보관하고 <a href="dsd-excel.html">DSD 사본을 엑셀로 변환</a>합니다.</li>
+<li>기준일과 연결·별도 구분을 지정합니다. 전기말 잔액과 전기 누계 등 비교 열의 의미를 확인합니다.</li>
+<li>당기 정산표의 시트·셀과 보고서 항목을 연결합니다. 이름이 같아도 단위가 다르면 환산 기준을 먼저 정합니다.</li>
+<li><a href="excel-dsd.html">변경한 셀을 DSD에 반영</a>하고 원본과 비교합니다. 공식 편집기에서 파일을 다시 열어 표와 본문도 확인합니다.</li>
+</ol>
+<h2 id="통째로-바꾸면-안-되는-항목은">통째로 바꾸면 안 되는 항목은?</h2>
+<blockquote>
+<p>당기 손익계산서의 매출액을 갱신하고 원본 시트·셀, 반영 전후 금액과 단위를 보여 줘. 계약 체결일과 과거 연혁은 유지하고, 금액을 확정할 수 없는 항목은 따로 표시해 줘.</p>
+</blockquote>
+<p>연도 일괄 치환은 과거 사건의 날짜까지 바꿀 수 있습니다. 표를 반영한 뒤 <a href="annual-report.html">사업보고서 서술 항목</a>과 <a href="accounting-ai.html">주석 금액</a>을 따로 검토하세요.</p>
+<div class="actions"><a href="./#download">KINDart 무료 다운로드</a><a href="guide.html#프로그램-실행">처음 실행하는 방법</a><a href="examples.html">업무별 사례</a></div></main>
+<footer><a href="https://github.com/nKiNk/openKINDart">GitHub</a> · <a href="https://github.com/nKiNk/openKINDart/releases">Releases</a></footer></body></html>

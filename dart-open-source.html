@@ -13,6 +13,45 @@
 <link rel="stylesheet" href="style.css?v=2"><script defer src="analytics.js?v=2" data-ga4="G-2QQJG6YR0T" data-gtm="GTM-W7H8HZ8Q"></script></head>
 <body><nav><a href="./">KINDart</a> <a href="guide.html">사용 가이드</a> <a href="examples.html">업무별 사례</a> <a href="dart-open-source.html">도구 비교</a> <a href="reuse.html">반복 조사 실험</a> <a href="faq.html">FAQ</a> <a href="support.html">지원 범위</a> <a href="sources.html">출처</a> <a href="en.html">English</a> <a href="./#download">다운로드</a></nav><details id="visit-options"><summary id="analytics-settings">방문 통계 설정<span id="visit-state" aria-live="polite"></span></summary><div id="analytics-choice"><span id="visit-message">설정 스크립트가 로드되지 않아 방문 통계 수집이 꺼져 있습니다.</span><div id="visit-controls" hidden>방문 경로와 다운로드 클릭을 분석하기 위해 이 홈페이지에서 Google Analytics 쿠키를 허용하시겠습니까? <a href="https://policies.google.com/technologies/partner-sites">Google의 데이터 사용 안내</a><div><button data-choice="yes">허용</button> <button data-choice="no">거절</button></div></div></div></details><main><h1 id="dart-공시-작성-오픈소스가-있나요-kindart와-opendart-도구-비교">DART 공시 작성 오픈소스가 있나요? KINDart와 OpenDART 도구 비교</h1>
 <p>상장회사에서 공시를 작성한다면 KINDart로 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 편집할 수 있습니다. 엑셀로 표를 고치고, 재무제표와 주석을 대조하고, 이전에 조사한 공시 자료를 다음 작업에 활용하는 Apache-2.0 오픈소스입니다.</p>
+<h2 id="범용-ai-opendart-api-상용-서비스와-kindart는-어떻게-다른가요">범용 AI, OpenDART API, 상용 서비스와 KINDart는 어떻게 다른가요?</h2>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>대표적인 작업</th>
+<th>DSD·KSD 파일과 실행 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT·Claude 일반 채팅</td>
+<td>제공한 문단 요약, 표현 비교, 검토 질문 작성</td>
+<td>실제 공시 파일 반영은 연결한 도구와 지원 형식을 확인</td>
+</tr>
+<tr>
+<td><a href="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&amp;apiId=2019003">금융감독원 OpenDART API</a></td>
+<td>접수번호로 공시 원문 수집</td>
+<td>API를 호출하는 프로그램에서 편집·저장 절차 구현</td>
+</tr>
+<tr>
+<td><a href="https://dartpoint.ai/">다트포인트 AI</a></td>
+<td>기업별 재무지표·공시 분석과 관심 기업 비교</td>
+<td>웹에서 기업 정보를 검색하고 분석 결과 확인</td>
+</tr>
+<tr>
+<td><a href="https://www.deloitte.com/kr/ko/products/business-report-converter.html">딜로이트 사업보고서 컨버터</a></td>
+<td>업무 할당, 검토와 보고서 변환</td>
+<td>웹 기반 DSD·엑셀 변환과 감사보고서 합계 검증</td>
+</tr>
+<tr>
+<td><a href="./">KINDart</a></td>
+<td>전기 보고서 이월, 주석 대사, 과거 조사 근거 재사용</td>
+<td>PC에서 DSD·KSD 편집, 엑셀 연동, Ollama 선택 및 외부 MCP 연결</td>
+</tr>
+</tbody>
+</table>
+<p>각 공식 소개에서 확인할 수 있는 대표 용도입니다. 표에 없는 기능의 지원 여부와 가격은 해당 서비스에서 확인하세요. KINDart는 Apache-2.0으로 공개되어 있으며 선택한 모델의 구독료나 API 사용료가 들 수 있습니다.</p>
+<p><a href="disclosure-team.html">상장회사 공시 담당자 가이드</a> · <a href="dart-mcp-guide.html">OpenDART MCP 연동 범위</a> · <a href="disclosure-automation.html">공시 업무 자동화 절차</a></p>
 <h2 id="어떤-도구부터-쓰면-될까요">어떤 도구부터 쓰면 될까요?</h2>
 <p>같은 DART 업무라도 출발점이 다릅니다. 제출할 문서를 만드는지, 이미 공개된 공시를 분석하는지에 따라 아래에서 첫 작업을 고르세요.</p>
 <table>
