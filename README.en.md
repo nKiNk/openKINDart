@@ -8,6 +8,8 @@ KINDart is an open-source AI tool for DART and KIND filings, Excel integration, 
 
 In the [IPO research example](docs/REUSE.md), a second run reproduced the same 11-row evidence table with zero new OpenDART requests, down from 22. This measures one data collection step. New periods or amended filings may require fresh requests.
 
+KINDart bundles [six Claude Code agent skills for Korean DART filings](docs/guides/agent-skills.md), including OpenDART research, DSD editing and disclosure checks. Its built-in MCP server runs within a KINDart task. The [SKILL.md files](data/agent_skills) document the workflows and their dependencies.
+
 The desktop app includes OpenDART lookup. Optional [MCP integrations](docs/guides/dart-mcp-guide.md) add tools. See the Korean guides to [annual report preparation](docs/guides/dart-annual-report.md), [financial statement checks](docs/guides/accounting-ai.md) and [local models](docs/guides/local-disclosure.md).
 
 [한국어](README.md) · [Download a release](https://github.com/nKiNk/openKINDart/releases/latest) · [Korean user guide](docs/USER_GUIDE.md)

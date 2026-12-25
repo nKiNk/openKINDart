@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from urllib.parse import urljoin
 
 from markdown_it import MarkdownIt
@@ -183,6 +184,16 @@ def page(slug, source, text, *, section=""):
         app.update(alternateName="openKINDart", isBasedOn={"@id": source_code["@id"]},
                    featureList=["DART DSD", "KIND KSD", "Excel", "OpenDART", "MCP", "Ollama"])
         graph.append(source_code)
+    if slug == "agent-skills":
+        skills = sorted(re.findall(r"\]\(\.\./\.\./data/agent_skills/([a-z0-9-]+)/SKILL.md\)", text))
+        bundled = sorted(p.parent.name for p in (ROOT / "data/agent_skills").glob("*/SKILL.md"))
+        if not skills or skills != bundled:
+            raise ValueError("Update the agent skills guide to match bundled SKILL.md files")
+        main["hasPart"] = [
+            {"@type": "DigitalDocument", "name": name,
+             "url": f"{REPO}/blob/main/data/agent_skills/{name}/SKILL.md"}
+            for name in skills
+        ]
     body = render(source, text)
     if slug != "index":
         trail = [("KINDart", BASE)]
@@ -217,6 +228,7 @@ def page(slug, source, text, *, section=""):
 <link rel="canonical" href="{url}">{alternate}
 <meta property="og:title" content="{escape(title)}"><meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:site_name" content="KINDart"><meta property="og:locale" content="{'en_US' if lang == 'en' else 'ko_KR'}">
+<meta name="robots" content="max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml">
 <meta property="og:description" content="{escape(description)}">
@@ -227,6 +239,22 @@ def page(slug, source, text, *, section=""):
 <footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
     return url
+
+
+def sitemap_entry(url):
+    # Use a committed document date only for pages with a dedicated source.
+    name = url.removeprefix(BASE).removesuffix(".html") or "index"
+    source = next((path for path, slug in PAGES.items() if slug == name), None)
+    stamp = ""
+    if source and name != "examples" and (ROOT / ".git").exists() and shutil.which("git"):
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", source],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        day = result.stdout.strip()
+        if result.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            stamp = f"<lastmod>{day}</lastmod>"
+    return f"<url><loc>{escape(url)}</loc>{stamp}</url>"
 
 
 def build():
@@ -316,7 +344,7 @@ img{max-width:100%;height:auto}footer{margin-top:3rem;border-top:1px solid #dae2
 """, encoding="utf-8")
     sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     (OUT / "sitemap.xml").write_text(sitemap + "".join(
-        f"<url><loc>{url}</loc></url>" for url in urls) + "</urlset>", encoding="utf-8")
+        sitemap_entry(url) for url in urls) + "</urlset>", encoding="utf-8")
     # GitHub project sites cannot set the host-wide robots.txt.
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 

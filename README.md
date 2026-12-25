@@ -8,6 +8,8 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 
 **어떤 지침 때문에 결과가 달라졌는지 확인할 수 있습니다.** 설정 → 고급 → 업무 지식 및 변경 이력에서 제안을 승인하거나 반려하고, 이전 버전을 복원하거나 실행별 지침과 답변을 비교하세요.
 
+**Claude Code로 DART 공시를 조사하고 편집할 수 있습니다.** [기본 에이전트 스킬 6개와 내장 MCP 서버](docs/guides/agent-skills.md)의 역할과 필요한 자료를 확인하세요. OpenDART 조회에는 본인 인증키를 사용합니다.
+
 [DSD를 엑셀로 변환하기](docs/EXAMPLES.md#dsd-excel) · [전기 보고서 이월하기](docs/EXAMPLES.md#rollover) · [DART 공시 작성 도구와 OpenDART MCP 비교](docs/DART_OPEN_SOURCE.md)
 
 [![최신 버전](https://img.shields.io/github/v/release/nKiNk/openKINDart)](https://github.com/nKiNk/openKINDart/releases/latest)

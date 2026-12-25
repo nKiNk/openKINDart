@@ -16,6 +16,8 @@
 
 [상장회사 공시 담당자 가이드](guides/disclosure-team.md) · [OpenDART MCP 연동 범위](guides/dart-mcp-guide.md) · [공시 업무 자동화 절차](guides/disclosure-automation.md)
 
+Claude Code에서 직접 업무 절차를 확인하려면 [DART 공시용 에이전트 스킬과 MCP 서버 가이드](guides/agent-skills.md)에서 작업별 지침 원문을 열어 보세요.
+
 ## 어떤 도구부터 쓰면 될까요?
 
 같은 DART 업무라도 출발점이 다릅니다. 제출할 문서를 만드는지, 이미 공개된 공시를 분석하는지에 따라 아래에서 첫 작업을 고르세요.
