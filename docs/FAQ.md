@@ -4,6 +4,10 @@ KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증,
 
 ## 시작하기
 
+### DART 공시 작성부터 한국거래소 KIND 문서 편집까지 한 프로그램에서 가능한가요?
+
+KINDart는 상장회사 공시 담당자가 PC에서 DSD와 KSD를 편집하고 엑셀로 수정한 값을 반영할 수 있는 Apache-2.0 오픈소스입니다. 기존 파일 편집과 로컬 변환은 AI 없이 가능합니다. [변환 시험 결과와 한계](guides/verification.md) · [공시 도구 선택 기준](DART_OPEN_SOURCE.md)
+
 ### 공시 업무 자동화는 어디까지 가능한가요?
 [동종사 공시 조회](guides/disclosure-automation.md)를 반복 실행하거나 [전기 사업보고서와 당기 엑셀로 초안](guides/dart-annual-report.md)을 만들 수 있습니다. 제출 전 공식 작성기에서 최종본을 확인하세요.
 

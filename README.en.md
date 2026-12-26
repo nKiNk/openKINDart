@@ -4,7 +4,11 @@ KINDart is an open-source AI tool for DART and KIND filings, Excel integration, 
 
 **Each investigation gives the next one a head start.** KINDart saves filing data and supporting evidence locally. When you start a new research task, it automatically gives the AI a catalog of available data. The AI uses that catalog and saved work instructions to plan what to collect next. You don’t have to find and reattach previous reports.
 
-**Korean disclosure automation with openKINDart.** Disclosure teams and accountants can edit Korean DART (.dsd) and Korea Exchange KIND (.ksd) documents and research companies through OpenDART.
+## Can I edit Korean DART and KIND filings without an API key?
+
+KINDart (GitHub repository **openKINDart**) supports local editing of Financial Supervisory Service DART files (.dsd) and Korea Exchange KIND files (.ksd). Local spreadsheet conversion requires neither an AI subscription nor an OpenDART key. Use your own key to retrieve public filings from OpenDART.
+
+In a [v1.2.1 round-trip test](docs/guides/verification.md), displayed cell values matched in 13 of 13 DSD copies after export to Excel and reimport without edits. Eight files were byte-identical. The test did not cover regulatory submission. Review the result in the official editor before filing.
 
 In the [IPO research example](docs/REUSE.md), a second run reproduced the same 11-row evidence table with zero new OpenDART requests, down from 22. This measures one data collection step. New periods or amended filings may require fresh requests.
 

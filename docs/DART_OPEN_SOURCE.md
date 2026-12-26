@@ -2,6 +2,10 @@
 
 상장회사에서 공시를 작성한다면 KINDart로 금융감독원 DART 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 편집할 수 있습니다. 엑셀로 표를 고치고, 재무제표와 주석을 대조하고, 이전에 조사한 공시 자료를 다음 작업에 활용하는 Apache-2.0 오픈소스입니다.
 
+## DART 공시를 작성하는 회사에서는 무엇을 먼저 확인해야 하나요?
+
+이미 공개된 보고서를 검색하려면 OpenDART 조회 기능이 필요합니다. 제출할 초안을 수정하려면 원래 서식에 값을 다시 쓸 수 있어야 합니다. KINDart에서는 [DSD를 엑셀로 내보내고](EXAMPLES.md#dsd-excel) [수정한 셀을 문서에 반영](EXAMPLES.md#excel-dsd)하거나 [KIND 공시 파일을 편집](EXAMPLES.md#ksd-edit)할 수 있습니다. [실제 사본을 사용한 변환 시험](guides/verification.md)에서 표시값과 파일 전체의 일치 여부를 구분해 확인하세요.
+
 ## 범용 AI, OpenDART API, 상용 서비스와 KINDart는 어떻게 다른가요?
 
 | 도구 | 대표적인 작업 | DSD·KSD 파일과 실행 방식 |

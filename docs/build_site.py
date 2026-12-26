@@ -168,12 +168,17 @@ def page(slug, source, text, *, section=""):
     main = {"@type": "TechArticle" if article else "WebPage", "@id": url + "#content",
             "name": title, "url": url, "description": description, "inLanguage": lang,
             "image": image, "about": {"@id": app["@id"]}}
+    main["isPartOf"] = {"@id": BASE + "#site"}
     if article:
+        main["publisher"] = {"@type": "Person", "name": "nKiNk", "url": "https://github.com/nKiNk"}
         main.update(headline=text.splitlines()[0].lstrip("# "), articleSection=section or NAV.get(slug, "공시 업무 가이드"))
     if slug in ("index", "en"):
         main["mainEntity"] = {"@id": app["@id"]}
         app["description"] = description
-    graph = [main, app]
+    app["alternateName"] = "openKINDart"
+    site = {"@type": "WebSite", "@id": BASE + "#site", "url": BASE,
+            "name": "KINDart", "alternateName": "openKINDart", "inLanguage": ["ko", "en"]}
+    graph = [main, app, site]
     if slug in ("index", "en"):
         source_code = {
             "@type": "SoftwareSourceCode", "@id": BASE + "#source",
@@ -181,7 +186,7 @@ def page(slug, source, text, *, section=""):
             "license": app["license"], "programmingLanguage": ["Python", "JavaScript"],
             "targetProduct": {"@id": app["@id"]},
         }
-        app.update(alternateName="openKINDart", isBasedOn={"@id": source_code["@id"]},
+        app.update(isBasedOn={"@id": source_code["@id"]},
                    featureList=["DART DSD", "KIND KSD", "Excel", "OpenDART", "MCP", "Ollama"])
         graph.append(source_code)
     if slug == "agent-skills":
@@ -194,6 +199,13 @@ def page(slug, source, text, *, section=""):
              "url": f"{REPO}/blob/main/data/agent_skills/{name}/SKILL.md"}
             for name in skills
         ]
+    if article:
+        citations = list(dict.fromkeys(
+            target(source, href) for href in re.findall(r"\]\(([^)]+)\)", text)
+            if href.startswith(("https://github.com/nKiNk/openKINDart/blob/", "../core/"))
+        ))
+        if citations:
+            main["citation"] = citations
     body = render(source, text)
     if slug != "index":
         trail = [("KINDart", BASE)]
@@ -210,6 +222,9 @@ def page(slug, source, text, *, section=""):
     if slug == "guide":
         body = body.replace('<h3 id="프로그램-실행">프로그램 실행</h3>',
                             '<h3 id="프로그램-실행">프로그램 실행</h3>' + download_links(lang))
+    if slug in ("index", "en"):
+        label = "Documentation index" if lang == "en" else "문서 색인"
+        body += f'<p><a href="llms.txt">{label} (llms.txt)</a></p>'
     if section:
         header = (f'<div class="path"><a href="./">KINDart</a> / '
                   f'<a href="examples.html">업무별 사례</a> / {escape(section)}</div>')
@@ -257,6 +272,34 @@ def sitemap_entry(url):
     return f"<url><loc>{escape(url)}</loc>{stamp}</url>"
 
 
+def write_document_index(urls, cases):
+    """Keep the plain-text guide in sync with the public, canonical pages."""
+    lines = [
+        "# KINDart (openKINDart)", "",
+        "> Korean corporate disclosure software for DART (.dsd) and KIND (.ksd). "
+        "Local editing, Excel integration, financial statement checks and OpenDART research.", "",
+        "상장회사 공시·회계 담당자를 위한 Apache-2.0 오픈소스입니다. "
+        "새 조사에서 저장한 근거를 먼저 확인합니다. 실제 제출은 공식 작성기에서 진행합니다.", "",
+        f"- [GitHub]({REPO})", f"- [Download]({REPO}/releases/latest)"
+    ]
+    priority = ["index", "en", "dart-open-source", "verification", "reuse", "support",
+                "work-history", "guide", "faq", "agent-skills"]
+    links = {}
+    for filename, slug in PAGES.items():
+        links[slug] = (ROOT / filename).read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+    groups = {"제품과 검증 근거": {k: links.pop(k) for k in priority}, "활용 가이드": links}
+    seen = set()
+    for section, items in [*groups.items(), *cases.items()]:
+        lines.extend(["", "## " + section, ""])
+        for slug, heading in items.items():
+            url = urljoin(BASE, html_path(slug))
+            lines.append(f"- [{heading}]({url})")
+            seen.add(url)
+    if seen != set(urls):
+        raise ValueError("Document index differs from sitemap")
+    (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     for proof in (ROOT / "docs/verification").glob("google*.html"):
@@ -270,6 +313,7 @@ def build():
     else:
         (OUT / "analytics.js").unlink(missing_ok=True)
     urls = []
+    case_titles = {}
     old_pages = set()
     previous = OUT / "sitemap.xml"
     if previous.exists():
@@ -295,6 +339,7 @@ def build():
                 text += f"\n## {section}\n\n"
                 links = {key: f"[{article.splitlines()[0]}](EXAMPLES.md#{key})"
                          for key, article in articles.items()}
+                case_titles[section] = {k: v.splitlines()[0] for k, v in articles.items()}
                 for anchor, body in articles.items():
                     text += f"- {links[anchor]}\n"
                     related = "".join(f"- {link}\n" for key, link in links.items() if key != anchor)
@@ -304,6 +349,7 @@ def build():
         urls.append(page(slug, source, text))
     if len(set(urls)) != len(urls):
         raise ValueError("Duplicate site URL")
+    write_document_index(urls, case_titles)
     for name in old_pages - {url.removeprefix(BASE) for url in urls}:
         (OUT / name).unlink(missing_ok=True)
     fonts = OUT / "fonts"
