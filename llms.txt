@@ -1,0 +1,94 @@
+# KINDart (openKINDart)
+
+> Korean corporate disclosure software for DART (.dsd) and KIND (.ksd). Local editing, Excel integration, financial statement checks and OpenDART research.
+
+상장회사 공시·회계 담당자를 위한 Apache-2.0 오픈소스입니다. 새 조사에서 저장한 근거를 먼저 확인합니다. 실제 제출은 공식 작성기에서 진행합니다.
+
+- [GitHub](https://github.com/nKiNk/openKINDart)
+- [Download](https://github.com/nKiNk/openKINDart/releases/latest)
+
+## 제품과 검증 근거
+
+- [KINDart — 공시 업무 자동화 AI 오픈소스 · DART·KIND 작성과 재무제표 검증](https://nkink.github.io/openKINDart/)
+- [KINDart — Open-source DART and KIND filing editor for Korean listed companies](https://nkink.github.io/openKINDart/en.html)
+- [DART 공시 작성 오픈소스가 있나요? KINDart와 OpenDART 도구 비교](https://nkink.github.io/openKINDart/dart-open-source.html)
+- [KINDart로 DSD·KSD를 편집하면 원본 값이 유지되나요?](https://nkink.github.io/openKINDart/verification.html)
+- [공시 조사 자동화 사례 — 이전 작업을 활용한 IPO 재조사](https://nkink.github.io/openKINDart/reuse.html)
+- [KINDart 지원 범위와 데이터 처리](https://nkink.github.io/openKINDart/support.html)
+- [반복할수록 재작업이 줄어드는 공시 업무 AI](https://nkink.github.io/openKINDart/work-history.html)
+- [KINDart 사용 가이드](https://nkink.github.io/openKINDart/guide.html)
+- [자주 묻는 질문](https://nkink.github.io/openKINDart/faq.html)
+- [DART 공시용 Claude Code 스킬 6개와 KINDart MCP 서버](https://nkink.github.io/openKINDart/agent-skills.html)
+
+## 활용 가이드
+
+- [KINDart 공시업무 사용 사례](https://nkink.github.io/openKINDart/examples.html)
+- [제3자 자료 출처 및 라이선스](https://nkink.github.io/openKINDart/sources.html)
+- [회계·재무 실무자를 위한 오픈소스 AI 활용법](https://nkink.github.io/openKINDart/accounting-ai.html)
+- [ChatGPT와 Claude로 공시 업무를 하는 방법](https://nkink.github.io/openKINDart/claude-chatgpt.html)
+- [DART 사업보고서 작성 자동화와 엑셀 연동](https://nkink.github.io/openKINDart/dart-annual-report.html)
+- [OpenDART MCP와 KINDart의 차이](https://nkink.github.io/openKINDart/dart-mcp-guide.html)
+- [공시 업무를 AI로 자동화하는 방법](https://nkink.github.io/openKINDart/disclosure-automation.html)
+- [상장회사 공시 담당자를 위한 AI 도구 선택법](https://nkink.github.io/openKINDart/disclosure-team.html)
+- [미공개 공시 자료를 로컬 AI로 검토하기 전 확인할 설정](https://nkink.github.io/openKINDart/local-disclosure.html)
+
+## 공시 문서 작성과 엑셀 연동
+
+- [DART 편집기 없이 DSD 파일의 문구 수정하기](https://nkink.github.io/openKINDart/dsd-edit.html)
+- [DART 편집기 DSD 파일을 엑셀로 변환하고 다시 반영하기](https://nkink.github.io/openKINDart/dsd-excel.html)
+- [수정한 엑셀을 DSD로 변환할 때 셀 연결 확인하기](https://nkink.github.io/openKINDart/excel-dsd.html)
+- [한국거래소 KIND 공시 KSD 파일 열기와 엑셀 편집](https://nkink.github.io/openKINDart/ksd-edit.html)
+- [한국거래소 KIND 공시 서식을 찾아 초안 작성하기](https://nkink.github.io/openKINDart/kind-form.html)
+- [주주총회 소집공고 초안 작성](https://nkink.github.io/openKINDart/meeting.html)
+- [사업보고서 작성 자동화와 자료별 반영 순서 정하기](https://nkink.github.io/openKINDart/annual-report.html)
+- [사업보고서·분기보고서를 다음 회차로 이월하기](https://nkink.github.io/openKINDart/rollover.html)
+- [분기보고서 이월 시 당분기·누적·전기 비교 열 구분하기](https://nkink.github.io/openKINDart/interim-periods.html)
+- [분기보고서와 사업보고서의 기재 항목 비교하기](https://nkink.github.io/openKINDart/report-scope.html)
+
+## 재무제표와 주석 검증
+
+- [감사보고서 푸팅(Footing)으로 재무제표 합계 오류 찾기](https://nkink.github.io/openKINDart/footing.html)
+- [분기보고서 본문과 재무제표 주석 대조](https://nkink.github.io/openKINDart/quarterly.html)
+- [재무제표 주석 대사 — 본문과 주석의 금액이 다를 때](https://nkink.github.io/openKINDart/notes-crosscheck.html)
+- [K-IFRS 공시사항 체크리스트로 주석 점검하기](https://nkink.github.io/openKINDart/kifrs-checklist.html)
+- [현금흐름표 기말 현금과 재무상태표 대사하기](https://nkink.github.io/openKINDart/cash-flow.html)
+- [사업보고서의 감사의견과 감사보고서 원문 대조하기](https://nkink.github.io/openKINDart/audit-opinion.html)
+- [XBRL 재무제표 제출 전 계정과 금액 자체 점검](https://nkink.github.io/openKINDart/xbrl.html)
+
+## 공시 기반 기업분석
+
+- [DART 공시로 경쟁사 매출과 영업이익률 비교하기](https://nkink.github.io/openKINDart/peer-analysis.html)
+- [여러 기업의 별도재무제표 비교표 만들기](https://nkink.github.io/openKINDart/financials.html)
+- [사업보고서에서 사업부문별 매출 추출하기](https://nkink.github.io/openKINDart/segments.html)
+- [상장사 연구개발비 비율 비교하기](https://nkink.github.io/openKINDart/rd-ratio.html)
+- [전환사채 발행조건과 잠재 희석률 분석하기](https://nkink.github.io/openKINDart/cb-dilution.html)
+- [현금배당 결정 공시와 실제 지급 내역 비교하기](https://nkink.github.io/openKINDart/dividends.html)
+- [매출채권 회수기간과 대손충당금 변동 분석하기](https://nkink.github.io/openKINDart/receivables.html)
+- [주요 고객 매출 의존도와 공시 범위 점검하기](https://nkink.github.io/openKINDart/customer-risk.html)
+- [유상증자 공시에서 조달 목적과 실제 사용액 추적하기](https://nkink.github.io/openKINDart/rights-offering.html)
+
+## IPO와 상장 심사
+
+- [코스닥 상장예비심사 청구 결과를 연도별로 분석하기](https://nkink.github.io/openKINDart/listing.html)
+- [특정 기간에 상장한 기업의 상장 트랙별 평균 소요기간 비교](https://nkink.github.io/openKINDart/listing-duration.html)
+- [기술특례상장 평균 소요기간을 심사 단계별로 계산하기](https://nkink.github.io/openKINDart/tech-listing.html)
+- [증권신고서 정정 횟수와 공모 일정 지연 분석하기](https://nkink.github.io/openKINDart/ipo-amendments.html)
+- [IPO 공모 규모별 주관사 수수료와 인수대가 비교](https://nkink.github.io/openKINDart/ipo-fees.html)
+- [IPO 인수수수료율과 공모금액 대비 인수대가 비교하기](https://nkink.github.io/openKINDart/ipo-contract.html)
+
+## 공시 사례 조사와 자동화
+
+- [자기주식 취득 결정 공시의 취득 예정금액 비교](https://nkink.github.io/openKINDart/treasury.html)
+- [공시 서식별 외부평가의견서 첨부 현황 정리](https://nkink.github.io/openKINDart/attachments.html)
+- [주요 공시 전후 주가 반응을 거래일 기준으로 비교하기](https://nkink.github.io/openKINDart/event-study.html)
+- [정정공시에서 실제 변경된 계약 조건 찾기](https://nkink.github.io/openKINDart/amendment-diff.html)
+- [AI 공시 조사 결과를 접수번호와 엑셀로 검산하기](https://nkink.github.io/openKINDart/evidence-review.html)
+- [매주 반복하는 공시 조회를 자동 작업으로 등록하기](https://nkink.github.io/openKINDart/automation.html)
+
+## AI 모델과 도구 연결
+
+- [Claude Code로 DART 공시 초안 작성하기](https://nkink.github.io/openKINDart/claude-dart.html)
+- [Codex로 사업보고서 초안 검토하기](https://nkink.github.io/openKINDart/codex-annual.html)
+- [로컬 LLM으로 공시 문구를 검토하기 전 확인할 설정](https://nkink.github.io/openKINDart/local-llm.html)
+- [MCP 서버를 연결하고 공시 조회 도구 확인하기](https://nkink.github.io/openKINDart/mcp.html)
+- [OpenDART MCP로 정정공시 원문 확인하기](https://nkink.github.io/openKINDart/opendart-mcp.html)
