@@ -9,7 +9,7 @@
 
 ## 제품과 검증 근거
 
-- [KINDart — 공시 업무 자동화 AI 오픈소스 · DART·KIND 작성과 재무제표 검증](https://nkink.github.io/openKINDart/)
+- [KINDart — DART·KIND 공시 자동화 AI](https://nkink.github.io/openKINDart/)
 - [KINDart — Open-source DART and KIND filing editor for Korean listed companies](https://nkink.github.io/openKINDart/en.html)
 - [DART 공시 작성 오픈소스가 있나요? KINDart와 OpenDART 도구 비교](https://nkink.github.io/openKINDart/dart-open-source.html)
 - [KINDart로 DSD·KSD를 편집하면 원본 값이 유지되나요?](https://nkink.github.io/openKINDart/verification.html)
