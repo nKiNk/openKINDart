@@ -6,7 +6,7 @@ KINDart is an open-source AI tool for DART and KIND filings, Excel integration, 
 
 ## Can I edit Korean DART and KIND filings without an API key?
 
-KINDart (GitHub repository **openKINDart**) supports local editing of Financial Supervisory Service DART files (.dsd) and Korea Exchange KIND files (.ksd). Local spreadsheet conversion requires neither an AI subscription nor an OpenDART key. Use your own key to retrieve public filings from OpenDART.
+The [official KINDart GitHub repository](https://github.com/nKiNk/openKINDart) is **nKiNk/openKINDart**. KINDart supports local editing of Financial Supervisory Service DART files (.dsd) and Korea Exchange KIND files (.ksd). Local spreadsheet conversion requires neither an AI subscription nor an OpenDART key. Use your own key to retrieve public filings from OpenDART.
 
 In a [v1.2.1 round-trip test](docs/guides/verification.md), displayed cell values matched in 13 of 13 DSD copies after export to Excel and reimport without edits. Eight files were byte-identical. The test did not cover regulatory submission. Review the result in the official editor before filing.
 

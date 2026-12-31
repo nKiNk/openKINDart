@@ -1,6 +1,8 @@
-# KINDart — 공시 업무 자동화 AI 오픈소스 · DART·KIND 작성과 재무제표 검증
+# KINDart — DART·KIND 공시 자동화 AI
 
-KINDart는 DART와 KIND 공시파일 작성, 엑셀 연동, 재무제표 검증, 공시 사례 조사, 공시를 기반으로 한 기업분석을 하나의 로컬 작업 환경에서 지원하는 오픈소스 AI 업무 도구입니다.
+**KINDart**는 한국거래소 KIND와 금융감독원 DART에서 이름을 딴 오픈소스 공시 도구입니다. PC에서 공시 문서를 작성하고 엑셀과 재무제표를 대조하거나 OpenDART로 공시 사례와 기업을 조사할 수 있습니다.
+
+KINDart의 공식 GitHub 저장소는 [nKiNk/openKINDart](https://github.com/nKiNk/openKINDart)입니다.
 
 **상장회사 공시 담당자와 회계·재무 실무자를 위한 공시 자동화 프로그램입니다.** 금융감독원 전자공시시스템 DART의 편집기 파일(.dsd)과 한국거래소 KIND 공시 파일(.ksd)을 직접 편집합니다. 전기 보고서와 당기 엑셀 정산표로 사업보고서 초안을 만들고 재무제표 본문과 주석을 대조할 수 있습니다.
 

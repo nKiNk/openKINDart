@@ -125,8 +125,8 @@ def page(slug, source, text, *, section=""):
     actions = ""
     if slug == "index":
         # Keep live GitHub badges on the README only. The site loads local assets.
-        text = re.sub(r"^\[!\[.*?\]\(https://img\.shields\.io/.*$|^\[무료 다운로드\].*$", "", text, flags=re.M)
-        actions = (download_links("ko") + f'<div class="actions"><a href="{REPO}">GitHub에서 보기</a>'
+        text = re.sub(r"^\[!\[.*?\]\(https://img\.shields\.io/.*$|^\[무료 다운로드\].*$|^KINDart의 공식 GitHub 저장소는 .*$", "", text, flags=re.M)
+        actions = (download_links("ko") + f'<div class="actions"><a href="{REPO}">KINDart 공식 GitHub 저장소 · nKiNk/openKINDart</a>'
                    f'<a href="{REPO}" aria-label="GitHub에서 KINDart Star 누르기">⭐ Star</a>'
                    '<a href="guide.html">사용 가이드</a></div>')
     elif slug == "en":
@@ -135,11 +135,11 @@ def page(slug, source, text, *, section=""):
     if "KINDart" not in title:
         title += " | KINDart"
     if slug == "index":
-        title = "KINDart | 공시 업무 자동화 AI 오픈소스 – DART·KIND 작성, 재무제표 검증"
+        title = "KINDart 공식 홈페이지 | DART·KIND 공시 자동화 AI"
     intro = text.split("\n\n")[1].replace("**", "").replace("\n", " ")
     description = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", intro)[:155]
     description = {
-        "index": "KINDart는 상장회사 공시·회계·재무 실무자를 위한 오픈소스 공시 자동화 AI입니다. DART DSD와 KIND KSD 편집, 엑셀 연동, 주석 대사, 전기 보고서 이월과 OpenDART 조사 이력 재사용을 지원합니다.",
+        "index": "KINDart는 상장회사를 위한 오픈소스 공시 자동화 AI입니다. 공식 GitHub 저장소 nKiNk/openKINDart에서 소스 코드와 최신 버전을 받을 수 있습니다. DART·KIND 공시 작성, 엑셀 연동, 재무제표 검증과 OpenDART 조사를 지원합니다.",
         "guide": "KINDart 설치부터 OpenDART 인증키와 LLM공급자 연결, DSD·KSD 편집, 엑셀 반영, 공시 검증과 리서치까지 단계별로 안내합니다.",
         "faq": "KINDart가 이전 조사 자료를 활용하는 방식과 지원 파일, 운영체제, AI 이용 비용, LLM공급자 설정, 로그 가림 설정과 오류 해결 방법을 확인하세요.",
         "examples": "공시 작성과 엑셀 연동, 재무제표 검증, 기업분석, IPO 조사와 자동화를 위한 예시 요청문과 결과 확인 방법을 업무별로 찾으세요.",
@@ -182,7 +182,7 @@ def page(slug, source, text, *, section=""):
     if slug in ("index", "en"):
         source_code = {
             "@type": "SoftwareSourceCode", "@id": BASE + "#source",
-            "name": "openKINDart", "codeRepository": REPO, "url": REPO,
+            "name": "KINDart", "alternateName": "openKINDart", "codeRepository": REPO, "url": REPO,
             "license": app["license"], "programmingLanguage": ["Python", "JavaScript"],
             "targetProduct": {"@id": app["@id"]},
         }
@@ -236,6 +236,7 @@ def page(slug, source, text, *, section=""):
         body = body.replace("</p>", "</p>" + actions, 1)
     verification = f'<meta name="google-site-verification" content="{GOOGLE}">' if GOOGLE and slug == "index" else ""
     analytics = f'<script defer src="analytics.js?v=2" data-ga4="{GA4}" data-gtm="{GTM}"></script>' if GA4 else ""
+    repository_label = "KINDart on GitHub" if lang == "en" else "KINDart 공식 GitHub 저장소"
     html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -251,7 +252,7 @@ def page(slug, source, text, *, section=""):
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="style.css?v=2">{verification}{analytics}</head>
 <body><nav>{nav}</nav>{analytics_controls(lang)}<main>{body}</main>
-<footer><a href="{REPO}">GitHub</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
+<footer><a href="{REPO}">{repository_label} · nKiNk/openKINDart</a> · <a href="{REPO}/releases">Releases</a></footer></body></html>"""
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
     return url
 
